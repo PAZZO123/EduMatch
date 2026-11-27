@@ -209,7 +209,7 @@ export const DataCohortScreen: React.FC<DataCohortScreenProps> = ({
   const val = model?.metrics?.validation;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-6 lg:space-y-8">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
@@ -229,7 +229,7 @@ export const DataCohortScreen: React.FC<DataCohortScreenProps> = ({
               <select
                 value={summary?.cohort_id || ''}
                 onChange={e => handleSelectCohort(e.target.value)}
-                className="px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="max-w-full min-w-0 px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
               >
                 {cohorts.map(c => (
                   <option key={c.cohort_id} value={c.cohort_id}>
@@ -327,9 +327,9 @@ export const DataCohortScreen: React.FC<DataCohortScreenProps> = ({
               {FIXTURES.map(f => (
                 <div
                   key={f.id}
-                  className="p-3.5 rounded-lg border border-slate-200 hover:border-slate-300 transition-colors flex items-center justify-between gap-4"
+                  className="p-3.5 rounded-lg border border-slate-200 hover:border-slate-300 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
                 >
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-xs font-bold text-slate-900">{f.title}</div>
                     <div className="text-[11px] text-slate-500">{f.detail}</div>
                   </div>
@@ -337,7 +337,7 @@ export const DataCohortScreen: React.FC<DataCohortScreenProps> = ({
                     <button
                       onClick={() => handleSeed(f.id)}
                       disabled={busy !== null}
-                      className="px-3 py-1.5 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                      className="self-start sm:self-auto px-3 py-1.5 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 rounded-md transition-colors whitespace-nowrap cursor-pointer"
                     >
                       {busy === `seed:${f.id}` ? 'Loading…' : 'Load'}
                     </button>
@@ -393,8 +393,8 @@ export const DataCohortScreen: React.FC<DataCohortScreenProps> = ({
                       <ShieldAlert className="w-4 h-4" />
                       <span>Import rejected: {importErrors.length} problem(s), nothing was saved</span>
                     </div>
-                    <div className="max-h-48 overflow-y-auto">
-                      <table className="w-full text-[11px] font-mono">
+                    <div className="max-h-48 overflow-auto">
+                      <table className="w-full min-w-[560px] text-[11px] font-mono">
                         <thead className="text-rose-700">
                           <tr>
                             <th className="text-left pr-2">File</th>
@@ -425,7 +425,7 @@ export const DataCohortScreen: React.FC<DataCohortScreenProps> = ({
 
           {/* Rules (FR-05, SRS §14) */}
           <div className="bg-white p-6 rounded-xl border border-slate-200 space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base font-bold text-slate-900">Demo placement policy (FR-05)</h2>
               <span className="text-[11px] font-mono text-slate-500">{summary?.rules_version}</span>
             </div>
@@ -444,7 +444,7 @@ export const DataCohortScreen: React.FC<DataCohortScreenProps> = ({
               </div>
             </div>
 
-            <label className="flex items-center justify-between gap-4 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+            <label className="flex items-start justify-between gap-3 sm:gap-4 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
               <div>
                 <div className="font-semibold text-slate-900">Allow AI-ranked unlisted fallback (FR-08)</div>
                 <div className="text-[11px] text-slate-500">
@@ -466,7 +466,7 @@ export const DataCohortScreen: React.FC<DataCohortScreenProps> = ({
         {/* Right column: model card and run launcher */}
         <div className="lg:col-span-5 space-y-6">
           <div className="bg-white p-6 rounded-xl border border-slate-200 space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Cpu className="w-5 h-5 text-indigo-600" />
                 <h2 className="text-base font-bold text-slate-900">Embedded model (FR-07)</h2>
@@ -499,7 +499,7 @@ export const DataCohortScreen: React.FC<DataCohortScreenProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-900">
+              <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-900 break-words [overflow-wrap:anywhere]">
                 AI unavailable. Runs will use rules-only mode and say so. {model?.load_errors && JSON.stringify(model.load_errors)}
               </div>
             )}

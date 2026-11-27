@@ -70,7 +70,7 @@ export const StudentsScreen: React.FC<StudentsScreenProps> = ({
   });
 
   return (
-    <div className="p-8 max-w-7xl mx-auto space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-5">
         <div>
@@ -82,8 +82,8 @@ export const StudentsScreen: React.FC<StudentsScreenProps> = ({
           </h1>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="relative w-64">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full sm:w-auto">
+          <div className="relative w-full sm:w-64">
             <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -94,12 +94,12 @@ export const StudentsScreen: React.FC<StudentsScreenProps> = ({
             />
           </div>
 
-          <div className="flex items-center gap-1 border border-[#E2E8F0] rounded-[6px] p-0.5 bg-white text-xs">
+          <div className="flex items-center gap-1 border border-[#E2E8F0] rounded-[6px] p-0.5 bg-white text-xs overflow-x-auto max-w-full">
             {['ALL', 'REVIEW', 'APPROVED', 'CONFLICT'].map(st => (
               <button
                 key={st}
                 onClick={() => setFilterStatus(st)}
-                className={`px-2.5 py-1 rounded-[4px] text-[11px] font-medium transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 rounded-[4px] text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   filterStatus === st
                     ? 'bg-[#0077B6] text-white'
                     : 'text-[#475569] hover:text-[#0077B6]'
@@ -115,7 +115,7 @@ export const StudentsScreen: React.FC<StudentsScreenProps> = ({
       {/* 12. Clean Students Table */}
       <div className="bg-white rounded-[8px] border border-[#E2E8F0] overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="w-full min-w-[880px] text-left text-xs">
             <thead className="bg-slate-50/80 border-b border-[#E2E8F0] text-[#64748B] font-semibold text-[11px] uppercase tracking-wider">
               <tr>
                 <th className="py-3 px-4">Student ID</th>

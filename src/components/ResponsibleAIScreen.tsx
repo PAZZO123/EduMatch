@@ -54,7 +54,7 @@ export const ResponsibleAIScreen: React.FC = () => {
   );
 
   return (
-    <div className="p-8 max-w-7xl mx-auto space-y-8">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6 lg:space-y-8">
       {/* Header */}
       <div className="border-b border-[#E2E8F0] pb-5">
         <div className="text-xs font-semibold text-[#20B2AA] mb-1">
@@ -163,7 +163,7 @@ export const ResponsibleAIScreen: React.FC = () => {
 
         {registry ? (
           <div className="border border-[#E2E8F0] rounded-[6px] overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[900px] text-left text-xs">
               <thead className="bg-slate-50 border-b border-[#E2E8F0] text-[#64748B] font-semibold text-[11px]">
                 <tr>
                   <th className="py-2.5 px-3">#</th>
@@ -274,8 +274,8 @@ export const ResponsibleAIScreen: React.FC = () => {
           <div className="text-xs font-bold text-[#0077B6] mb-3">
             Latest audit events
           </div>
-          <div className="border border-[#E2E8F0] rounded-[6px] overflow-hidden text-xs">
-            <table className="w-full text-left">
+          <div className="border border-[#E2E8F0] rounded-[6px] overflow-x-auto text-xs">
+            <table className="w-full min-w-[720px] text-left">
               <thead className="bg-slate-50 border-b border-[#E2E8F0] text-[#64748B] font-semibold text-[11px]">
                 <tr>
                   <th className="py-2.5 px-3">Timestamp</th>

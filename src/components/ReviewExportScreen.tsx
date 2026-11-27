@@ -105,7 +105,7 @@ export const ReviewExportScreen: React.FC<ReviewExportScreenProps> = ({
   const exceptionList = proposals.filter(p => !p.proposal.offer_id || p.proposal.status === 'UNASSIGNED' || p.proposal.status === 'REJECTED');
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-6 lg:space-y-8">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
@@ -207,7 +207,7 @@ export const ReviewExportScreen: React.FC<ReviewExportScreenProps> = ({
             <button
               onClick={handleBulkApprove}
               disabled={bulkLoading}
-              className="px-4 py-2.5 bg-[#0077B6] hover:bg-[#00669D] text-white rounded-[6px] text-xs font-semibold shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto justify-center px-4 py-2.5 bg-[#0077B6] hover:bg-[#00669D] text-white rounded-[6px] text-xs font-semibold shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
             >
               <UserCheck className="w-4 h-4" />
               <span>{bulkLoading ? 'Verifying...' : `Bulk Approve Valid Drafts (${draftList.length})`}</span>
@@ -219,7 +219,7 @@ export const ReviewExportScreen: React.FC<ReviewExportScreenProps> = ({
               <a
                 href={api.getExportUrl(activeRunId)}
                 download="edumatch_approved_placements.csv"
-                className={`px-4 py-2.5 rounded-[6px] text-xs font-semibold shadow-xs transition-colors flex items-center gap-2 ${
+                className={`w-full sm:w-auto justify-center px-4 py-2.5 rounded-[6px] text-xs font-semibold shadow-xs transition-colors flex items-center gap-2 ${
                   approvedList.length > 0
                     ? 'bg-[#0077B6] hover:bg-[#00669D] text-white'
                     : 'bg-slate-100 text-slate-400 cursor-not-allowed pointer-events-none'
@@ -232,7 +232,7 @@ export const ReviewExportScreen: React.FC<ReviewExportScreenProps> = ({
               <a
                 href={api.getExceptionsExportUrl(activeRunId)}
                 download="edumatch_unassigned_exceptions.csv"
-                className="px-4 py-2.5 bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#00669D] rounded-[6px] text-xs font-semibold border border-[#DBEAFE] transition-colors flex items-center gap-2"
+                className="w-full sm:w-auto justify-center px-4 py-2.5 bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#00669D] rounded-[6px] text-xs font-semibold border border-[#DBEAFE] transition-colors flex items-center gap-2"
               >
                 <Download className="w-4 h-4" />
                 <span>Export Exceptions ({exceptionList.length})</span>
@@ -244,7 +244,7 @@ export const ReviewExportScreen: React.FC<ReviewExportScreenProps> = ({
 
       {/* Persistent Audit History (FR-16: Actor, Action, Old/New Offer, Reason, Timestamp, Run ID) */}
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm space-y-4 p-6">
-        <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-indigo-600 mb-1">
               <History className="w-4 h-4" />
@@ -260,7 +260,7 @@ export const ReviewExportScreen: React.FC<ReviewExportScreenProps> = ({
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="w-full min-w-[900px] text-left text-xs">
             <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider text-[11px]">
               <tr>
                 <th className="py-3 px-4">Timestamp</th>
@@ -331,7 +331,7 @@ export const ReviewExportScreen: React.FC<ReviewExportScreenProps> = ({
       {/* Administrator Reset Confirmation Modal (FR-18) */}
       {resetModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl border border-slate-200 shadow-2xl max-w-md w-full p-6 space-y-4">
+          <div className="bg-white rounded-xl border border-slate-200 shadow-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-4">
             <div>
               <div className="text-xs font-mono font-bold text-rose-600 uppercase mb-1">
                 Administrator Action · FR-18

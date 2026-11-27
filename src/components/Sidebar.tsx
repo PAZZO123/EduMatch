@@ -14,7 +14,8 @@ import {
   Shield,
   Database,
   FileDown,
-  History as HistoryIcon
+  History as HistoryIcon,
+  X
 } from 'lucide-react';
 import { authService, UserAccount } from '../services/auth';
 import { RoleBadge } from './RoleBadge';
@@ -22,6 +23,8 @@ import faviconImg from '../assets/favicon.png';
 
 interface SidebarProps {
   currentView: string;
+  mobileOpen: boolean;
+  onCloseMobile: () => void;
   onSelectView: (view: string) => void;
   onOpenLanding: () => void;
   onOpenSettings: () => void;
@@ -44,6 +47,8 @@ interface NavSection {
 
 export const Sidebar: React.FC<SidebarProps> = ({
   currentView,
+  mobileOpen,
+  onCloseMobile,
   onSelectView,
   onOpenLanding,
   onOpenSettings,
@@ -100,13 +105,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
     : 'AU';
 
   return (
-    <aside className="w-60 shrink-0 bg-[#0077B6] text-blue-100 flex flex-col justify-between border-r border-[#0077B6] h-screen sticky top-0 select-none shadow-md">
+    <aside
+      id="admin-sidebar"
+      aria-label="Administration navigation"
+      className={`fixed inset-y-0 left-0 z-50 w-[min(17rem,86vw)] shrink-0 bg-[#0077B6] text-blue-100 flex flex-col border-r border-[#0077B6] h-dvh select-none shadow-2xl transition-transform duration-300 ease-out lg:static lg:z-auto lg:w-60 lg:translate-x-0 lg:shadow-md ${
+        mobileOpen ? 'translate-x-0 visible' : '-translate-x-full invisible pointer-events-none lg:visible lg:pointer-events-auto'
+      }`}
+    >
       {/* Top Branding Section */}
-      <div className="p-5">
+      <div className="admin-nav-scroll flex-1 min-h-0 overflow-y-auto p-4 sm:p-5">
         <div className="flex items-center gap-3">
-          <img src={faviconImg} alt="" className="h-14 w-14 object-contain shrink-0" style={{ filter: 'drop-shadow(0 0 4px white)' }} />
+          <img src={faviconImg} alt="" className="h-12 w-12 lg:h-14 lg:w-14 object-contain shrink-0" style={{ filter: 'drop-shadow(0 0 4px white)' }} />
 
-          <div>
+          <div className="min-w-0 flex-1">
             <div className="text-white font-bold text-[15px] tracking-tight leading-tight flex items-center gap-1.5">
               <span>EduMatch</span>
               <span className="text-[#20B2AA] font-bold text-xs px-1.5 py-0.2 rounded bg-white/10">
@@ -117,6 +128,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
               AI-assisted. Human-approved.
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={onCloseMobile}
+            aria-label="Close navigation menu"
+            className="lg:hidden shrink-0 p-2 -mr-1 rounded-[6px] text-blue-100 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
 
         {/* Role-Filtered Navigation Groups */}
@@ -136,11 +156,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       key={item.id}
                       onClick={() => {
                         if (item.action) {
-                           item.action();
+                          item.action();
                         } else {
                           onSelectView(item.id);
                         }
+                        onCloseMobile();
                       }}
+                      aria-current={isActive ? 'page' : undefined}
                       className={`relative w-full flex items-center justify-between px-3 py-2 rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
                         isActive
                           ? 'bg-white/15 text-white border-l-[3px] border-[#20B2AA] rounded-l-none font-bold'
@@ -167,7 +189,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bottom Officer Profile & Public Page Link */}
-      <div className="p-4 border-t border-white/10 space-y-3 bg-[#00669D]/40">
+      <div className="shrink-0 p-4 border-t border-white/10 space-y-3 bg-[#00669D]/40">
         <button
           onClick={onOpenLanding}
           className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-[6px] text-xs font-medium text-blue-100 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"

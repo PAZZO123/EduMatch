@@ -9,6 +9,8 @@ import {
   Check,
   FileCheck2,
   ClipboardList,
+  Menu,
+  X,
 } from "lucide-react";
 import logoImg from "../assets/logo.png";
 import studentsPhoto from "../assets/images/hero_rwanda_students_1790766556338.jpg";
@@ -112,16 +114,26 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   onSignIn,
 }) => {
   const [page, setPage] = useState<Page>(currentPage);
+  const [menuOpen, setMenuOpen] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoPlaying, setVideoPlaying] = useState(false);
   useEffect(() => {
     const sync = () => {
       setPage(currentPage());
+      setMenuOpen(false);
       window.scrollTo({ top: 0, behavior: "instant" });
     };
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
   const toggleVideo = () => {
     const video = videoRef.current;
     if (!video) return;
@@ -170,6 +182,43 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         >
           Sign in
         </button>
+        <button
+          type="button"
+          className="landing-menu-toggle"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="landing-mobile-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+        {menuOpen && (
+          <nav
+            id="landing-mobile-menu"
+            className="landing-mobile-menu"
+            aria-label="Mobile navigation"
+          >
+            {(
+              [
+                ["home", "Home"],
+                ["how-it-works", "How it works"],
+                ["our-approach", "Our approach"],
+              ] as const
+            ).map(([id, label]) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                aria-current={page === id ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {label}
+              </a>
+            ))}
+            <button type="button" className="landing-button" onClick={onSignIn}>
+              Sign in to EduMatch
+            </button>
+          </nav>
+        )}
       </header>
 
       <main id="main-content" tabIndex={-1}>

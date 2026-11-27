@@ -748,7 +748,7 @@ export const StudentPlacementWorkflow: React.FC<{
       {/* Toast Feedback Notification */}
       {toastMessage && (
         <div
-          className={`fixed bottom-6 right-6 z-50 px-4 py-3 rounded-[6px] shadow-xl text-xs font-semibold flex items-center gap-2.5 transition-all ${
+          className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 max-w-[calc(100vw-2rem)] px-4 py-3 rounded-[6px] shadow-xl text-xs font-semibold flex items-center gap-2.5 transition-all ${
             toastMessage.type === 'error'
               ? 'bg-[#DC2626] text-white'
               : toastMessage.type === 'info'
@@ -768,14 +768,14 @@ export const StudentPlacementWorkflow: React.FC<{
       {/* ========================================================= */}
       {/* 1. PROGRESS STEPPER (Horizontal Responsive) */}
       {/* ========================================================= */}
-      <header className="bg-white border-b border-[#E2E8F0] px-6 lg:px-10 py-5 sticky top-0 z-30 shadow-xs">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 text-xs text-[#64748B] font-medium mb-0.5">
+      <header className="bg-white border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-10 py-4 sm:py-5 sticky top-0 z-30 shadow-xs">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#64748B] font-medium mb-0.5">
               <span className="font-semibold text-[#0077B6]">National Placement Workflow</span>
-              <span>•</span>
+              <span aria-hidden="true" className="hidden sm:inline">•</span>
               <span className="inline-flex items-center gap-1 text-[#20B2AA] font-semibold bg-[#20B2AA]/10 px-2 py-0.5 rounded-[4px] border border-[#20B2AA]/20">
-                <ShieldCheck className="w-3.5 h-3.5" />
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                 AI recommends. Humans decide.
               </span>
             </div>
@@ -846,13 +846,13 @@ export const StudentPlacementWorkflow: React.FC<{
       </header>
 
       {/* Main Single-Step Workspace */}
-      <main className="max-w-4xl mx-auto px-6 lg:px-8 mt-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 sm:mt-8">
 
         {/* ========================================================= */}
         {/* STEP 1 — UPLOAD DATA */}
         {/* ========================================================= */}
         {currentStep === 1 && (
-          <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-6 sm:p-10 shadow-xs space-y-6 animate-fadeIn">
+          <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-4 sm:p-6 lg:p-10 shadow-xs space-y-6 animate-fadeIn">
             <div>
               <span className="text-[11px] font-mono font-bold text-[#0077B6] uppercase tracking-wider">
                 STEP 1 OF 6
@@ -904,7 +904,7 @@ export const StudentPlacementWorkflow: React.FC<{
                   setIsDragging(false);
                   handleFileUpload(e.dataTransfer.files);
                 }}
-                className={`border-2 border-dashed rounded-[8px] p-8 sm:p-12 text-center transition-all ${
+                className={`border-2 border-dashed rounded-[8px] p-6 sm:p-12 text-center transition-all ${
                   isDragging ? 'border-[#0077B6] bg-blue-50/50' : 'border-[#CBD5E1] bg-[#F8FAFC] hover:bg-slate-50'
                 }`}
               >
@@ -1043,7 +1043,7 @@ export const StudentPlacementWorkflow: React.FC<{
         {/* STEP 2 — VALIDATE DATA */}
         {/* ========================================================= */}
         {currentStep === 2 && (
-          <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-6 sm:p-10 shadow-xs space-y-6 animate-fadeIn">
+          <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-4 sm:p-6 lg:p-10 shadow-xs space-y-6 animate-fadeIn">
             <div>
               <span className="text-[11px] font-mono font-bold text-[#0077B6] uppercase tracking-wider">
                 STEP 2 OF 6
@@ -1063,8 +1063,8 @@ export const StudentPlacementWorkflow: React.FC<{
                   <AlertCircle className="w-4 h-4" />
                   <span>{importErrors.length} problem(s) found. Nothing was saved. Fix the file(s) and upload again.</span>
                 </div>
-                <div className="max-h-72 overflow-y-auto border border-rose-200 rounded bg-white">
-                  <table className="w-full text-[11px]">
+                <div className="max-h-72 overflow-auto border border-rose-200 rounded bg-white">
+                  <table className="w-full min-w-[560px] text-[11px]">
                     <thead className="bg-rose-50 text-rose-700 sticky top-0">
                       <tr>
                         <th className="text-left px-2 py-1.5">File</th>
@@ -1178,7 +1178,7 @@ export const StudentPlacementWorkflow: React.FC<{
               </>
             )}
 
-            <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between">
+            <div className="pt-4 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <button
                 onClick={() => goToStep(1)}
                 className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-[#0077B6] flex items-center gap-1.5 cursor-pointer"
@@ -1190,7 +1190,7 @@ export const StudentPlacementWorkflow: React.FC<{
               <button
                 disabled={!validation || !issuesAcknowledged || importing}
                 onClick={handleConfirmData}
-                className="px-6 py-2.5 bg-[#0077B6] hover:bg-blue-700 text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-6 py-2.5 bg-[#0077B6] hover:bg-blue-700 text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {importing ? <RefreshCw className="w-4 h-4 animate-spin" /> : null}
                 <span>{validation?.source === 'upload' ? (importing ? 'Importing…' : 'Import & Continue') : 'Continue to AI Matching'}</span>
@@ -1204,7 +1204,7 @@ export const StudentPlacementWorkflow: React.FC<{
         {/* STEP 3 — AI MATCHING */}
         {/* ========================================================= */}
         {currentStep === 3 && (
-          <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-6 sm:p-10 shadow-xs space-y-6 animate-fadeIn">
+          <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-4 sm:p-6 lg:p-10 shadow-xs space-y-6 animate-fadeIn">
             <div>
               <span className="text-[11px] font-mono font-bold text-[#0077B6] uppercase tracking-wider">
                 STEP 3 OF 6
@@ -1248,7 +1248,7 @@ export const StudentPlacementWorkflow: React.FC<{
             )}
 
             {isProcessing && (
-              <div className="p-8 rounded-[8px] bg-gradient-to-br from-[#0077B6] to-[#0077B6] text-white text-center space-y-5 shadow-lg">
+              <div className="p-5 sm:p-8 rounded-[8px] bg-gradient-to-br from-[#0077B6] to-[#0077B6] text-white text-center space-y-5 shadow-lg">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold text-[#D4F2EF]">
                   <Sparkles className="w-3.5 h-3.5 animate-pulse text-[#D4F2EF]" />
                   <span>EduMatch AI Matching Engine</span>
@@ -1306,7 +1306,7 @@ export const StudentPlacementWorkflow: React.FC<{
               </div>
             )}
 
-            <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between">
+            <div className="pt-4 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <button
                 disabled={isProcessing}
                 onClick={() => goToStep(2)}
@@ -1319,7 +1319,7 @@ export const StudentPlacementWorkflow: React.FC<{
               <button
                 disabled={!aiMatchingComplete && !activeRunId}
                 onClick={() => goToStep(4)}
-                className="px-6 py-2.5 bg-[#0077B6] hover:bg-blue-700 text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-6 py-2.5 bg-[#0077B6] hover:bg-blue-700 text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <span>Review Recommendations</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1334,7 +1334,7 @@ export const StudentPlacementWorkflow: React.FC<{
         {currentStep === 4 && (
           <div className="space-y-6 animate-fadeIn">
             {/* Header Box */}
-            <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-4 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <span className="text-[11px] font-mono font-bold text-[#0077B6] uppercase tracking-wider">
                   STEP 4 OF 6
@@ -1453,7 +1453,7 @@ export const StudentPlacementWorkflow: React.FC<{
             {/* Students Recommendations Table */}
             <div className="bg-white rounded-[6px] border border-[#E2E8F0] shadow-xs overflow-hidden">
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs">
+                <table className="w-full min-w-[1000px] text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#64748B] font-semibold text-[11px] uppercase tracking-wider select-none">
                       <th className="py-3 px-4 w-10 text-center">
@@ -1613,7 +1613,7 @@ export const StudentPlacementWorkflow: React.FC<{
             </div>
 
             {/* Bottom Actions */}
-            <div className="p-4 bg-white rounded-[6px] border border-[#E2E8F0] flex items-center justify-between">
+            <div className="p-4 bg-white rounded-[6px] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <button
                 onClick={() => goToStep(3)}
                 className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-[#0077B6] flex items-center gap-1.5 cursor-pointer"
@@ -1624,7 +1624,7 @@ export const StudentPlacementWorkflow: React.FC<{
 
               <button
                 onClick={() => goToStep(5)}
-                className="px-6 py-2.5 bg-[#0077B6] hover:bg-blue-700 text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
+                className="px-6 py-2.5 bg-[#0077B6] hover:bg-blue-700 text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Continue to Approval</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1637,7 +1637,7 @@ export const StudentPlacementWorkflow: React.FC<{
         {/* STEP 5 — APPROVE PLACEMENTS */}
         {/* ========================================================= */}
         {currentStep === 5 && (
-          <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-6 sm:p-10 shadow-xs space-y-6 animate-fadeIn">
+          <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-4 sm:p-6 lg:p-10 shadow-xs space-y-6 animate-fadeIn">
             <div>
               <span className="text-[11px] font-mono font-bold text-[#0077B6] uppercase tracking-wider">
                 STEP 5 OF 6
@@ -1707,7 +1707,7 @@ export const StudentPlacementWorkflow: React.FC<{
             </div>
 
             {/* Actions */}
-            <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between">
+            <div className="pt-4 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <button
                 onClick={() => goToStep(4)}
                 className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-[#0077B6] flex items-center gap-1.5 cursor-pointer"
@@ -1719,7 +1719,7 @@ export const StudentPlacementWorkflow: React.FC<{
               <button
                 disabled={!finalApprovalAgreement || !canReview || readyForApprovalCount === 0}
                 onClick={() => setApproveConfirmModalOpen(true)}
-                className="px-6 py-2.5 bg-[#0077B6] hover:bg-[#00669D] text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-6 py-2.5 bg-[#0077B6] hover:bg-[#00669D] text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <CheckSquare className="w-4 h-4" />
                 <span>Approve Final Placements</span>
@@ -1732,7 +1732,7 @@ export const StudentPlacementWorkflow: React.FC<{
         {/* STEP 6 — COMPLETE (FINAL RESULTS) */}
         {/* ========================================================= */}
         {currentStep === 6 && (
-          <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-6 sm:p-10 shadow-xs space-y-6 animate-fadeIn">
+          <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-4 sm:p-6 lg:p-10 shadow-xs space-y-6 animate-fadeIn">
             {/* Success Banner */}
             <div className="p-6 rounded-[8px] bg-emerald-50 border border-emerald-200 text-center space-y-2">
               <div className="w-12 h-12 rounded-full bg-emerald-100 text-[#20B2AA] flex items-center justify-center mx-auto shadow-xs">
@@ -1820,7 +1820,7 @@ export const StudentPlacementWorkflow: React.FC<{
             </div>
           </div>
         )}
-      </main>
+      </div>
 
       {/* ========================================================= */}
       {/* 6. STUDENT DETAILS SLIDE-OVER MODAL (Step 4 & 6) */}
@@ -1828,7 +1828,7 @@ export const StudentPlacementWorkflow: React.FC<{
       {detailStudent && (
         <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/40 backdrop-blur-xs">
           <div className="w-full max-w-xl h-full bg-white shadow-2xl flex flex-col overflow-y-auto animate-slideInRight">
-            <div className="p-6 bg-[#0077B6] text-white flex items-center justify-between shadow-xs">
+            <div className="p-4 sm:p-6 bg-[#0077B6] text-white flex items-start sm:items-center justify-between gap-3 shadow-xs">
               <div>
                 <div className="text-xs text-blue-200 font-semibold">Student Placement Dossier</div>
                 <h3 className="text-lg font-bold">{detailStudent.student.display_name}</h3>
@@ -1842,7 +1842,7 @@ export const StudentPlacementWorkflow: React.FC<{
               </button>
             </div>
 
-            <div className="p-6 space-y-6 flex-1 text-xs">
+            <div className="p-4 sm:p-6 space-y-6 flex-1 text-xs">
               {/* Student Information & Academic Results */}
               <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] space-y-2">
                 <div className="font-bold text-[#0077B6] uppercase tracking-wider text-[11px]">
@@ -2085,7 +2085,7 @@ export const StudentPlacementWorkflow: React.FC<{
       {/* ========================================================= */}
       {manualOverrideModalOpen && manualTargetStudent && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-[8px] max-w-xl w-full border border-[#CBD5E1] shadow-2xl p-6 space-y-4">
+          <div className="bg-white rounded-[8px] max-w-xl w-full border border-[#CBD5E1] shadow-2xl p-4 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
               <div>
                 <span className="text-[10px] font-mono uppercase text-purple-700 font-bold">Officer change (needs approval afterwards)</span>
@@ -2186,7 +2186,7 @@ export const StudentPlacementWorkflow: React.FC<{
       {/* ========================================================= */}
       {assignTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-[8px] max-w-2xl w-full border border-[#CBD5E1] shadow-2xl p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+          <div className="bg-white rounded-[8px] max-w-2xl w-full border border-[#CBD5E1] shadow-2xl p-4 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
             <div className="flex items-start justify-between border-b border-[#E2E8F0] pb-3 gap-3">
               <div>
                 <span className="text-[10px] font-mono uppercase text-amber-700 font-bold">Officer assignment (needs approval afterwards)</span>
@@ -2317,7 +2317,7 @@ export const StudentPlacementWorkflow: React.FC<{
       {/* ========================================================= */}
       {approveConfirmModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-[8px] max-w-md w-full border border-[#CBD5E1] shadow-2xl p-6 space-y-4">
+          <div className="bg-white rounded-[8px] max-w-md w-full border border-[#CBD5E1] shadow-2xl p-4 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
             <div className="w-10 h-10 rounded-full bg-emerald-100 text-[#20B2AA] flex items-center justify-center">
               <CheckSquare className="w-5 h-5" />
             </div>

@@ -88,7 +88,7 @@ export const UserManagement: React.FC = () => {
   });
 
   return (
-    <div className="p-8 max-w-7xl mx-auto space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-5">
         <div>
@@ -138,12 +138,12 @@ export const UserManagement: React.FC = () => {
           />
         </div>
 
-        <div className="flex items-center gap-1 border border-[#E2E8F0] rounded-[6px] p-0.5 bg-white text-xs overflow-x-auto">
+        <div className="flex items-center gap-1 border border-[#E2E8F0] rounded-[6px] p-0.5 bg-white text-xs overflow-x-auto max-w-full">
           {['ALL', 'Super Administrator', 'Placement Administrator', 'School Administrator', 'Placement Officer'].map(r => (
             <button
               key={r}
               onClick={() => setRoleFilter(r)}
-              className={`px-2.5 py-1 rounded-[4px] text-[11px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+              className={`px-2.5 py-1 rounded-[4px] text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 roleFilter === r
                   ? 'bg-[#0077B6] text-white'
                   : 'text-[#475569] hover:text-[#0077B6]'
@@ -158,7 +158,7 @@ export const UserManagement: React.FC = () => {
       {/* 6. Professional User Directory Table */}
       <div className="bg-white rounded-[8px] border border-[#E2E8F0] overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="w-full min-w-[760px] text-left text-xs">
             <thead className="bg-slate-50/80 border-b border-[#E2E8F0] text-[#64748B] font-semibold text-[11px] uppercase tracking-wider">
               <tr>
                 <th className="py-3 px-4">User</th>
@@ -243,7 +243,7 @@ export const UserManagement: React.FC = () => {
       {/* Add User Modal */}
       {addModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[8px] border border-[#E2E8F0] shadow-xl max-w-md w-full p-6 space-y-4 text-xs">
+          <div className="bg-white rounded-[8px] border border-[#E2E8F0] shadow-xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-4 text-xs">
             <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
               <div>
                 <h3 className="font-bold text-sm text-[#0077B6]">Add New Administrative User</h3>
@@ -335,7 +335,7 @@ export const UserManagement: React.FC = () => {
       {/* User Details Modal */}
       {activeUserDetail && (
         <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[8px] border border-[#E2E8F0] shadow-xl max-w-sm w-full p-6 space-y-4 text-xs">
+          <div className="bg-white rounded-[8px] border border-[#E2E8F0] shadow-xl max-w-sm w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-4 text-xs">
             <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
               <h3 className="font-bold text-sm text-[#0077B6]">User Profile Card</h3>
               <button onClick={() => setActiveUserDetail(null)} className="text-slate-400 hover:text-slate-700">

@@ -70,7 +70,7 @@ export const HistoryScreen: React.FC<{ onOpenPlacements: () => void }> = ({ onOp
     });
     const label = REASON_LABEL[selected.archived_reason];
     return (
-      <div className="p-8 max-w-7xl mx-auto space-y-6">
+      <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
         <button onClick={() => setSelected(null)} className="text-xs font-semibold text-[#0077B6] hover:underline flex items-center gap-1 cursor-pointer">
           <ArrowLeft className="w-3.5 h-3.5" /> All previous placements
         </button>
@@ -136,7 +136,7 @@ export const HistoryScreen: React.FC<{ onOpenPlacements: () => void }> = ({ onOp
         </div>
 
         <div className="bg-white rounded-[6px] border border-[#E2E8F0] overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="w-full min-w-[720px] text-left text-xs">
             <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#64748B] font-semibold text-[11px] uppercase tracking-wider">
               <tr>
                 <th className="py-3 px-4">Student</th>
@@ -183,7 +183,7 @@ export const HistoryScreen: React.FC<{ onOpenPlacements: () => void }> = ({ onOp
 
   // ---------------------------------------------------------------- list view
   return (
-    <div className="p-8 max-w-7xl mx-auto space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E2E8F0] pb-5">
         <div>
           <div className="text-xs font-semibold text-[#64748B] mb-1">Placement History</div>
@@ -225,7 +225,7 @@ export const HistoryScreen: React.FC<{ onOpenPlacements: () => void }> = ({ onOp
         </div>
       ) : (
         <div className="bg-white rounded-[6px] border border-[#E2E8F0] overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="w-full min-w-[980px] text-left text-xs">
             <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#64748B] font-semibold text-[11px] uppercase tracking-wider">
               <tr>
                 <th className="py-3 px-4">Run date</th>

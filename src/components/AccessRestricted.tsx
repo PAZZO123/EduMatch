@@ -15,7 +15,7 @@ export const AccessRestricted: React.FC<AccessRestrictedProps> = ({
   onReturnDashboard
 }) => {
   return (
-    <div className="p-8 max-w-2xl mx-auto my-12 text-center space-y-6">
+    <div className="p-4 sm:p-8 max-w-2xl mx-auto my-6 sm:my-12 text-center space-y-6">
       <div className="bg-white rounded-[8px] border border-[#E2E8F0] shadow-sm p-8 sm:p-10 space-y-6">
         <div className="w-12 h-12 rounded-full bg-rose-50 border border-rose-200 text-[#DC2626] mx-auto flex items-center justify-center">
           <ShieldAlert className="w-6 h-6" />

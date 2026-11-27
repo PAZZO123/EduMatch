@@ -41,6 +41,7 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [runError, setRunError] = useState<string | null>(null);
+  const [mobileNavOpen, setMobileNavOpen] = useState<boolean>(false);
 
   const loadInitialData = async () => {
     try {
@@ -79,6 +80,16 @@ export default function App() {
     window.addEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
     return () => window.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
   }, []);
+
+  // Mobile navigation: close the off-canvas drawer with Escape.
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileNavOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [mobileNavOpen]);
 
   const handleRunEngine = async () => {
     setIsRunning(true);
@@ -182,13 +193,26 @@ export default function App() {
   const pendingCount = metrics ? metrics.assigned_count - metrics.approved_count : 0;
 
   return (
-    <div className="flex h-screen bg-[#F8FAFC] text-[#0F172A] overflow-hidden font-sans antialiased">
-      {/* 5. Role-Filtered Sidebar */}
+    <div className="flex h-dvh bg-[#F8FAFC] text-[#0F172A] overflow-hidden font-sans antialiased">
+      {/* Mobile drawer backdrop */}
+      {mobileNavOpen && (
+        <button
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setMobileNavOpen(false)}
+          className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm lg:hidden cursor-default"
+        />
+      )}
+
+      {/* 5. Role-Filtered Sidebar (off-canvas drawer on mobile) */}
       <Sidebar
         currentView={currentView}
+        mobileOpen={mobileNavOpen}
+        onCloseMobile={() => setMobileNavOpen(false)}
         onSelectView={view => {
           setSelectedStudentId(undefined);
           setCurrentView(view);
+          setMobileNavOpen(false);
         }}
         onOpenLanding={handleBackToLanding}
         onOpenSettings={() => setSettingsOpen(true)}
@@ -202,6 +226,8 @@ export default function App() {
         <TopHeader
           currentView={currentView}
           onNavigateView={setCurrentView}
+          onOpenMobileNav={() => setMobileNavOpen(true)}
+          mobileNavOpen={mobileNavOpen}
           onRunEngine={handleRunEngine}
           onOpenSettings={() => setSettingsOpen(true)}
           onLogout={handleLogout}
@@ -211,13 +237,13 @@ export default function App() {
         />
 
         {/* 8. Protected View Router with Permission Enforcement */}
-        <main className="flex-1 overflow-y-auto bg-[#F8FAFC]">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden bg-[#F8FAFC]">
           {runError && (
-            <div role="alert" className="mx-8 mt-6 p-3 rounded-[6px] border border-rose-200 bg-rose-50 text-xs text-[#DC2626] flex items-center justify-between gap-4">
+            <div role="alert" className="mx-4 sm:mx-6 lg:mx-8 mt-4 sm:mt-6 p-3 rounded-[6px] border border-rose-200 bg-rose-50 text-xs text-[#DC2626] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
               <span>
                 <strong>Run not started:</strong> {runError}
               </span>
-              <button onClick={() => setRunError(null)} className="font-bold underline shrink-0 cursor-pointer">
+              <button onClick={() => setRunError(null)} className="font-bold underline shrink-0 cursor-pointer self-start sm:self-auto">
                 Dismiss
               </button>
             </div>
