@@ -20,9 +20,8 @@ const PAGE_TITLES: Record<LandingPageId, string> = {
   "our-approach": "Our approach to school placement",
 };
 
-/** What the closing call to action offers besides "Open the platform", per page. */
-const CTA_SECONDARY: Record<LandingPageId, { href: string; label: string }> = {
-  home: { href: "#how-it-works", label: "See how it works" },
+/** What the closing call to action offers besides "Open the platform". The home page has no closing section. */
+const CTA_SECONDARY: Record<Exclude<LandingPageId, "home">, { href: string; label: string }> = {
   "how-it-works": { href: "#our-approach", label: "Our approach" },
   "our-approach": { href: "#how-it-works", label: "See how it works" },
 };
@@ -53,7 +52,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onExplorePlatform, onS
         {page === "home" && <HomePage onExplorePlatform={onExplorePlatform} />}
         {page === "how-it-works" && <HowItWorksPage />}
         {page === "our-approach" && <ApproachPage />}
-        <CtaSection onExplorePlatform={onExplorePlatform} secondary={CTA_SECONDARY[page]} />
+        {page !== "home" && <CtaSection onExplorePlatform={onExplorePlatform} secondary={CTA_SECONDARY[page]} />}
       </main>
 
       <SiteFooter onExplorePlatform={onExplorePlatform} onSignIn={onSignIn} />

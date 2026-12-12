@@ -33,20 +33,6 @@ export function useDocumentTitle(title: string) {
   }, [title]);
 }
 
-/** True when the visitor asks the system for less motion. */
-export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = () => setReduced(query.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
-  return reduced;
-}
-
 /** True once the page has scrolled past `offset` px. Only re-renders when the answer changes. */
 export function useScrolled(offset = 24): boolean {
   const [scrolled, setScrolled] = useState(() => window.scrollY > offset);

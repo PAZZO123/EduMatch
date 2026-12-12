@@ -6,7 +6,7 @@ type ButtonVariant = "primary" | "secondary" | "light" | "outline-light";
 interface LandingButtonProps {
   variant?: ButtonVariant;
   size?: "md" | "sm";
-  /** Adds an arrow in its own cell at the end of the button. */
+  /** Adds an arrow chip at the end of the button. */
   arrow?: boolean;
   /** Renders a link when given, otherwise a button. */
   href?: string;
@@ -15,7 +15,7 @@ interface LandingButtonProps {
   children: React.ReactNode;
 }
 
-/** The only button on the public site: square shouldered, four variants, optional arrow cell. */
+/** The only button on the public site: a full pill, four variants, optional arrow chip. */
 export const LandingButton: React.FC<LandingButtonProps> = ({
   variant = "primary",
   size = "md",
@@ -31,7 +31,7 @@ export const LandingButton: React.FC<LandingButtonProps> = ({
       <span className="lp-btn-label">{children}</span>
       {arrow && (
         <span className="lp-btn-cell" aria-hidden="true">
-          <ArrowRight size={17} />
+          <ArrowRight size={16} />
         </span>
       )}
     </>
@@ -47,12 +47,6 @@ export const LandingButton: React.FC<LandingButtonProps> = ({
   );
 };
 
-/** Small label that says what a block is (for example "Example", "Demo data"). Use only when it is true. */
-export const Kicker: React.FC<{ children: React.ReactNode; className?: string }> = ({
-  children,
-  className = "",
-}) => <span className={`lp-kicker ${className}`.trim()}>{children}</span>;
-
 /** A text link with a nudging arrow. */
 export const ArrowLink: React.FC<{ href: string; children: React.ReactNode }> = ({
   href,
@@ -64,21 +58,15 @@ export const ArrowLink: React.FC<{ href: string; children: React.ReactNode }> = 
   </a>
 );
 
-/** Page title block for the inner pages. */
+/** Page title block for the inner pages: the heading is the starting point, followed by one short paragraph. */
 export const PageIntro: React.FC<{
-  kicker: string;
   title: React.ReactNode;
   children: React.ReactNode;
-}> = ({ kicker, title, children }) => (
+}> = ({ title, children }) => (
   <section className="lp-page-intro">
     <div className="lp-container lp-page-intro-grid">
-      <div>
-        <Kicker className="lp-rise">{kicker}</Kicker>
-        <h1 className="lp-rise" style={{ "--i": 1 } as React.CSSProperties}>
-          {title}
-        </h1>
-      </div>
-      <p className="lp-rise" style={{ "--i": 2 } as React.CSSProperties}>
+      <h1 className="lp-rise">{title}</h1>
+      <p className="lp-rise" style={{ "--i": 1 } as React.CSSProperties}>
         {children}
       </p>
     </div>

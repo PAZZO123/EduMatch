@@ -1,3 +1,4 @@
+import type { GlyphName } from "./Glyphs";
 import type { IconName } from "./icons";
 
 /**
@@ -21,144 +22,30 @@ export interface IconItem {
 }
 
 /** Who does what: the decision path on the home page. */
-export const DECISION_PATH: (IconItem & { tag: string })[] = [
+export const DECISION_PATH: IconItem[] = [
   {
     icon: "rules",
-    tag: "Always",
     title: "Rules decide",
     text: "Each student's ranked choices, school capacity and entry requirements are applied the same way every time.",
   },
   {
     icon: "insight",
-    tag: "Only when needed",
     title: "AI supports",
     text: "If no listed choice works and the student agreed to alternatives, AI ranks other schools that still have seats.",
   },
   {
     icon: "approve",
-    tag: "Every time",
     title: "People approve",
     text: "Every proposal is a draft until an officer approves it, changes it with a reason, or rejects it.",
   },
 ];
 
 /** The four things every placement weighs, shown as a typographic list. */
-export const WEIGHED: { word: string; line: string }[] = [
-  { word: "Results", line: "who qualifies, and who goes first" },
-  { word: "Choices", line: "up to three, tried in order" },
-  { word: "Seats", line: "fixed, and never given twice" },
-  { word: "Rules", line: "the same for every student" },
-];
-
-/** Walkthrough data: the six student example from the SRS, with the expected results of the demo build. */
-export interface Try {
-  school: "A" | "B" | "C";
-  result: "placed" | "full" | "below";
-}
-export interface WalkStep {
-  id: string;
-  score: number;
-  choices: string;
-  tries: Try[];
-  placedAt: "A" | "B" | "C" | null;
-  line: string;
-}
-
-export const WALK_SCHOOLS: { id: "A" | "B" | "C"; seats: number; needs: number }[] = [
-  { id: "A", seats: 2, needs: 50 },
-  { id: "B", seats: 1, needs: 50 },
-  { id: "C", seats: 1, needs: 70 },
-];
-
-export const WALK_STEPS: WalkStep[] = [
-  {
-    id: "S1",
-    score: 90,
-    choices: "A, then B",
-    tries: [{ school: "A", result: "placed" }],
-    placedAt: "A",
-    line: "Student 1 scored 90. School A has seats and the cutoff is 50, so the first choice is placed.",
-  },
-  {
-    id: "S2",
-    score: 85,
-    choices: "A",
-    tries: [{ school: "A", result: "placed" }],
-    placedAt: "A",
-    line: "Student 2 scored 85 and also gets a first choice. School A now has no seats left.",
-  },
-  {
-    id: "S3",
-    score: 80,
-    choices: "A, then B",
-    tries: [
-      { school: "A", result: "full" },
-      { school: "B", result: "placed" },
-    ],
-    placedAt: "B",
-    line: "Student 3 scored 80. School A is full, so the second choice, School B, takes the seat.",
-  },
-  {
-    id: "S4",
-    score: 75,
-    choices: "C",
-    tries: [{ school: "C", result: "placed" }],
-    placedAt: "C",
-    line: "Student 4 scored 75. School C asks for 70, so the first choice is placed.",
-  },
-  {
-    id: "S5",
-    score: 65,
-    choices: "A, then C",
-    tries: [
-      { school: "A", result: "full" },
-      { school: "C", result: "below" },
-    ],
-    placedAt: null,
-    line: "Student 5 scored 65. School A is full and School C asks for 70. No proposal yet, so an officer decides next.",
-  },
-  {
-    id: "S6",
-    score: 45,
-    choices: "A",
-    tries: [{ school: "A", result: "below" }],
-    placedAt: null,
-    line: "Student 6 scored 45, below the cutoff of 50. The reason is recorded and an officer decides next.",
-  },
-];
-
-/** Capabilities, shown as an index beside a sample proposal. */
-export const CAPABILITIES: IconItem[] = [
-  {
-    icon: "import",
-    title: "Checked imports",
-    text: "Upload student and school files. Every row is checked, and nothing is saved until the data is clean.",
-  },
-  {
-    icon: "rules",
-    title: "Rules first allocation",
-    text: "Students are placed by priority, ranked choices, entry requirements and capacity.",
-  },
-  {
-    icon: "insight",
-    title: "AI ranked alternatives",
-    text: "For students who allowed alternatives, AI ranks other eligible schools that still have seats.",
-  },
-  {
-    icon: "reason",
-    title: "Reasons in plain language",
-    text: "Each proposal says why. Students left without a seat also get a suggested next step.",
-  },
-  {
-    icon: "approve",
-    title: "Human review",
-    text: "Officers approve, change with a recorded reason, or reject. Nothing is final until approved.",
-  },
-  {
-    icon: "record",
-    title: "Audit and export",
-    text: "Keep an audit log and placement history. Export approved placements and exceptions as CSV.",
-  },
+export const WEIGHED: { glyph: GlyphName; word: string; line: string }[] = [
+  { glyph: "results", word: "Results", line: "Who qualifies, and who goes first." },
+  { glyph: "choices", word: "Choices", line: "Up to three, tried in order." },
+  { glyph: "seats", word: "Seats", line: "Fixed, and never given twice." },
+  { glyph: "balance", word: "Rules", line: "The same for every student." },
 ];
 
 export interface Sample {
@@ -242,21 +129,6 @@ export const JOURNEY: JourneyStep[] = [
     title: "Review and approve",
     short: "Officers read the reasons and approve the final decisions.",
     long: "Read each proposal and its reasons. Authorized officers approve final decisions and export the results.",
-  },
-];
-
-export const STAKEHOLDERS: { who: string; text: string }[] = [
-  {
-    who: "For placement officers",
-    text: "Review each proposal with its reasons in front of you. Approve, change with a reason, or reject.",
-  },
-  {
-    who: "For school administrators",
-    text: "See capacity, reserved seats and approved seats, and how many students ranked each school.",
-  },
-  {
-    who: "For students",
-    text: "Listed choices come first, and every outcome has a reason a person can read and check.",
   },
 ];
 

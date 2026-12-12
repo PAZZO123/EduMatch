@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { Kicker, LandingButton } from "./ui";
+import { LandingButton } from "./ui";
 
 const HERO_VIDEO = "/media/building-character-inspiring-success.mp4";
 
@@ -55,15 +55,17 @@ export const Hero: React.FC<HeroProps> = ({ onExplorePlatform }) => {
       <div className="lp-hero-overlay" aria-hidden="true" />
 
       <div className="lp-container lp-hero-inner">
-        <Kicker className="lp-rise">AI assisted. Human approved.</Kicker>
-        <h1 id="hero-title" className="lp-rise" style={rise(1)}>
-          Better student placement. <em>Brighter futures.</em>
+        <h1 id="hero-title" className="lp-rise">
+          Better student
+          <br />
+          placement.
+          <em>Brighter futures.</em>
         </h1>
-        <p className="lp-hero-lead lp-rise" style={rise(2)}>
+        <p className="lp-hero-lead lp-rise" style={rise(1)}>
           EduMatch AI helps placement teams match O’Level students with suitable schools, using results, choices,
           school capacity and clear rules. Every decision stays with a person.
         </p>
-        <div className="lp-hero-actions lp-rise" style={rise(3)}>
+        <div className="lp-hero-actions lp-rise" style={rise(2)}>
           <LandingButton variant="light" arrow onClick={onExplorePlatform}>
             Explore the platform
           </LandingButton>
@@ -71,9 +73,6 @@ export const Hero: React.FC<HeroProps> = ({ onExplorePlatform }) => {
             See how it works
           </LandingButton>
         </div>
-        <p className="lp-hero-note lp-rise" style={rise(4)}>
-          Demonstration build. Synthetic data and demo policy.
-        </p>
       </div>
       <span className="lp-hero-stairs" aria-hidden="true" />
     </section>

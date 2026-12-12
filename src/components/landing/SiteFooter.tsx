@@ -11,11 +11,21 @@ interface SiteFooterProps {
 export const SiteFooter: React.FC<SiteFooterProps> = ({ onExplorePlatform, onSignIn }) => (
   <footer className="lp-footer">
     <div className="lp-container">
+      <div className="lp-footer-cta">
+        <div>
+          <h2>Ready to get started?</h2>
+          <p>Sign in to manage your placement workflow.</p>
+        </div>
+        <LandingButton arrow onClick={onSignIn}>
+          Sign in to EduMatch
+        </LandingButton>
+      </div>
+
       <div className="lp-footer-main">
         <div className="lp-footer-about">
           <a href="#home" className="lp-brand" aria-label="EduMatch AI home">
             <span className="lp-brand-mark">
-              <img src={logoMark} alt="" width={36} height={36} loading="lazy" />
+              <img src={logoMark} alt="" width={40} height={40} loading="lazy" />
             </span>
             <span className="lp-brand-name">
               EduMatch<span> AI</span>
@@ -25,7 +35,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onExplorePlatform, onSig
         </div>
 
         <nav className="lp-footer-links" aria-label="Footer explore">
-          <h2>Explore</h2>
+          <h3>Explore</h3>
           {NAV_ITEMS.map(({ id, label }) => (
             <a key={id} href={`#${id}`}>
               {label}
@@ -34,7 +44,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onExplorePlatform, onSig
         </nav>
 
         <nav className="lp-footer-links" aria-label="Footer platform">
-          <h2>Platform</h2>
+          <h3>Platform</h3>
           <button type="button" onClick={onExplorePlatform}>
             Placement workspace
           </button>
@@ -43,14 +53,6 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onExplorePlatform, onSig
           </button>
           <p>For authorized school placement teams.</p>
         </nav>
-
-        <div className="lp-footer-access">
-          <h2>Ready to get started?</h2>
-          <p>Sign in to manage your placement workflow.</p>
-          <LandingButton size="sm" onClick={onSignIn}>
-            Sign in to EduMatch
-          </LandingButton>
-        </div>
       </div>
 
       <div className="lp-footer-bottom">

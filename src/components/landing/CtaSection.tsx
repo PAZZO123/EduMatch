@@ -1,4 +1,5 @@
 import React from "react";
+import studentsGroup from "../../assets/images/students-group.webp";
 import { LandingButton } from "./ui";
 import { Reveal } from "./Reveal";
 
@@ -8,27 +9,22 @@ interface CtaSectionProps {
   secondary: { href: string; label: string };
 }
 
-/** Closing call to action: a light blue band with a rising stair of seats, the brand's pathway motif. */
+/** Closing call to action: a short statement and two actions over a dimmed photograph of students. */
 export const CtaSection: React.FC<CtaSectionProps> = ({ onExplorePlatform, secondary }) => (
   <section className="lp-cta" aria-labelledby="cta-title">
-    <span className="lp-cta-stairs" aria-hidden="true">
-      <i />
-      <i />
-      <i />
-      <i />
-      <i />
-    </span>
+    <img className="lp-cta-bg" src={studentsGroup} alt="" width={638} height={480} loading="lazy" decoding="async" />
+    <div className="lp-cta-dim" aria-hidden="true" />
     <div className="lp-container lp-cta-inner">
-      <Reveal>
+      <Reveal className="lp-cta-copy">
         <h2 id="cta-title">
           Make the next <em>placement</em> count.
         </h2>
         <p>Bring clarity to your team’s O’Level placement.</p>
         <div className="lp-cta-actions">
-          <LandingButton arrow onClick={onExplorePlatform}>
+          <LandingButton variant="light" arrow onClick={onExplorePlatform}>
             Open the platform
           </LandingButton>
-          <LandingButton variant="secondary" href={secondary.href}>
+          <LandingButton variant="outline-light" href={secondary.href}>
             {secondary.label}
           </LandingButton>
         </div>
