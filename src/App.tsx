@@ -161,6 +161,7 @@ export default function App() {
       <LandingPage
         onExplorePlatform={handleExplorePlatform}
         onSignIn={handleSignIn}
+        isSignedIn={isAuthenticated}
       />
     );
   }

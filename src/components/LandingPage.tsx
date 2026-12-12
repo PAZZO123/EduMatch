@@ -1,58 +1,91 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { ApproachPage } from "./landing/ApproachPage";
 import { CtaSection } from "./landing/CtaSection";
 import { HomePage } from "./landing/HomePage";
 import { HowItWorksPage } from "./landing/HowItWorksPage";
 import { SiteFooter } from "./landing/SiteFooter";
 import { SiteHeader } from "./landing/SiteHeader";
-import { useDocumentTitle, useHashPage } from "./landing/hooks";
+import { TeamPage } from "./landing/TeamPage";
+import { usePageMetadata } from "./landing/hooks";
+import { handleInternalLink, PATHS, usePage } from "./landing/router";
 import type { LandingPageId } from "./landing/content";
 import "./landing/landing.css";
 
 interface LandingPageProps {
   onExplorePlatform: () => void;
   onSignIn: () => void;
+  isSignedIn: boolean;
 }
 
-const PAGE_TITLES: Record<LandingPageId, string> = {
-  home: "EduMatch AI school placement with AI support",
-  "how-it-works": "How EduMatch AI works",
-  "our-approach": "Our approach to school placement",
+const PAGE_META: Record<LandingPageId, { title: string; description: string }> = {
+  home: {
+    title: "EduMatch AI school placement with AI support",
+    description:
+      "EduMatch AI helps placement teams match O’Level students with suitable schools using results, preferences, school capacity and clear rules. AI assisted and human approved.",
+  },
+  "how-it-works": {
+    title: "How EduMatch AI works",
+    description:
+      "From file to final decision in four steps: check the data, apply the placement rules, let AI suggest alternatives, and have a person approve.",
+  },
+  "our-approach": {
+    title: "Our approach to school placement",
+    description:
+      "Rules decide, AI supports and people approve. How EduMatch AI keeps school placement consistent and accountable.",
+  },
+  dev: {
+    title: "The team behind EduMatch AI",
+    description: "Meet the people behind EduMatch AI and the part of the work each of them leads.",
+  },
 };
 
-/** What the closing call to action offers besides "Open the platform". The home page has no closing section. */
-const CTA_SECONDARY: Record<Exclude<LandingPageId, "home">, { href: string; label: string }> = {
-  "how-it-works": { href: "#our-approach", label: "Our approach" },
-  "our-approach": { href: "#how-it-works", label: "See how it works" },
+/** What the closing call to action offers besides "Open the platform". Pages left out here have no closing section. */
+const CTA_SECONDARY: Partial<Record<LandingPageId, { href: string; label: string }>> = {
+  "how-it-works": { href: PATHS["our-approach"], label: "Our approach" },
+  "our-approach": { href: PATHS["how-it-works"], label: "See how it works" },
 };
 
 /**
- * Public site shell. Pages are switched by the URL hash (#home, #how-it-works, #our-approach), which keeps
- * deep links working without a router. Sections live in ./landing, copy in ./landing/content.ts.
+ * Public site shell. Each page has its own path (see ./landing/router.ts). Sections live in ./landing, copy in
+ * ./landing/content.ts.
  */
-export const LandingPage: React.FC<LandingPageProps> = ({ onExplorePlatform, onSignIn }) => {
-  const page = useHashPage();
-  useDocumentTitle(PAGE_TITLES[page]);
+export const LandingPage: React.FC<LandingPageProps> = ({ onExplorePlatform, onSignIn, isSignedIn }) => {
+  const page = usePage();
+  usePageMetadata(PAGE_META[page].title, PAGE_META[page].description, PATHS[page]);
+  const secondary = CTA_SECONDARY[page];
+
+  // After moving between pages, put keyboard and screen reader users at the start of the new content.
+  const mainRef = useRef<HTMLElement>(null);
+  const shownPage = useRef(page);
+  useEffect(() => {
+    if (shownPage.current === page) return;
+    shownPage.current = page;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    mainRef.current?.focus({ preventScroll: true });
+  }, [page]);
 
   return (
-    <div className={`edumatch-landing lp-page-${page}`}>
+    <div className={`edumatch-landing lp-page-${page}`} onClick={handleInternalLink}>
       <a
         className="lp-skip"
         href="#main-content"
         onClick={(event) => {
           event.preventDefault();
-          document.getElementById("main-content")?.focus();
+          mainRef.current?.focus();
         }}
       >
         Skip to content
       </a>
-      <SiteHeader page={page} onSignIn={onSignIn} />
+      <SiteHeader page={page} isSignedIn={isSignedIn} onSignIn={onSignIn} />
 
-      <main id="main-content" tabIndex={-1}>
-        {page === "home" && <HomePage onExplorePlatform={onExplorePlatform} />}
-        {page === "how-it-works" && <HowItWorksPage />}
-        {page === "our-approach" && <ApproachPage />}
-        {page !== "home" && <CtaSection onExplorePlatform={onExplorePlatform} secondary={CTA_SECONDARY[page]} />}
+      <main ref={mainRef} id="main-content" tabIndex={-1}>
+        <div key={page} className="lp-page-enter">
+          {page === "home" && <HomePage onExplorePlatform={onExplorePlatform} />}
+          {page === "how-it-works" && <HowItWorksPage />}
+          {page === "our-approach" && <ApproachPage />}
+          {page === "dev" && <TeamPage />}
+          {secondary && <CtaSection onExplorePlatform={onExplorePlatform} secondary={secondary} />}
+        </div>
       </main>
 
       <SiteFooter onExplorePlatform={onExplorePlatform} onSignIn={onSignIn} />

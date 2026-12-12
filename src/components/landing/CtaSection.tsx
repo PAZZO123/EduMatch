@@ -1,5 +1,6 @@
 import React from "react";
-import studentsGroup from "../../assets/images/students-group.webp";
+import { Photo } from "./Photo";
+import { PHOTOS } from "./photos";
 import { LandingButton } from "./ui";
 import { Reveal } from "./Reveal";
 
@@ -12,7 +13,7 @@ interface CtaSectionProps {
 /** Closing call to action: a short statement and two actions over a dimmed photograph of students. */
 export const CtaSection: React.FC<CtaSectionProps> = ({ onExplorePlatform, secondary }) => (
   <section className="lp-cta" aria-labelledby="cta-title">
-    <img className="lp-cta-bg" src={studentsGroup} alt="" width={638} height={480} loading="lazy" decoding="async" />
+    <Photo className="lp-cta-bg" photo={PHOTOS.studentsPlacement} alt="" sizes="100vw" />
     <div className="lp-cta-dim" aria-hidden="true" />
     <div className="lp-container lp-cta-inner">
       <Reveal className="lp-cta-copy">

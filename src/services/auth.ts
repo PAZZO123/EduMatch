@@ -163,7 +163,7 @@ export const authService = {
     password: string;
     role: 'Placement Officer' | 'School Administrator';
     department?: string;
-  }): Promise<{ success: boolean; error?: string; user?: UserAccount }> {
+  }): Promise<{ success: boolean; pending?: boolean; error?: string; user?: UserAccount }> {
     try {
       const res = await http.post<any>('/auth/register', {
         name: params.name.trim(),
@@ -173,7 +173,7 @@ export const authService = {
         department: params.department
       });
       // Not signed in yet: surface the pending-activation message instead of entering the app.
-      return { success: false, error: res.message };
+      return { success: false, pending: true, error: res.message };
     } catch (err: any) {
       return { success: false, error: errorMessage(err, 'Registration could not be completed.') };
     }

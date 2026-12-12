@@ -1,20 +1,24 @@
 import React, { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import logoMark from "../../assets/logo-192.png";
+import logoMark from "../../assets/logo.svg";
+import logoMarkLight from "../../assets/logo-light.svg";
 import { NAV_ITEMS, type LandingPageId } from "./content";
 import { useScrolled } from "./hooks";
+import { PATHS } from "./router";
 import { LandingButton } from "./ui";
 
 interface SiteHeaderProps {
   page: LandingPageId;
+  /** Changes the header button from "Get started" to a way back into the workspace. */
+  isSignedIn: boolean;
   onSignIn: () => void;
 }
 
 /**
- * Fixed header. It floats transparently over the home hero and turns solid white once the
- * page scrolls, the mobile menu is open, or an inner page (which has no hero) is showing.
+ * Fixed, transparent header. Text is light over the home hero and dark everywhere else. Once the page scrolls it
+ * gains a see through frosted backing, so content passing underneath never collides with the links.
  */
-export const SiteHeader: React.FC<SiteHeaderProps> = ({ page, onSignIn }) => {
+export const SiteHeader: React.FC<SiteHeaderProps> = ({ page, isSignedIn, onSignIn }) => {
   const scrolled = useScrolled();
   const [menuOpen, setMenuOpen] = useState(false);
   const solid = page !== "home" || scrolled || menuOpen;
@@ -29,11 +33,13 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ page, onSignIn }) => {
   }, [menuOpen]);
 
   return (
-    <header className={`lp-header${solid ? " is-solid" : ""}`}>
+    <header
+      className={`lp-header${solid ? " is-solid" : ""}${scrolled ? " is-frosted" : ""}${menuOpen ? " is-open" : ""}`}
+    >
       <div className="lp-container lp-header-inner">
-        <a href="#home" className="lp-brand" aria-label="EduMatch AI home">
+        <a href={PATHS.home} className="lp-brand" aria-label="EduMatch AI home">
           <span className="lp-brand-mark">
-            <img src={logoMark} alt="" width={36} height={36} />
+            <img src={solid ? logoMark : logoMarkLight} alt="" width={36} height={36} />
           </span>
           <span className="lp-brand-name">
             EduMatch<span> AI</span>
@@ -42,7 +48,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ page, onSignIn }) => {
 
         <nav className="lp-nav" aria-label="Main navigation">
           {NAV_ITEMS.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} aria-current={page === id ? "page" : undefined}>
+            <a key={id} href={PATHS[id]} aria-current={page === id ? "page" : undefined}>
               {label}
             </a>
           ))}
@@ -54,7 +60,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ page, onSignIn }) => {
             variant={solid ? "primary" : "outline-light"}
             onClick={onSignIn}
           >
-            Sign in
+            {isSignedIn ? "Dashboard" : "Get started"}
           </LandingButton>
           <button
             type="button"
@@ -75,7 +81,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ page, onSignIn }) => {
             {NAV_ITEMS.map(({ id, label }) => (
               <a
                 key={id}
-                href={`#${id}`}
+                href={PATHS[id]}
                 aria-current={page === id ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
               >

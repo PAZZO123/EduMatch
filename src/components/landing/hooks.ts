@@ -1,36 +1,41 @@
 import { useEffect, useState } from "react";
-import type { LandingPageId } from "./content";
 
-const readPage = (): LandingPageId => {
-  const hash = window.location.hash;
-  if (hash === "#how-it-works") return "how-it-works";
-  if (hash === "#our-approach" || hash === "#principles") return "our-approach";
-  return "home";
-};
-
-/** The public site is a single view switched by the URL hash, so deep links keep working. */
-export function useHashPage(): LandingPageId {
-  const [page, setPage] = useState<LandingPageId>(readPage);
+/**
+ * Sets the tab title, description and sharing tags for the page on screen, plus its canonical address. The
+ * values from index.html come back when the public site is left (sign in, workspace).
+ */
+export function usePageMetadata(title: string, description: string, path: string) {
   useEffect(() => {
-    const sync = () => {
-      setPage(readPage());
-      window.scrollTo({ top: 0, behavior: "instant" });
-    };
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
-  }, []);
-  return page;
-}
-
-/** Sets the tab title while the public site is mounted, and restores the previous one afterwards. */
-export function useDocumentTitle(title: string) {
-  useEffect(() => {
-    const previous = document.title;
+    const previousTitle = document.title;
     document.title = title;
+
+    const url = window.location.origin + path;
+    const restore = (
+      [
+        ['meta[name="description"]', "meta", { name: "description" }, "content", description],
+        ['meta[property="og:title"]', "meta", { property: "og:title" }, "content", title],
+        ['meta[property="og:description"]', "meta", { property: "og:description" }, "content", description],
+        ['meta[property="og:url"]', "meta", { property: "og:url" }, "content", url],
+        ['link[rel="canonical"]', "link", { rel: "canonical" }, "href", url],
+      ] as const
+    ).map(([selector, tag, identity, attribute, value]) => {
+      let element = document.head.querySelector(selector);
+      const created = !element;
+      if (!element) {
+        element = document.createElement(tag);
+        Object.entries(identity).forEach(([name, text]) => element!.setAttribute(name, text));
+        document.head.appendChild(element);
+      }
+      const previous = element.getAttribute(attribute);
+      element.setAttribute(attribute, value);
+      return () => (created ? element!.remove() : element!.setAttribute(attribute, previous ?? ""));
+    });
+
     return () => {
-      document.title = previous;
+      document.title = previousTitle;
+      restore.forEach((undo) => undo());
     };
-  }, [title]);
+  }, [title, description, path]);
 }
 
 /** True once the page has scrolled past `offset` px. Only re-renders when the answer changes. */

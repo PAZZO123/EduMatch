@@ -251,15 +251,25 @@
 }
 .lp-header.is-solid {
   color: var(--lp-text);
+}
+.lp-header.is-frosted {
+  background: rgba(255, 255, 255, 0.62);
+  border-bottom-color: rgba(226, 232, 240, 0.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+.lp-header.is-open {
   background: rgba(255, 255, 255, 0.97);
-  border-bottom-color: var(--lp-border);
 }
 .lp-header-inner {
   height: var(--lp-header-h);
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 24px;
+}
+.lp-header-inner > .lp-brand {
+  justify-self: start;
 }
 .lp-brand {
   display: inline-flex;
@@ -298,7 +308,7 @@
   display: flex;
   align-items: center;
   gap: 40px;
-  margin-left: auto;
+  grid-column: 2;
 }
 /* A thin line grows under the link you hover or are on. */
 .lp-nav a {
@@ -335,6 +345,8 @@
   background: var(--lp-accent);
 }
 .lp-header-actions {
+  grid-column: 3;
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -491,11 +503,17 @@
 .lp-photo--wide img {
   object-position: center 40%;
 }
+.lp-page-how-it-works .lp-photo--wide img {
+  object-position: center 55%;
+}
+.lp-page-our-approach .lp-photo--wide img {
+  object-position: center 18%;
+}
 .lp-photo--tall {
   aspect-ratio: 4 / 5;
 }
 .lp-photo--tall img {
-  object-position: 62% center;
+  object-position: 52% center;
 }
 
 /* ---------- 7. Home ---------- */
@@ -555,6 +573,46 @@
 .lp-flow3-copy p {
   max-width: 24em;
   margin-top: 10px;
+}
+
+/* Partner recognition: one quiet sentence, then the official logos at balanced sizes */
+.lp-partners {
+  margin-top: clamp(64px, 8vw, 112px);
+}
+.lp-partners {
+  text-align: center;
+}
+.lp-partners p {
+  color: var(--lp-muted);
+  font-size: 0.875rem;
+}
+.lp-partners ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 32px clamp(64px, 15vw, 240px);
+  margin-top: 28px;
+}
+.lp-partners img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: var(--logo-h);
+}
+/* Once revealed, each logo drifts a few pixels on its own slow loop, offset from the other. */
+.lp-partners li.is-visible img {
+  animation: lp-float 7s ease-in-out infinite;
+  animation-delay: calc(var(--float-i, 0) * -3.5s);
+}
+@keyframes lp-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 /* The challenge: four things every placement weighs, drawn large with no containers */
@@ -1199,6 +1257,100 @@
   font: 700 16px "Open Sans", sans-serif;
 }
 
+/* ---------- Team (/dev): an editorial list that steps down like the hero stairs ---------- */
+.lp-team {
+  padding-bottom: var(--lp-section-y);
+}
+.lp-team-list {
+  --tread: clamp(0px, 4.5vw, 56px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-member {
+  --indent: calc(var(--step) * var(--tread));
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) minmax(0, 300px);
+  align-items: center;
+  column-gap: clamp(20px, 3vw, 40px);
+  padding-block: clamp(28px, 3.5vw, 44px);
+  padding-left: calc(var(--indent) + clamp(20px, 2.5vw, 32px));
+}
+/* The tread reaches back under the riser above, so the line stays unbroken. */
+.lp-member::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: max(0px, calc(var(--indent) - var(--tread)));
+  height: 1px;
+  background: var(--lp-border);
+}
+.lp-member::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--indent);
+  width: 2px;
+  background: var(--lp-accent);
+  opacity: 0.45;
+  transition: opacity 0.3s var(--lp-ease);
+}
+.lp-member:hover::after {
+  opacity: 1;
+}
+/* Close the list from the last riser to the edge. */
+.lp-member:last-child {
+  background: linear-gradient(var(--lp-border), var(--lp-border)) right bottom / calc(100% - var(--indent)) 1px no-repeat;
+}
+.lp-member-name {
+  margin: 0;
+  color: var(--lp-accent-text);
+  font-size: clamp(1.375rem, 2.4vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.lp-member-name span {
+  display: block;
+  color: var(--lp-primary);
+  font-weight: 800;
+}
+.lp-member-role {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.tm {
+  width: 80px;
+  height: 80px;
+  fill: none;
+  stroke: var(--lp-secondary);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tm-accent {
+  fill: var(--lp-accent);
+  stroke: none;
+}
+.tm-on-accent {
+  stroke: #fff;
+  stroke-width: 4;
+}
+.lp-member.is-visible .tm-line {
+  stroke-dasharray: 1;
+  animation: tm-draw 1.3s var(--lp-ease) calc(var(--step) * 80ms) both;
+}
+@keyframes tm-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
 /* ---------- 10. Closing call to action ---------- */
 .lp-cta {
   position: relative;
@@ -1214,7 +1366,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 40%;
+  object-position: center 30%;
 }
 /* A flat navy dim, strong enough for white text over the whole photograph */
 .lp-cta-dim {
@@ -1433,6 +1585,20 @@
   }
 }
 
+/* A short fade as one page replaces another. Opacity only, so sticky and fixed children are unaffected. */
+.lp-page-enter {
+  animation: lp-page-enter 0.35s var(--lp-ease);
+}
+@keyframes lp-page-enter {
+  from {
+    opacity: 0;
+  }
+}
+/* The page receives focus after navigation; that needs no visible ring. */
+.edumatch-landing #main-content:focus {
+  outline: none;
+}
+
 /* ---------- 13. Responsive ---------- */
 @media (max-width: 1100px) {
   .lp-facts {
@@ -1465,6 +1631,14 @@
   }
   .lp-nav {
     display: none;
+  }
+  /* No centre links here, so the header is simply brand on the left and actions on the right */
+  .lp-header-inner {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+  .lp-header-inner > .lp-header-actions {
+    grid-column: 2;
   }
   .lp-menu-toggle {
     display: grid;
@@ -1603,6 +1777,12 @@
 }
 
 @media (max-width: 640px) {
+  .lp-partners ul {
+    gap: 28px 40px;
+  }
+  .lp-partners img {
+    height: calc(var(--logo-h) * 0.75);
+  }
   .lp-weighed {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 40px;
@@ -1680,6 +1860,28 @@
   }
   .lp-btn--sm {
     padding-inline: 18px;
+  }
+}
+
+@media (max-width: 860px) {
+  .lp-team-list {
+    --tread: 8px;
+  }
+  .lp-member {
+    grid-template-columns: 52px minmax(0, 1fr);
+    column-gap: 16px;
+    padding-left: calc(var(--indent) + 16px);
+  }
+  .lp-member .tm {
+    width: 52px;
+    height: 52px;
+    grid-row: span 2;
+    align-self: start;
+    stroke-width: 3.4;
+  }
+  .lp-member-role {
+    margin-top: 8px;
+    font-size: 0.9375rem;
   }
 }
 

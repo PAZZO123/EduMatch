@@ -1,6 +1,7 @@
 import React from "react";
-import logoMark from "../../assets/logo-192.png";
+import logoMark from "../../assets/logo.svg";
 import { NAV_ITEMS } from "./content";
+import { PATHS } from "./router";
 import { LandingButton } from "./ui";
 
 interface SiteFooterProps {
@@ -23,7 +24,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onExplorePlatform, onSig
 
       <div className="lp-footer-main">
         <div className="lp-footer-about">
-          <a href="#home" className="lp-brand" aria-label="EduMatch AI home">
+          <a href={PATHS.home} className="lp-brand" aria-label="EduMatch AI home">
             <span className="lp-brand-mark">
               <img src={logoMark} alt="" width={40} height={40} loading="lazy" />
             </span>
@@ -37,7 +38,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onExplorePlatform, onSig
         <nav className="lp-footer-links" aria-label="Footer explore">
           <h3>Explore</h3>
           {NAV_ITEMS.map(({ id, label }) => (
-            <a key={id} href={`#${id}`}>
+            <a key={id} href={PATHS[id]}>
               {label}
             </a>
           ))}

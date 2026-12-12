@@ -69,7 +69,7 @@ export const Hero: React.FC<HeroProps> = ({ onExplorePlatform }) => {
           <LandingButton variant="light" arrow onClick={onExplorePlatform}>
             Explore the platform
           </LandingButton>
-          <LandingButton variant="outline-light" href="#how-it-works">
+          <LandingButton variant="outline-light" href="/how-it-works">
             See how it works
           </LandingButton>
         </div>

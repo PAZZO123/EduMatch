@@ -7,7 +7,7 @@ import type { IconName } from "./icons";
  * approved", "plain language". Technical ids and CSS are unaffected.
  */
 
-export type LandingPageId = "home" | "how-it-works" | "our-approach";
+export type LandingPageId = "home" | "how-it-works" | "our-approach" | "dev";
 
 export const NAV_ITEMS: { id: LandingPageId; label: string }[] = [
   { id: "home", label: "Home" },
@@ -188,4 +188,25 @@ export const OPENNESS: { title: string; text: string }[] = [
     title: "People stay accountable",
     text: "Proposals stay drafts until an authorized officer approves them, and every decision goes in the audit log.",
   },
+];
+
+/**
+ * The team page (/dev, deliberately not in the navigation). Names and roles are exactly as the team gave them.
+ * Do not add biographies, achievements or photographs that the people themselves have not provided.
+ */
+export type TeamMarkName = "experience" | "data" | "backend" | "features" | "quality";
+
+export interface TeamPerson {
+  familyName: string;
+  givenNames: string;
+  role: string;
+  mark: TeamMarkName;
+}
+
+export const TEAM: TeamPerson[] = [
+  { familyName: "TUYISHIME", givenNames: "Eric", role: "Application User Experience & Documentation", mark: "experience" },
+  { familyName: "TUYISINGIZE", givenNames: "Devotha", role: "Data & AI Lead", mark: "data" },
+  { familyName: "MBABAZI", givenNames: "Patrick Straton", role: "Backend, AI Engineering & Hosting", mark: "backend" },
+  { familyName: "UFITUMURAGE", givenNames: "Arcade", role: "Placement Features (Frontend)", mark: "features" },
+  { familyName: "BAREKE IRADUKUNDA", givenNames: "Lionel", role: "QA, Security & Release", mark: "quality" },
 ];

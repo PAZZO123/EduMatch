@@ -1,13 +1,11 @@
 import React from "react";
 import { WEIGHED } from "./content";
-import { PlacementReports } from "./PlacementReports";
 import { DecisionPath } from "./DecisionPath";
 import { Glyph } from "./Glyphs";
 import { Hero } from "./Hero";
-import { Journey } from "./Journey";
+import { PartnerStrip } from "./PartnerStrip";
 import { Reveal } from "./Reveal";
 import { Safeguards } from "./Safeguards";
-import { ArrowLink } from "./ui";
 
 export const HomePage: React.FC<{ onExplorePlatform: () => void }> = ({ onExplorePlatform }) => (
   <>
@@ -28,10 +26,11 @@ export const HomePage: React.FC<{ onExplorePlatform: () => void }> = ({ onExplor
           </div>
         </Reveal>
         <DecisionPath />
+        <PartnerStrip />
       </div>
     </section>
 
-    {/* The challenge: four things every placement weighs, then a worked example to step through */}
+    {/* The challenge: four things every placement weighs */}
     <section className="lp-section lp-section--tint lp-challenge" aria-labelledby="challenge-title">
       <div className="lp-container">
         <Reveal className="lp-head-wide">
@@ -51,31 +50,6 @@ export const HomePage: React.FC<{ onExplorePlatform: () => void }> = ({ onExplor
             </Reveal>
           ))}
         </ul>
-      </div>
-    </section>
-
-    {/* The three placement outcomes as report slips */}
-    <section className="lp-section" aria-labelledby="capabilities-title">
-      <div className="lp-container">
-        <Reveal className="lp-head-wide">
-          <h2 id="capabilities-title" className="lp-display">
-            Everything a placement team needs, <em>from upload to export.</em>
-          </h2>
-        </Reveal>
-        <PlacementReports />
-      </div>
-    </section>
-
-    {/* Process overview as a route */}
-    <section className="lp-section lp-section--route" aria-labelledby="route-title">
-      <div className="lp-container">
-        <Reveal className="lp-route-head">
-          <h2 id="route-title" className="lp-display">
-            Four steps from file to <em>final decision.</em>
-          </h2>
-          <ArrowLink href="#how-it-works">See the full process</ArrowLink>
-        </Reveal>
-        <Journey />
       </div>
     </section>
 

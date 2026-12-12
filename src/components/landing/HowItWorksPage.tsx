@@ -1,7 +1,10 @@
 import React from "react";
-import placementTeam from "../../assets/images/placement-team.webp";
 import { AI_DOES, JOURNEY, RULES_DO } from "./content";
 import { Icon } from "./icons";
+import { Journey } from "./Journey";
+import { PlacementReports } from "./PlacementReports";
+import { Photo } from "./Photo";
+import { PHOTOS } from "./photos";
 import { Reveal } from "./Reveal";
 import { StageArt, type StageKind } from "./StageArt";
 import { PageIntro } from "./ui";
@@ -30,15 +33,38 @@ export const HowItWorksPage: React.FC = () => (
 
     <div className="lp-container">
       <Reveal as="figure" className="lp-photo lp-photo--wide">
-        <img
-          src={placementTeam}
-          alt="Secondary school students in light blue uniforms looking at a laptop and notebooks together on a school campus"
-          width={1376}
-          height={768}
-          decoding="async"
+        <Photo
+          photo={PHOTOS.computerLab}
+          alt="Students in white shirts and navy ties working on laptops at their desks in a bright classroom"
+          sizes="(min-width: 1200px) 1120px, calc(100vw - 40px)"
+          priority
         />
       </Reveal>
     </div>
+
+    {/* The three placement outcomes as report slips */}
+    <section className="lp-section" aria-labelledby="capabilities-title">
+      <div className="lp-container">
+        <Reveal className="lp-head-wide">
+          <h2 id="capabilities-title" className="lp-display">
+            Everything a placement team needs, <em>from upload to export.</em>
+          </h2>
+        </Reveal>
+        <PlacementReports />
+      </div>
+    </section>
+
+    {/* Process overview as a route */}
+    <section className="lp-section lp-section--route" aria-labelledby="route-title">
+      <div className="lp-container">
+        <Reveal className="lp-route-head">
+          <h2 id="route-title" className="lp-display">
+            Four steps from file to <em>final decision.</em>
+          </h2>
+        </Reveal>
+        <Journey />
+      </div>
+    </section>
 
     {/* One continuous route. Each stage has its own illustration, joined by the same dashed line. */}
     <section className="lp-section" aria-labelledby="stages-title">

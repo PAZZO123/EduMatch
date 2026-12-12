@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { authService, UserAccount } from '../services/auth';
 import { RoleBadge } from './RoleBadge';
-import faviconImg from '../assets/favicon.png';
+import logoMark from '../assets/logo-light.svg';
 
 interface SidebarProps {
   currentView: string;
@@ -115,12 +115,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Top Branding Section */}
       <div className="admin-nav-scroll flex-1 min-h-0 overflow-y-auto p-4 sm:p-5">
         <div className="flex items-center gap-3">
-          <img src={faviconImg} alt="" className="h-12 w-12 lg:h-14 lg:w-14 object-contain shrink-0" style={{ filter: 'drop-shadow(0 0 4px white)' }} />
+          <img src={logoMark} alt="" className="h-12 w-12 lg:h-14 lg:w-14 object-contain shrink-0" />
 
           <div className="min-w-0 flex-1">
             <div className="text-white font-bold text-[15px] tracking-tight leading-tight flex items-center gap-1.5">
               <span>EduMatch</span>
-              <span className="text-[#20B2AA] font-bold text-xs px-1.5 py-0.2 rounded bg-white/10">
+              <span className="text-[#bcd6f7] font-bold text-xs px-1.5 py-0.2 rounded bg-white/10">
                 AI
               </span>
             </div>

@@ -1,8 +1,8 @@
 import React from "react";
-import classroom from "../../assets/images/classroom.webp";
-import studentsWalking from "../../assets/images/students-walking.webp";
 import { OPENNESS, PRINCIPLES } from "./content";
 import { Icon } from "./icons";
+import { Photo } from "./Photo";
+import { PHOTOS } from "./photos";
 import { Reveal } from "./Reveal";
 import { PageIntro } from "./ui";
 
@@ -21,12 +21,11 @@ export const ApproachPage: React.FC = () => (
 
     <div className="lp-container">
       <Reveal as="figure" className="lp-photo lp-photo--wide">
-        <img
-          src={studentsWalking}
-          alt="Six students in navy uniforms walking together across a school courtyard, carrying their books"
-          width={1376}
-          height={768}
-          decoding="async"
+        <Photo
+          photo={PHOTOS.studentsReading}
+          alt="Two students in school uniform reading at wooden desks in a bright classroom, one in a grey sweater and glasses"
+          sizes="(min-width: 1200px) 1120px, calc(100vw - 40px)"
+          priority
         />
       </Reveal>
     </div>
@@ -35,13 +34,10 @@ export const ApproachPage: React.FC = () => (
     <section className="lp-section" aria-labelledby="principles-title">
       <div className="lp-container lp-split lp-split--approach">
         <Reveal as="figure" className="lp-photo lp-photo--tall">
-          <img
-            src={classroom}
-            alt="Students in maroon uniforms reading and writing at wooden desks in a bright classroom"
-            width={1200}
-            height={896}
-            loading="lazy"
-            decoding="async"
+          <Photo
+            photo={PHOTOS.classroomListening}
+            alt="Students in white shirts, green ties and grey sweaters listening attentively in a classroom"
+            sizes="(min-width: 961px) 520px, calc(100vw - 40px)"
           />
         </Reveal>
         <div className="lp-approach-copy">
