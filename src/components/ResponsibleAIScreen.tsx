@@ -57,21 +57,21 @@ export const ResponsibleAIScreen: React.FC = () => {
     <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6 lg:space-y-8">
       {/* Header */}
       <div className="border-b border-[#E2E8F0] pb-5">
-        <div className="text-xs font-semibold text-[#20B2AA] mb-1">
+        <h1 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+          Responsible AI <span className="text-accent-text">Framework</span>
+        </h1>
+        <div className="text-xs font-semibold text-accent-text mt-1">
           Institutional Governance & Ethics
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#0077B6] tracking-tight">
-          Responsible AI Framework
-        </h1>
         <p className="text-sm text-[#64748B] mt-1 max-w-2xl">
           Designed specifically for Rwanda public-sector education infrastructure. Grounded in deterministic constraints, mathematical transparency, and inviolable human authority.
         </p>
       </div>
 
       {/* Slogan Banner */}
-      <div className="p-6 bg-gradient-to-r from-[#0077B6] to-[#00669D] text-white rounded-[8px] shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="p-6 bg-gradient-to-r from-brand to-brand-2 text-white rounded-2xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <div className="text-xs font-mono uppercase tracking-wider text-blue-200 mb-1">
+          <div className="text-xs font-mono text-blue-200 mb-1">
             Governing Directive
           </div>
           <div className="text-xl sm:text-2xl font-extrabold tracking-tight">
@@ -89,45 +89,45 @@ export const ResponsibleAIScreen: React.FC = () => {
 
       {/* 14. Four Pillars of Responsible AI */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 bg-white rounded-[8px] border border-[#E2E8F0] space-y-2">
-          <div className="w-8 h-8 rounded-[6px] bg-blue-50 border border-blue-100 text-[#0077B6] flex items-center justify-center font-bold text-xs">
+        <div className="p-5 bg-white rounded-2xl border border-[#E2E8F0] space-y-2">
+          <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-100 text-brand flex items-center justify-center font-bold text-xs">
             <UserCheck className="w-4 h-4" />
           </div>
-          <div className="text-sm font-bold text-[#0077B6]">Human Oversight</div>
-          <div className="text-2xl font-bold font-mono text-[#0077B6] tabular-nums">100%</div>
+          <div className="text-sm font-bold text-brand">Human Oversight</div>
+          <div className="text-2xl font-bold font-mono text-brand tabular-nums">100%</div>
           <p className="text-xs text-[#64748B] leading-relaxed">
             Final placement requires officer approval. No autonomous write access to student records.
           </p>
         </div>
 
-        <div className="p-5 bg-white rounded-[8px] border border-[#E2E8F0] space-y-2">
-          <div className="w-8 h-8 rounded-[6px] bg-teal-50 border border-teal-100 text-[#20B2AA] flex items-center justify-center font-bold text-xs">
+        <div className="p-5 bg-white rounded-2xl border border-[#E2E8F0] space-y-2">
+          <div className="w-8 h-8 rounded-xl bg-teal-50 border border-teal-100 text-accent-text flex items-center justify-center font-bold text-xs">
             <Eye className="w-4 h-4" />
           </div>
-          <div className="text-sm font-bold text-[#0077B6]">Explainability</div>
-          <div className="text-2xl font-bold font-mono text-[#20B2AA] tabular-nums">100%</div>
+          <div className="text-sm font-bold text-brand">Explainability</div>
+          <div className="text-2xl font-bold font-mono text-accent-text tabular-nums">100%</div>
           <p className="text-xs text-[#64748B] leading-relaxed">
             Every recommendation explains the exact factors used: eligibility, preference, capacity, and rules.
           </p>
         </div>
 
-        <div className="p-5 bg-white rounded-[8px] border border-[#E2E8F0] space-y-2">
-          <div className="w-8 h-8 rounded-[6px] bg-emerald-50 border border-emerald-100 text-[#20B2AA] flex items-center justify-center font-bold text-xs">
+        <div className="p-5 bg-white rounded-2xl border border-[#E2E8F0] space-y-2">
+          <div className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">
             <ShieldCheck className="w-4 h-4" />
           </div>
-          <div className="text-sm font-bold text-[#0077B6]">Rule Compliance</div>
-          <div className="text-2xl font-bold font-mono text-[#20B2AA] tabular-nums">Every run</div>
+          <div className="text-sm font-bold text-brand">Rule Compliance</div>
+          <div className="text-2xl font-bold font-mono text-emerald-700 tabular-nums">Every run</div>
           <p className="text-xs text-[#64748B] leading-relaxed">
             The backend independently re-checks capacity, eligibility, uniqueness and preference authority before saving a plan or an approval.
           </p>
         </div>
 
-        <div className="p-5 bg-white rounded-[8px] border border-[#E2E8F0] space-y-2">
-          <div className="w-8 h-8 rounded-[6px] bg-slate-50 border border-slate-200 text-[#0077B6] flex items-center justify-center font-bold text-xs">
+        <div className="p-5 bg-white rounded-2xl border border-[#E2E8F0] space-y-2">
+          <div className="w-8 h-8 rounded-xl bg-slate-50 border border-slate-200 text-brand flex items-center justify-center font-bold text-xs">
             <Lock className="w-4 h-4" />
           </div>
-          <div className="text-sm font-bold text-[#0077B6]">Data Privacy</div>
-          <div className="text-2xl font-bold font-mono text-[#0077B6] tabular-nums">Synthetic</div>
+          <div className="text-sm font-bold text-brand">Data Privacy</div>
+          <div className="text-2xl font-bold font-mono text-brand tabular-nums">Synthetic</div>
           <p className="text-xs text-[#64748B] leading-relaxed">
             Demo records are synthetic aliases with no national ID, phone or address. Student IDs and names are never model features.
           </p>
@@ -135,11 +135,11 @@ export const ResponsibleAIScreen: React.FC = () => {
       </div>
 
       {/* Model comparison: evidence for which model is used */}
-      <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-6 space-y-4">
+      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-[#0077B6] flex items-center gap-2">
-              <Trophy className="w-4 h-4 text-[#D97706]" />
+            <h2 className="text-base font-bold text-brand flex items-center gap-2">
+              <Trophy className="w-4 h-4 text-amber-700" />
               Model comparison
             </h2>
             <p className="text-xs text-[#64748B] mt-0.5 max-w-3xl">
@@ -153,7 +153,7 @@ export const ResponsibleAIScreen: React.FC = () => {
         {notice && (
           <div
             role="status"
-            className={`p-3 rounded-[6px] border text-xs ${
+            className={`p-3 rounded-xl border text-xs ${
               notice.type === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'
             }`}
           >
@@ -162,7 +162,7 @@ export const ResponsibleAIScreen: React.FC = () => {
         )}
 
         {registry ? (
-          <div className="border border-[#E2E8F0] rounded-[6px] overflow-x-auto">
+          <div className="border border-[#E2E8F0] rounded-xl overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-xs">
               <thead className="bg-slate-50 border-b border-[#E2E8F0] text-[#64748B] font-semibold text-[11px]">
                 <tr>
@@ -180,13 +180,13 @@ export const ResponsibleAIScreen: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-[#E2E8F0]">
                 {ranked.map((m, i) => (
-                  <tr key={m.model_key} className={m.active ? 'bg-[#F0FAF9]' : 'hover:bg-slate-50'}>
+                  <tr key={m.model_key} className={m.active ? 'bg-tint' : 'hover:bg-slate-50'}>
                     <td className="py-2.5 px-3 font-mono text-[#64748B]">{i + 1}</td>
                     <td className="py-2.5 px-3">
-                      <div className="font-semibold text-[#0077B6]">{m.display_name}</div>
+                      <div className="font-semibold text-brand">{m.display_name}</div>
                       <div className="text-[11px] text-[#64748B]">{m.description}</div>
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-[#0077B6]">
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-brand">
                       {pct(m.metrics?.validation?.top1_accuracy)}
                     </td>
                     <td className="py-2.5 px-3 text-right font-mono tabular-nums">{pct(m.metrics?.test?.top1_accuracy)}</td>
@@ -196,16 +196,16 @@ export const ResponsibleAIScreen: React.FC = () => {
                     <td className="py-2.5 px-3">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {m.champion && (
-                          <span className="px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-[#B45309] text-[10px] font-bold">
+                          <span className="px-1.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[#B45309] text-[10px] font-bold">
                             CHAMPION
                           </span>
                         )}
                         {m.active ? (
-                          <span className="px-1.5 py-0.5 rounded bg-[#20B2AA]/10 border border-[#20B2AA]/30 text-[#20B2AA] text-[10px] font-bold">
+                          <span className="px-1.5 py-0.5 rounded-full bg-accent/10 border border-accent/30 text-accent-text text-[10px] font-bold">
                             IN USE
                           </span>
                         ) : !m.loaded ? (
-                          <span className="px-1.5 py-0.5 rounded bg-rose-50 border border-rose-200 text-[#DC2626] text-[10px] font-bold">
+                          <span className="px-1.5 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-[#DC2626] text-[10px] font-bold">
                             NOT LOADED
                           </span>
                         ) : (
@@ -213,7 +213,7 @@ export const ResponsibleAIScreen: React.FC = () => {
                             <button
                               onClick={() => activate(m)}
                               disabled={switching !== null}
-                              className="px-2 py-0.5 rounded border border-[#E2E8F0] text-[10px] font-semibold text-[#0077B6] hover:bg-slate-100 disabled:opacity-50 cursor-pointer"
+                              className="px-2 py-0.5 rounded-full border border-[#E2E8F0] text-[10px] font-semibold text-brand hover:bg-slate-100 disabled:opacity-50 cursor-pointer"
                             >
                               {switching === m.model_key ? 'Switching…' : 'Use for new runs'}
                             </button>
@@ -227,10 +227,10 @@ export const ResponsibleAIScreen: React.FC = () => {
             </table>
           </div>
         ) : (
-          <div className="p-4 text-xs text-[#64748B] border border-[#E2E8F0] rounded-[6px]">Loading model registry…</div>
+          <div className="p-4 text-xs text-[#64748B] border border-[#E2E8F0] rounded-xl">Loading model registry…</div>
         )}
 
-        <div className="p-3 bg-amber-50 border border-amber-200 rounded-[6px] text-[11px] text-amber-900 flex items-start gap-2">
+        <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-[11px] text-amber-900 flex items-start gap-2">
           <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
           <span>
             Caveat: the training target is a disclosed synthetic formula (.75·subject fit + .15·overall + .10·same province).
@@ -241,22 +241,22 @@ export const ResponsibleAIScreen: React.FC = () => {
         </div>
       </div>
 
-      <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-6 space-y-6">
+      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-6">
         <div>
-          <h2 className="text-base font-bold text-[#0077B6]">Decision pipeline</h2>
+          <h2 className="text-base font-bold text-brand">Decision pipeline</h2>
           <p className="text-xs text-[#64748B] mt-0.5">Every proposal goes through the same recorded steps</p>
         </div>
 
-        <div className="flex flex-col md:flex-row items-center justify-between gap-3 p-4 bg-slate-50 rounded-[6px] border border-[#E2E8F0] text-xs">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-3 p-4 bg-slate-50 rounded-xl border border-[#E2E8F0] text-xs">
           {[
-            ['Step 1', 'Priority order', 'Overall score, then student ID', 'bg-white border-[#E2E8F0] text-[#0077B6]'],
-            ['Step 2', 'Listed choices', 'Eligibility and free seats checked', 'bg-white border-[#E2E8F0] text-[#0077B6]'],
-            ['Step 3', 'AI fallback', 'Only if opted in; eligible offers ranked', 'bg-[#F0FAF9] border-[#B1E5E0] text-[#20B2AA]'],
-            ['Step 4', 'Officer decision', 'Approve, change or reject with a reason', 'bg-emerald-50 border-emerald-200 text-[#20B2AA]']
+            ['Step 1', 'Priority order', 'Overall score, then student ID', 'bg-white border-[#E2E8F0] text-brand'],
+            ['Step 2', 'Listed choices', 'Eligibility and free seats checked', 'bg-white border-[#E2E8F0] text-brand'],
+            ['Step 3', 'AI fallback', 'Only if opted in; eligible offers ranked', 'bg-tint border-on-dark text-accent-text'],
+            ['Step 4', 'Officer decision', 'Approve, change or reject with a reason', 'bg-emerald-50 border-emerald-200 text-emerald-700']
           ].map(([step, title, sub, cls], i, arr) => (
             <React.Fragment key={step}>
-              <div className={`text-center p-3 rounded-[6px] border w-full md:w-48 ${cls}`}>
-                <span className="text-[10px] uppercase font-semibold block opacity-70">{step}</span>
+              <div className={`text-center p-3 rounded-xl border w-full md:w-48 ${cls}`}>
+                <span className="text-[10px] font-semibold block opacity-70">{step}</span>
                 <span className="font-bold block mt-1">{title}</span>
                 <span className="text-[11px] opacity-80">{sub}</span>
               </div>
@@ -271,10 +271,10 @@ export const ResponsibleAIScreen: React.FC = () => {
 
         {/* Audit Log Table */}
         <div className="pt-2">
-          <div className="text-xs font-bold text-[#0077B6] mb-3">
+          <div className="text-xs font-bold text-brand mb-3">
             Latest audit events
           </div>
-          <div className="border border-[#E2E8F0] rounded-[6px] overflow-x-auto text-xs">
+          <div className="border border-[#E2E8F0] rounded-xl overflow-x-auto text-xs">
             <table className="w-full min-w-[720px] text-left">
               <thead className="bg-slate-50 border-b border-[#E2E8F0] text-[#64748B] font-semibold text-[11px]">
                 <tr>
@@ -291,15 +291,15 @@ export const ResponsibleAIScreen: React.FC = () => {
                     <td className="py-2.5 px-3 font-mono text-[11px] text-[#64748B]">
                       {new Date(event.timestamp).toLocaleTimeString()}
                     </td>
-                    <td className="py-2.5 px-3 font-medium text-[#0077B6]">
+                    <td className="py-2.5 px-3 font-medium text-brand">
                       {event.actor}
                     </td>
                     <td className="py-2.5 px-3">
-                      <span className="font-mono font-bold text-[11px] text-[#0077B6]">
+                      <span className="font-mono font-bold text-[11px] text-brand">
                         {event.action}
                       </span>
                     </td>
-                    <td className="py-2.5 px-3 font-mono text-[#0077B6]">
+                    <td className="py-2.5 px-3 font-mono text-brand">
                       {event.student_id || 'Cohort'}
                     </td>
                     <td className="py-2.5 px-3 text-[#64748B]">

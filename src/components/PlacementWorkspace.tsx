@@ -146,23 +146,23 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
       {/* Page Title & Quick Navigation */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
-          <div className="flex items-center gap-2 text-xs text-slate-500 font-medium mb-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+            Placement Proposals & <span className="text-accent-text">Decision Queue</span>
+          </h1>
+          <div className="flex items-center gap-2 text-xs text-slate-500 font-medium mt-1">
             <span>Placement Workspace</span>
             <span aria-hidden="true">·</span>
             <span>Deterministic Serial Priority</span>
             <span aria-hidden="true">·</span>
             <span className="text-indigo-600 font-semibold">Active Plan</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-            Placement Proposals & Decision Queue
-          </h1>
         </div>
 
         <div className="flex items-center gap-3">
           <button
             onClick={fetchProposals}
             disabled={loading}
-            className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg border border-slate-200 transition-colors"
+            className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-full border border-slate-200 transition-colors"
             title="Refresh Proposals"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -170,7 +170,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
 
           <button
             onClick={onSelectReview}
-            className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold text-white bg-brand hover:bg-brand-2 rounded-full shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
           >
             <UserCheck className="w-3.5 h-3.5" />
             <span>Review & Export Screen →</span>
@@ -181,7 +181,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
       {/* Metrics Banner (SRS Section 19: Placement rate, top-three rate, first-choice rate, unassigned rate, utilization, runtime) */}
       {metrics && (
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-          <div className="p-3.5 bg-white rounded-xl border border-slate-200">
+          <div className="p-3.5 bg-white rounded-2xl border border-slate-200">
             <span className="text-[11px] text-slate-500 block">Placement Rate</span>
             <span className="text-xl font-bold font-mono text-slate-900 tabular-nums">
               {metrics.placement_rate}%
@@ -191,7 +191,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
             </span>
           </div>
 
-          <div className="p-3.5 bg-white rounded-xl border border-slate-200">
+          <div className="p-3.5 bg-white rounded-2xl border border-slate-200">
             <span className="text-[11px] text-slate-500 block">First-Choice Rate</span>
             <span className="text-xl font-bold font-mono text-indigo-600 tabular-nums">
               {metrics.first_choice_rate}%
@@ -201,7 +201,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
             </span>
           </div>
 
-          <div className="p-3.5 bg-white rounded-xl border border-slate-200">
+          <div className="p-3.5 bg-white rounded-2xl border border-slate-200">
             <span className="text-[11px] text-slate-500 block">Top-Three Rate</span>
             <span className="text-xl font-bold font-mono text-slate-900 tabular-nums">
               {metrics.top_three_rate}%
@@ -211,7 +211,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
             </span>
           </div>
 
-          <div className="p-3.5 bg-white rounded-xl border border-slate-200">
+          <div className="p-3.5 bg-white rounded-2xl border border-slate-200">
             <span className="text-[11px] text-slate-500 block">Unassigned Rate</span>
             <span className="text-xl font-bold font-mono text-rose-600 tabular-nums">
               {metrics.unassigned_rate}%
@@ -221,7 +221,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
             </span>
           </div>
 
-          <div className="p-3.5 bg-white rounded-xl border border-slate-200">
+          <div className="p-3.5 bg-white rounded-2xl border border-slate-200">
             <span className="text-[11px] text-slate-500 block">Seat Utilization</span>
             <span className="text-xl font-bold font-mono text-slate-900 tabular-nums">
               {metrics.seat_utilization}%
@@ -231,7 +231,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
             </span>
           </div>
 
-          <div className="p-3.5 bg-white rounded-xl border border-slate-200">
+          <div className="p-3.5 bg-white rounded-2xl border border-slate-200">
             <span className="text-[11px] text-slate-500 block">Invariants Check</span>
             <span className="text-xl font-bold font-mono text-emerald-600 tabular-nums">
               {metrics.violations_count} Errors
@@ -241,7 +241,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
             </span>
           </div>
 
-          <div className="p-3.5 bg-white rounded-xl border border-slate-200">
+          <div className="p-3.5 bg-white rounded-2xl border border-slate-200">
             <span className="text-[11px] text-slate-500 block">Measured Runtime</span>
             <span className="text-xl font-bold font-mono text-indigo-700 tabular-nums">
               {metrics.runtime_ms} ms
@@ -255,7 +255,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
 
       {/* Empty State when no run has been executed */}
       {proposals.length === 0 && !loading && (
-        <div className="p-12 bg-white rounded-xl border border-dashed border-slate-300 text-center max-w-lg mx-auto space-y-4">
+        <div className="p-12 bg-white rounded-2xl border border-dashed border-slate-300 text-center max-w-lg mx-auto space-y-4">
           <div className="w-12 h-12 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center mx-auto">
             <Clock className="w-6 h-6" />
           </div>
@@ -269,7 +269,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
           </div>
           <button
             onClick={onRequestRun}
-            className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+            className="px-5 py-2.5 bg-brand hover:bg-brand-2 text-white rounded-full text-xs font-semibold shadow-sm transition-colors cursor-pointer"
           >
             Go to Data & Run Engine
           </button>
@@ -280,7 +280,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
       {proposals.length > 0 && (
         <div className="space-y-4">
           {/* Filter Bar & Search */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-white p-3.5 rounded-xl border border-slate-200">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-white p-3.5 rounded-2xl border border-slate-200">
             {/* Status Segmented Buttons */}
             <div className="flex flex-wrap items-center gap-1">
               {[
@@ -293,9 +293,9 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
                 <button
                   key={tab.id}
                   onClick={() => setStatusFilter(tab.id)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer whitespace-nowrap ${
                     statusFilter === tab.id
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-brand text-white'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
@@ -312,7 +312,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
                 placeholder="Search student ID, name, school..."
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-full text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
           </div>
@@ -321,10 +321,10 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Proposals Table */}
             <div className={`space-y-4 transition-all ${selectedStudent ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
-              <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+              <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider text-[11px]">
+                    <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold text-[11px]">
                       <tr>
                         <th className="py-3 px-4">Applicant</th>
                         <th className="py-3 px-4">Score</th>
@@ -424,7 +424,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
                                   e.stopPropagation();
                                   setSelectedStudent(item);
                                 }}
-                                className="p-1.5 hover:bg-slate-200/60 rounded text-slate-500 hover:text-slate-900 transition-colors"
+                                className="p-1.5 hover:bg-slate-200/60 rounded-full text-slate-500 hover:text-slate-900 transition-colors"
                                 title="Inspect facts and trace"
                               >
                                 <ChevronRight className="w-4 h-4" />
@@ -441,7 +441,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
 
             {/* Right Column: Student Detail Panel (SRS Section 6 & 9) */}
             {selectedStudent && (
-              <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-6 space-y-6 shadow-sm sticky top-20">
+              <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 space-y-6 shadow-sm sticky top-20">
                 <div className="flex items-start justify-between border-b border-slate-200 pb-4">
                   <div>
                     <div className="flex items-center gap-2 text-xs text-slate-500 font-mono mb-1">
@@ -456,7 +456,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
 
                   <button
                     onClick={() => setSelectedStudent(null)}
-                    className="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700"
+                    className="p-1 hover:bg-slate-100 rounded-full text-slate-400 hover:text-slate-700"
                   >
                     ✕
                   </button>
@@ -464,29 +464,29 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
 
                 {/* Academic Scorecard */}
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                  <div className="text-xs font-semibold text-slate-500 mb-2">
                     Examination Academic Profile
                   </div>
                   <div className="grid grid-cols-4 gap-2 text-center text-xs">
-                    <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                    <div className="p-2.5 bg-slate-50 rounded-2xl border border-slate-200">
                       <span className="text-[10px] text-slate-500 block">Overall</span>
                       <span className="text-base font-bold font-mono text-slate-900 tabular-nums">
                         {selectedStudent.student.overall_score}
                       </span>
                     </div>
-                    <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                    <div className="p-2.5 bg-slate-50 rounded-2xl border border-slate-200">
                       <span className="text-[10px] text-slate-500 block">Math</span>
                       <span className="text-base font-bold font-mono text-slate-900 tabular-nums">
                         {selectedStudent.student.math_score}
                       </span>
                     </div>
-                    <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                    <div className="p-2.5 bg-slate-50 rounded-2xl border border-slate-200">
                       <span className="text-[10px] text-slate-500 block">Science</span>
                       <span className="text-base font-bold font-mono text-slate-900 tabular-nums">
                         {selectedStudent.student.science_score}
                       </span>
                     </div>
-                    <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                    <div className="p-2.5 bg-slate-50 rounded-2xl border border-slate-200">
                       <span className="text-[10px] text-slate-500 block">Language</span>
                       <span className="text-base font-bold font-mono text-slate-900 tabular-nums">
                         {selectedStudent.student.language_score}
@@ -497,14 +497,14 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
 
                 {/* Preferences Inspection */}
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                  <div className="text-xs font-semibold text-slate-500 mb-2">
                     Ranked Preference Choices
                   </div>
                   <div className="space-y-2 text-xs">
                     {selectedStudent.choices.map((c: any) => (
                       <div
                         key={c.rank}
-                        className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 flex items-center justify-between"
+                        className="p-2.5 rounded-2xl border border-slate-200 bg-slate-50/50 flex items-center justify-between"
                       >
                         <div>
                           <span className="font-semibold text-slate-900">
@@ -530,14 +530,14 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
 
                 {/* Decision Trace Facts (FR-09: Explain decisions) */}
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                  <div className="text-xs font-semibold text-slate-500 mb-2">
                     Deterministic Decision Trace (FR-09)
                   </div>
                   <div className="space-y-2 text-xs font-mono">
                     {selectedStudent.proposal.trace.map((item: any, idx: number) => (
                       <div
                         key={idx}
-                        className="p-2.5 rounded-lg border border-slate-200 bg-slate-50 text-[11px] space-y-1"
+                        className="p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-[11px] space-y-1"
                       >
                         <div className="flex items-center justify-between font-bold">
                           <span className="text-slate-800">{item.stage}</span>
@@ -562,14 +562,14 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
                   <button
                     onClick={() => handleOpenDecision(selectedStudent, 'APPROVE')}
                     disabled={!selectedStudent.proposal.offer_id || selectedStudent.proposal.status === 'APPROVED'}
-                    className="flex-1 py-2 px-3 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 rounded-lg shadow-sm transition-colors cursor-pointer"
+                    className="flex-1 py-2 px-3 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 rounded-full shadow-sm transition-colors cursor-pointer"
                   >
                     Approve Proposal
                   </button>
 
                   <button
                     onClick={() => handleOpenDecision(selectedStudent, 'CHANGE')}
-                    className="py-2 px-3 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg border border-slate-200 transition-colors cursor-pointer"
+                    className="py-2 px-3 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-full border border-slate-200 transition-colors cursor-pointer"
                   >
                     Controlled Change
                   </button>
@@ -577,7 +577,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
                   <button
                     onClick={() => handleOpenDecision(selectedStudent, 'REJECT')}
                     disabled={selectedStudent.proposal.status === 'REJECTED'}
-                    className="py-2 px-3 text-xs font-semibold text-rose-700 hover:bg-rose-50 rounded-lg border border-rose-200 transition-colors cursor-pointer"
+                    className="py-2 px-3 text-xs font-semibold text-rose-700 hover:bg-rose-50 rounded-full border border-rose-200 transition-colors cursor-pointer"
                   >
                     Reject to Exception
                   </button>
@@ -591,9 +591,9 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
       {/* Decision Action Modal (Approve, Change, Reject) */}
       {decisionModalOpen && selectedStudent && (
         <div className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 space-y-4">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 space-y-4">
             <div>
-              <div className="text-xs font-mono font-bold uppercase text-indigo-600 mb-1">
+              <div className="text-xs font-mono font-bold text-indigo-600 mb-1">
                 Human Oversight Action · {decisionAction}
               </div>
               <h2 className="text-lg font-bold text-slate-900">
@@ -609,7 +609,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
             </div>
 
             {actionError && (
-              <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-900 flex items-center gap-2">
+              <div className="p-3 bg-rose-50 border border-rose-200 rounded-2xl text-xs text-rose-900 flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
                 <span>{actionError}</span>
               </div>
@@ -621,7 +621,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
                 <label className="block font-semibold text-slate-700">
                   Select Feasible Alternative Offer
                 </label>
-                <div className="max-h-48 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-lg">
+                <div className="max-h-48 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-2xl">
                   {alternatives.map(alt => {
                     const isEligible = alt.is_eligible && alt.has_capacity;
                     return (
@@ -678,21 +678,21 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
                 }
                 value={overrideReason}
                 onChange={e => setOverrideReason(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 border border-slate-200 rounded-2xl text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
               />
             </div>
 
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
               <button
                 onClick={() => setDecisionModalOpen(false)}
-                className="px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 rounded-full transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 onClick={handleExecuteDecision}
                 disabled={actionLoading}
-                className={`px-4 py-2 text-xs font-semibold text-white rounded-lg shadow-sm transition-colors cursor-pointer ${
+                className={`px-4 py-2 text-xs font-semibold text-white rounded-full shadow-sm transition-colors cursor-pointer ${
                   decisionAction === 'APPROVE'
                     ? 'bg-emerald-600 hover:bg-emerald-700'
                     : decisionAction === 'REJECT'

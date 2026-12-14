@@ -132,17 +132,17 @@ async function classifyFile(file: File): Promise<{ role: FileRole; type: Uploade
 const ExceptionBadges: React.FC<{ option: OpenOffer }> = ({ option }) => (
   <div className="flex flex-wrap gap-1 mt-1">
     {option.exceptions_needed.length === 0 && (
-      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
         {option.listed_rank ? `Student's choice ${option.listed_rank}` : 'Allowed (student accepts alternatives)'}
       </span>
     )}
     {option.exceptions_needed.includes('OUTSIDE_CHOICES') && (
-      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
+      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
         Exception: outside the student's choices
       </span>
     )}
     {option.exceptions_needed.includes('BELOW_ENTRY_REQUIREMENTS') && (
-      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">
+      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
         Exception: {option.shortfall} point(s) below entry requirements (
         {option.failures.map(f => `${f.rule.replace('subject_min_', '').replace('min_overall', 'overall')} ${f.actual} < ${f.required}`).join(', ')})
       </span>
@@ -742,18 +742,18 @@ export const StudentPlacementWorkflow: React.FC<{
 
   return (
     <div
-      className="w-full bg-[#F8FAFC] pb-24 font-sans antialiased text-[#0F172A]"
+      className="w-full bg-[#F8FAFC] pb-24 font-sans antialiased text-ink"
       style={{ minHeight: '100vh', height: 'auto', overflowY: 'auto' }}
     >
       {/* Toast Feedback Notification */}
       {toastMessage && (
         <div
-          className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 max-w-[calc(100vw-2rem)] px-4 py-3 rounded-[6px] shadow-xl text-xs font-semibold flex items-center gap-2.5 transition-all ${
+          className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 max-w-[calc(100vw-2rem)] px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2.5 transition-all ${
             toastMessage.type === 'error'
               ? 'bg-[#DC2626] text-white'
               : toastMessage.type === 'info'
-              ? 'bg-[#0077B6] text-white border border-[#0077B6]/40'
-              : 'bg-[#20B2AA] text-white'
+              ? 'bg-brand text-white border border-accent/40'
+              : 'bg-emerald-600 text-white'
           }`}
         >
           {toastMessage.type === 'error' ? (
@@ -771,22 +771,22 @@ export const StudentPlacementWorkflow: React.FC<{
       <header className="bg-white border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-10 py-4 sm:py-5 sticky top-0 z-30 shadow-xs">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4">
           <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
+              Student <span className="text-accent-text">Placement</span>
+            </h1>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#64748B] font-medium mb-0.5">
-              <span className="font-semibold text-[#0077B6]">National Placement Workflow</span>
+              <span className="font-semibold text-brand">National Placement Workflow</span>
               <span aria-hidden="true" className="hidden sm:inline">•</span>
-              <span className="inline-flex items-center gap-1 text-[#20B2AA] font-semibold bg-[#20B2AA]/10 px-2 py-0.5 rounded-[4px] border border-[#20B2AA]/20">
+              <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold bg-emerald-600/10 px-2 py-0.5 rounded-full border border-emerald-600/20">
                 <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                 AI recommends. Humans decide.
               </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-[#0077B6] tracking-tight">
-              Student Placement
-            </h1>
           </div>
 
           <div className="text-xs font-mono text-slate-500">
             Step {currentStep} of {WORKFLOW_STEPS.length}:{' '}
-            <strong className="text-[#0077B6]">{WORKFLOW_STEPS[currentStep - 1].label}</strong>
+            <strong className="text-brand">{WORKFLOW_STEPS[currentStep - 1].label}</strong>
           </div>
         </div>
 
@@ -806,20 +806,20 @@ export const StudentPlacementWorkflow: React.FC<{
                   onClick={() => {
                     if (!isLocked) goToStep(step.key);
                   }}
-                  className={`p-2.5 rounded-[6px] text-left border transition-all ${
+                  className={`p-2.5 rounded-2xl text-left border transition-all ${
                     isCurrent
-                      ? 'bg-[#0077B6] text-white border-[#0077B6] shadow-xs ring-2 ring-[#DBEAFE]'
+                      ? 'bg-brand text-white border-accent shadow-xs ring-2 ring-[#DBEAFE]'
                       : isCompleted
-                      ? 'bg-[#EFF6FF] text-[#00669D] border-[#DBEAFE] hover:bg-[#DBEAFE] cursor-pointer'
+                      ? 'bg-[#EFF6FF] text-accent-text border-[#DBEAFE] hover:bg-[#DBEAFE] cursor-pointer'
                       : isUnlocked
-                      ? 'bg-white text-[#0077B6] border-[#E2E8F0] hover:border-[#0077B6]/40 cursor-pointer'
+                      ? 'bg-white text-brand border-[#E2E8F0] hover:border-accent/40 cursor-pointer'
                       : 'bg-slate-50 text-slate-400 border-slate-200 opacity-60 cursor-not-allowed'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[11px] font-mono font-bold">
                     <span>{step.num}</span>
                     {isCompleted ? (
-                      <span className="text-[#20B2AA] font-bold flex items-center gap-0.5">
+                      <span className="text-emerald-700 font-bold flex items-center gap-0.5">
                         <Check className="w-3.5 h-3.5" />
                       </span>
                     ) : isCurrent ? (
@@ -831,7 +831,7 @@ export const StudentPlacementWorkflow: React.FC<{
                     )}
                   </div>
                   <div className="mt-1">
-                    <div className={`text-xs font-bold truncate ${isCurrent ? 'text-white' : 'text-[#0077B6]'}`}>
+                    <div className={`text-xs font-bold truncate ${isCurrent ? 'text-white' : 'text-brand'}`}>
                       {step.label}
                     </div>
                     <div className={`text-[10px] hidden sm:block truncate ${isCurrent ? 'text-blue-100' : 'text-[#64748B]'}`}>
@@ -852,12 +852,12 @@ export const StudentPlacementWorkflow: React.FC<{
         {/* STEP 1 — UPLOAD DATA */}
         {/* ========================================================= */}
         {currentStep === 1 && (
-          <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-4 sm:p-6 lg:p-10 shadow-xs space-y-6 animate-fadeIn">
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-6 lg:p-10 shadow-xs space-y-6 animate-fadeIn">
             <div>
-              <span className="text-[11px] font-mono font-bold text-[#0077B6] uppercase tracking-wider">
+              <span className="text-[11px] font-mono font-bold text-brand ">
                 STEP 1 OF 6
               </span>
-              <h2 className="text-2xl font-extrabold text-[#0077B6] tracking-tight mt-1">
+              <h2 className="text-2xl font-extrabold text-brand tracking-tight mt-1">
                 Upload Placement Data
               </h2>
               <p className="text-xs sm:text-sm text-[#64748B] mt-1 leading-relaxed">
@@ -867,24 +867,24 @@ export const StudentPlacementWorkflow: React.FC<{
             </div>
 
             {!canImport && (
-              <div className="p-3 bg-amber-50 border border-amber-200 rounded-[6px] text-xs text-amber-900">
+              <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900">
                 Only administrators can upload or load cohorts. You can continue with the cohort that is already loaded.
               </div>
             )}
 
             {canImport && (
-              <div className="p-3 bg-blue-50/70 border border-blue-200/80 rounded-[6px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                <span className="text-[#0077B6] font-medium">Or load a built-in synthetic sample cohort:</span>
+              <div className="p-3 bg-blue-50/70 border border-blue-200/80 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <span className="text-brand font-medium">Or load a built-in synthetic sample cohort:</span>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => handleLoadPresetCohort('200_standard')}
-                    className="px-3 py-1.5 bg-white text-[#0077B6] hover:bg-blue-100 border border-blue-300 rounded-[4px] font-semibold transition-colors cursor-pointer"
+                    className="px-3 py-1.5 bg-white text-brand hover:bg-blue-100 border border-blue-300 rounded-full font-semibold transition-colors cursor-pointer"
                   >
                     Sample (200 students)
                   </button>
                   <button
                     onClick={() => handleLoadPresetCohort('6_fixture')}
-                    className="px-3 py-1.5 bg-white text-slate-700 hover:bg-slate-100 border border-slate-300 rounded-[4px] font-semibold transition-colors cursor-pointer"
+                    className="px-3 py-1.5 bg-white text-slate-700 hover:bg-slate-100 border border-slate-300 rounded-full font-semibold transition-colors cursor-pointer"
                   >
                     Benchmark (6 students)
                   </button>
@@ -904,8 +904,8 @@ export const StudentPlacementWorkflow: React.FC<{
                   setIsDragging(false);
                   handleFileUpload(e.dataTransfer.files);
                 }}
-                className={`border-2 border-dashed rounded-[8px] p-6 sm:p-12 text-center transition-all ${
-                  isDragging ? 'border-[#0077B6] bg-blue-50/50' : 'border-[#CBD5E1] bg-[#F8FAFC] hover:bg-slate-50'
+                className={`border-2 border-dashed rounded-2xl p-6 sm:p-12 text-center transition-all ${
+                  isDragging ? 'border-accent bg-blue-50/50' : 'border-[#CBD5E1] bg-[#F8FAFC] hover:bg-slate-50'
                 }`}
               >
                 <input
@@ -919,17 +919,17 @@ export const StudentPlacementWorkflow: React.FC<{
                   accept=".csv,.json,.pdf,.xlsx,.xls"
                   className="hidden"
                 />
-                <div className="w-12 h-12 rounded-full bg-blue-100 text-[#0077B6] flex items-center justify-center mx-auto mb-3 shadow-xs">
+                <div className="w-12 h-12 rounded-full bg-blue-100 text-brand flex items-center justify-center mx-auto mb-3 shadow-xs">
                   <UploadCloud className="w-6 h-6" />
                 </div>
-                <div className="text-sm font-bold text-[#0077B6]">Drag and drop files here</div>
+                <div className="text-sm font-bold text-brand">Drag and drop files here</div>
                 <div className="text-xs text-[#64748B] mt-1">
                   students_2026.csv · schools_2026.csv · placement_rules.json (optional) · rules PDF (optional, for reference)
                 </div>
                 <div className="mt-4">
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    className="px-4 py-2 bg-[#0077B6] hover:bg-blue-700 text-white rounded-[6px] text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5 mx-auto cursor-pointer"
+                    className="px-4 py-2 bg-brand hover:bg-blue-700 text-white rounded-full text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5 mx-auto cursor-pointer"
                   >
                     <span>+ Upload Files</span>
                   </button>
@@ -938,37 +938,37 @@ export const StudentPlacementWorkflow: React.FC<{
             )}
 
             <div className="space-y-3">
-              <div className="text-xs font-bold text-[#0077B6] uppercase tracking-wider">
+              <div className="text-xs font-bold text-brand ">
                 Uploaded Files ({uploadedFiles.length})
               </div>
 
               {uploadedFiles.length === 0 ? (
-                <div className="p-6 bg-slate-50 border border-dashed border-slate-200 rounded-[6px] text-center text-xs text-slate-500">
+                <div className="p-6 bg-slate-50 border border-dashed border-slate-200 rounded-xl text-center text-xs text-slate-500">
                   No files uploaded yet.
                 </div>
               ) : (
                 uploadedFiles.map(file => (
                   <div
                     key={file.id}
-                    className="p-3.5 rounded-[6px] border border-[#E2E8F0] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                    className="p-3.5 rounded-xl border border-[#E2E8F0] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
                   >
                     <div className="flex items-start gap-3">
                       <div
-                        className={`w-8 h-8 rounded-[6px] flex items-center justify-center shrink-0 ${
+                        className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                           file.type === 'PDF'
                             ? 'bg-rose-100 text-rose-700'
                             : file.role === 'unsupported'
                             ? 'bg-amber-100 text-amber-700'
-                            : 'bg-blue-100 text-[#0077B6]'
+                            : 'bg-blue-100 text-brand'
                         }`}
                       >
                         {file.type === 'PDF' || file.type === 'JSON' ? <FileText className="w-4 h-4" /> : <FileSpreadsheet className="w-4 h-4" />}
                       </div>
                       <div>
-                        <div className="font-bold text-[#0077B6] flex flex-wrap items-center gap-2">
+                        <div className="font-bold text-brand flex flex-wrap items-center gap-2">
                           <span>{file.name}</span>
-                          <span className="font-mono text-[10px] bg-slate-100 text-slate-600 px-1 rounded">{file.size}</span>
-                          <span className="text-[10px] font-semibold text-[#0077B6]">{ROLE_LABEL[file.role]}</span>
+                          <span className="font-mono text-[10px] bg-slate-100 text-slate-600 px-1 rounded-full">{file.size}</span>
+                          <span className="text-[10px] font-semibold text-brand">{ROLE_LABEL[file.role]}</span>
                         </div>
                         <div className="text-[11px] text-slate-500 mt-0.5">{file.description}</div>
                       </div>
@@ -976,15 +976,15 @@ export const StudentPlacementWorkflow: React.FC<{
 
                     <div className="flex items-center gap-3 self-end sm:self-center">
                       {file.role === 'unsupported' ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-[4px]">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
                           <AlertTriangle className="w-3 h-3" /> Not used
                         </span>
                       ) : file.role === 'reference' ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-[4px]">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">
                           <Info className="w-3 h-3" /> Reference only
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-[4px]">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
                           <CheckCircle2 className="w-3 h-3" /> Recognised
                         </span>
                       )}
@@ -1007,8 +1007,8 @@ export const StudentPlacementWorkflow: React.FC<{
               )}
             </div>
 
-            <div className="p-3 bg-blue-50/60 border border-blue-200/80 rounded-[6px] flex items-start gap-2.5 text-xs text-[#0077B6]">
-              <ShieldCheck className="w-4 h-4 text-[#0077B6] shrink-0 mt-0.5" />
+            <div className="p-3 bg-blue-50/60 border border-blue-200/80 rounded-xl flex items-start gap-2.5 text-xs text-brand">
+              <ShieldCheck className="w-4 h-4 text-brand shrink-0 mt-0.5" />
               <p className="text-[#475569] leading-relaxed">
                 <strong>Data Privacy:</strong> Real student data may only be uploaded through authorised NESA channels. Use
                 synthetic or anonymised data for demonstrations.
@@ -1019,7 +1019,7 @@ export const StudentPlacementWorkflow: React.FC<{
               {activeRunId ? (
                 <button
                   onClick={() => goToStep(4)}
-                  className="px-4 py-2 text-xs font-semibold text-[#0077B6] hover:underline cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-brand hover:underline cursor-pointer"
                 >
                   Skip to the current run’s results →
                 </button>
@@ -1029,7 +1029,7 @@ export const StudentPlacementWorkflow: React.FC<{
               <button
                 disabled={!canImport || !fileFor('students') || !fileFor('schools') || validating}
                 onClick={handleValidateUpload}
-                className="px-6 py-2.5 bg-[#0077B6] hover:bg-blue-700 text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-6 py-2.5 bg-brand hover:bg-blue-700 text-white rounded-full text-xs font-bold shadow-xs transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {validating ? <RefreshCw className="w-4 h-4 animate-spin" /> : null}
                 <span>{validating ? 'Validating on the server…' : 'Validate Files'}</span>
@@ -1043,12 +1043,12 @@ export const StudentPlacementWorkflow: React.FC<{
         {/* STEP 2 — VALIDATE DATA */}
         {/* ========================================================= */}
         {currentStep === 2 && (
-          <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-4 sm:p-6 lg:p-10 shadow-xs space-y-6 animate-fadeIn">
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-6 lg:p-10 shadow-xs space-y-6 animate-fadeIn">
             <div>
-              <span className="text-[11px] font-mono font-bold text-[#0077B6] uppercase tracking-wider">
+              <span className="text-[11px] font-mono font-bold text-brand ">
                 STEP 2 OF 6
               </span>
-              <h2 className="text-2xl font-extrabold text-[#0077B6] tracking-tight mt-1">
+              <h2 className="text-2xl font-extrabold text-brand tracking-tight mt-1">
                 Validate Placement Data
               </h2>
               <p className="text-xs sm:text-sm text-[#64748B] mt-1 leading-relaxed">
@@ -1058,12 +1058,12 @@ export const StudentPlacementWorkflow: React.FC<{
             </div>
 
             {importErrors.length > 0 && (
-              <div className="p-4 bg-rose-50 border border-rose-200 rounded-[6px] space-y-2 text-xs text-rose-900">
+              <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl space-y-2 text-xs text-rose-900">
                 <div className="font-bold flex items-center gap-1.5 text-rose-700">
                   <AlertCircle className="w-4 h-4" />
                   <span>{importErrors.length} problem(s) found. Nothing was saved. Fix the file(s) and upload again.</span>
                 </div>
-                <div className="max-h-72 overflow-auto border border-rose-200 rounded bg-white">
+                <div className="max-h-72 overflow-auto border border-rose-200 rounded-xl bg-white">
                   <table className="w-full min-w-[560px] text-[11px]">
                     <thead className="bg-rose-50 text-rose-700 sticky top-0">
                       <tr>
@@ -1093,26 +1093,26 @@ export const StudentPlacementWorkflow: React.FC<{
             {validation && (
               <>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-[6px] bg-[#F8FAFC] border border-[#E2E8F0]">
-                    <div className="text-[11px] font-semibold text-[#64748B] uppercase">Students</div>
-                    <div className="text-2xl font-black text-[#0077B6] mt-1">{validation.students}</div>
+                  <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                    <div className="text-[11px] font-semibold text-[#64748B] ">Students</div>
+                    <div className="text-2xl font-black text-brand mt-1">{validation.students}</div>
                     <div className="text-[11px] text-emerald-600 mt-1 font-semibold">✓ all rows valid</div>
                   </div>
-                  <div className="p-4 rounded-[6px] bg-[#F8FAFC] border border-[#E2E8F0]">
-                    <div className="text-[11px] font-semibold text-[#64748B] uppercase">School offers</div>
-                    <div className="text-2xl font-black text-[#0077B6] mt-1">{validation.schools}</div>
+                  <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                    <div className="text-[11px] font-semibold text-[#64748B] ">School offers</div>
+                    <div className="text-2xl font-black text-brand mt-1">{validation.schools}</div>
                     <div className="text-[11px] text-slate-500 mt-1">{validation.seats} seats in total</div>
                   </div>
-                  <div className="p-4 rounded-[6px] bg-[#F8FAFC] border border-[#E2E8F0]">
-                    <div className="text-[11px] font-semibold text-[#64748B] uppercase">Ranked choices</div>
-                    <div className="text-2xl font-black text-[#0077B6] mt-1">{validation.preferences}</div>
+                  <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                    <div className="text-[11px] font-semibold text-[#64748B] ">Ranked choices</div>
+                    <div className="text-2xl font-black text-brand mt-1">{validation.preferences}</div>
                     <div className="text-[11px] text-slate-500 mt-1">
                       {validation.fallbackOptIn != null ? `${validation.fallbackOptIn} students allow alternatives` : '1–3 per student'}
                     </div>
                   </div>
-                  <div className="p-4 rounded-[6px] bg-[#F8FAFC] border border-[#E2E8F0]">
-                    <div className="text-[11px] font-semibold text-[#64748B] uppercase">Seats vs students</div>
-                    <div className={`text-2xl font-black mt-1 ${validation.seats >= validation.students ? 'text-[#20B2AA]' : 'text-amber-600'}`}>
+                  <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                    <div className="text-[11px] font-semibold text-[#64748B] ">Seats vs students</div>
+                    <div className={`text-2xl font-black mt-1 ${validation.seats >= validation.students ? 'text-emerald-700' : 'text-amber-600'}`}>
                       {validation.seats >= validation.students ? '+' : ''}
                       {validation.seats - validation.students}
                     </div>
@@ -1122,8 +1122,8 @@ export const StudentPlacementWorkflow: React.FC<{
                   </div>
                 </div>
 
-                <div className="p-5 bg-emerald-50/50 border border-emerald-200/80 rounded-[6px] space-y-2 text-xs text-[#0077B6]">
-                  <div className="text-xs font-bold uppercase tracking-wider">Checks passed</div>
+                <div className="p-5 bg-emerald-50/50 border border-emerald-200/80 rounded-xl space-y-2 text-xs text-brand">
+                  <div className="text-xs font-bold ">Checks passed</div>
                   <div className="flex items-center gap-2 font-medium">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>
@@ -1153,7 +1153,7 @@ export const StudentPlacementWorkflow: React.FC<{
                 </div>
 
                 {validation.source === 'upload' && validation.cohortExists && (
-                  <div className="p-4 bg-amber-50 border border-amber-200 rounded-[6px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-amber-800">
+                  <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-amber-800">
                     <div className="flex items-start gap-2">
                       <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
                       <div>
@@ -1169,7 +1169,7 @@ export const StudentPlacementWorkflow: React.FC<{
                         type="checkbox"
                         checked={issuesAcknowledged}
                         onChange={e => setIssuesAcknowledged(e.target.checked)}
-                        className="rounded border-amber-300 text-[#0077B6] focus:ring-0 cursor-pointer"
+                        className="rounded border-amber-300 text-brand focus:ring-0 cursor-pointer"
                       />
                       <span>Replace it</span>
                     </label>
@@ -1181,7 +1181,7 @@ export const StudentPlacementWorkflow: React.FC<{
             <div className="pt-4 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <button
                 onClick={() => goToStep(1)}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-[#0077B6] flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-accent-text flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back to Upload</span>
@@ -1190,7 +1190,7 @@ export const StudentPlacementWorkflow: React.FC<{
               <button
                 disabled={!validation || !issuesAcknowledged || importing}
                 onClick={handleConfirmData}
-                className="px-6 py-2.5 bg-[#0077B6] hover:bg-blue-700 text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-6 py-2.5 bg-brand hover:bg-blue-700 text-white rounded-full text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {importing ? <RefreshCw className="w-4 h-4 animate-spin" /> : null}
                 <span>{validation?.source === 'upload' ? (importing ? 'Importing…' : 'Import & Continue') : 'Continue to AI Matching'}</span>
@@ -1204,12 +1204,12 @@ export const StudentPlacementWorkflow: React.FC<{
         {/* STEP 3 — AI MATCHING */}
         {/* ========================================================= */}
         {currentStep === 3 && (
-          <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-4 sm:p-6 lg:p-10 shadow-xs space-y-6 animate-fadeIn">
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-6 lg:p-10 shadow-xs space-y-6 animate-fadeIn">
             <div>
-              <span className="text-[11px] font-mono font-bold text-[#0077B6] uppercase tracking-wider">
+              <span className="text-[11px] font-mono font-bold text-brand ">
                 STEP 3 OF 6
               </span>
-              <h2 className="text-2xl font-extrabold text-[#0077B6] tracking-tight mt-1">
+              <h2 className="text-2xl font-extrabold text-brand tracking-tight mt-1">
                 Ready for AI Matching
               </h2>
               <p className="text-xs sm:text-sm text-[#64748B] mt-1 leading-relaxed">
@@ -1218,9 +1218,9 @@ export const StudentPlacementWorkflow: React.FC<{
             </div>
 
             {!isProcessing && !aiMatchingComplete && (
-              <div className="p-6 rounded-[8px] bg-[#EFF6FF] border border-[#DBEAFE] text-[#0077B6] space-y-4">
-                <div className="flex items-center gap-2 text-[#20B2AA] text-xs font-bold">
-                  <Sparkles className="w-4 h-4 text-[#20B2AA]" />
+              <div className="p-6 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] text-brand space-y-4">
+                <div className="flex items-center gap-2 text-accent-text text-xs font-bold">
+                  <Sparkles className="w-4 h-4 text-accent-text" />
                   <span>Serial priority allocation + local AI model</span>
                 </div>
                 <ol className="text-xs text-[#475569] leading-relaxed space-y-1 list-decimal pl-4 max-w-2xl">
@@ -1236,7 +1236,7 @@ export const StudentPlacementWorkflow: React.FC<{
                 {canReview ? (
                   <button
                     onClick={handleStartAIProcessing}
-                    className="px-6 py-3 bg-[#0077B6] hover:bg-[#00669D] text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
+                    className="px-6 py-3 bg-brand hover:bg-brand-2 text-white rounded-full text-xs font-bold shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
                   >
                     <Sparkles className="w-4 h-4" />
                     <span>Run AI Placement</span>
@@ -1248,20 +1248,20 @@ export const StudentPlacementWorkflow: React.FC<{
             )}
 
             {isProcessing && (
-              <div className="p-5 sm:p-8 rounded-[8px] bg-gradient-to-br from-[#0077B6] to-[#0077B6] text-white text-center space-y-5 shadow-lg">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold text-[#D4F2EF]">
-                  <Sparkles className="w-3.5 h-3.5 animate-pulse text-[#D4F2EF]" />
+              <div className="p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-brand to-brand-2 text-white text-center space-y-5 shadow-lg">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold text-on-dark">
+                  <Sparkles className="w-3.5 h-3.5 animate-pulse text-on-dark" />
                   <span>EduMatch AI Matching Engine</span>
                 </div>
                 <h3 className="text-xl font-bold tracking-tight">Placing students...</h3>
                 <p className="text-xs font-mono text-blue-100 h-4">{processingStages[processingStageIndex]}</p>
                 <div className="grid grid-cols-2 gap-3 my-6 text-center text-xs max-w-sm mx-auto">
-                  <div className="p-3 bg-white/10 rounded border border-white/20">
-                    <div className="text-blue-200 text-[10px] uppercase font-bold">Students</div>
+                  <div className="p-3 bg-white/10 rounded-xl border border-white/20">
+                    <div className="text-blue-200 text-[10px] font-bold">Students</div>
                     <div className="font-bold text-white mt-1">{validation?.students ?? '…'}</div>
                   </div>
-                  <div className="p-3 bg-white/10 rounded border border-white/20">
-                    <div className="text-blue-200 text-[10px] uppercase font-bold">School offers</div>
+                  <div className="p-3 bg-white/10 rounded-xl border border-white/20">
+                    <div className="text-blue-200 text-[10px] font-bold">School offers</div>
                     <div className="font-bold text-white mt-1">{validation?.schools ?? offersList.length}</div>
                   </div>
                 </div>
@@ -1275,10 +1275,10 @@ export const StudentPlacementWorkflow: React.FC<{
             )}
 
             {aiMatchingComplete && (
-              <div className="p-6 rounded-[8px] bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-4">
+              <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-4">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-6 h-6 text-emerald-600" />
-                  <h3 className="text-lg font-bold text-[#0077B6]">✓ Placement proposals ready</h3>
+                  <h3 className="text-lg font-bold text-brand">✓ Placement proposals ready</h3>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   {totalStudentsCount} students processed in {runSummary ? Math.round(runSummary.runtime_ms) : '—'} ms on the server
@@ -1286,19 +1286,19 @@ export const StudentPlacementWorkflow: React.FC<{
                   recorded reason. {metrics ? `${metrics.violations_count} hard-constraint violations.` : ''}
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-1">
-                  <div className="p-2.5 bg-white rounded border border-emerald-200 font-semibold">
+                  <div className="p-2.5 bg-white rounded-xl border border-emerald-200 font-semibold">
                     <span className="text-slate-500 block text-[10px]">Placed</span>
                     <span className="text-emerald-700 text-base font-bold">{matchedStudentsCount}</span>
                   </div>
-                  <div className="p-2.5 bg-white rounded border border-emerald-200 font-semibold">
+                  <div className="p-2.5 bg-white rounded-xl border border-emerald-200 font-semibold">
                     <span className="text-slate-500 block text-[10px]">Got 1st choice</span>
-                    <span className="text-[#0077B6] text-base font-bold">{pref1Count}</span>
+                    <span className="text-brand text-base font-bold">{pref1Count}</span>
                   </div>
-                  <div className="p-2.5 bg-white rounded border border-emerald-200 font-semibold">
+                  <div className="p-2.5 bg-white rounded-xl border border-emerald-200 font-semibold">
                     <span className="text-slate-500 block text-[10px]">AI-suggested alternative</span>
-                    <span className="text-[#20B2AA] text-base font-bold">{aiSuggestedCount}</span>
+                    <span className="text-accent-text text-base font-bold">{aiSuggestedCount}</span>
                   </div>
-                  <div className="p-2.5 bg-white rounded border border-emerald-200 font-semibold">
+                  <div className="p-2.5 bg-white rounded-xl border border-emerald-200 font-semibold">
                     <span className="text-slate-500 block text-[10px]">Not placed (needs review)</span>
                     <span className="text-amber-700 text-base font-bold">{unmatchedStudentsCount}</span>
                   </div>
@@ -1310,7 +1310,7 @@ export const StudentPlacementWorkflow: React.FC<{
               <button
                 disabled={isProcessing}
                 onClick={() => goToStep(2)}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-[#0077B6] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-accent-text flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back to Validation</span>
@@ -1319,7 +1319,7 @@ export const StudentPlacementWorkflow: React.FC<{
               <button
                 disabled={!aiMatchingComplete && !activeRunId}
                 onClick={() => goToStep(4)}
-                className="px-6 py-2.5 bg-[#0077B6] hover:bg-blue-700 text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-6 py-2.5 bg-brand hover:bg-blue-700 text-white rounded-full text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <span>Review Recommendations</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1334,12 +1334,12 @@ export const StudentPlacementWorkflow: React.FC<{
         {currentStep === 4 && (
           <div className="space-y-6 animate-fadeIn">
             {/* Header Box */}
-            <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-4 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <span className="text-[11px] font-mono font-bold text-[#0077B6] uppercase tracking-wider">
+                <span className="text-[11px] font-mono font-bold text-brand ">
                   STEP 4 OF 6
                 </span>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0077B6] tracking-tight mt-1">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-brand tracking-tight mt-1">
                   Review AI Recommendations
                 </h2>
                 <p className="text-xs text-[#64748B] mt-0.5">
@@ -1349,7 +1349,7 @@ export const StudentPlacementWorkflow: React.FC<{
 
               <button
                 onClick={() => goToStep(5)}
-                className="px-5 py-2.5 bg-[#0077B6] hover:bg-blue-700 text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer self-start md:self-auto"
+                className="px-5 py-2.5 bg-brand hover:bg-blue-700 text-white rounded-full text-xs font-bold shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer self-start md:self-auto"
               >
                 <span>Continue to Approval</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1358,28 +1358,28 @@ export const StudentPlacementWorkflow: React.FC<{
 
             {/* Summary Statistics */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
-              <div className="p-3 bg-white rounded border border-[#E2E8F0]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Students</div>
-                <div className="text-lg font-black text-[#0077B6] mt-1">{totalStudentsCount}</div>
+              <div className="p-3 bg-white rounded-xl border border-[#E2E8F0]">
+                <div className="text-[10px] text-slate-500 font-semibold ">Students</div>
+                <div className="text-lg font-black text-brand mt-1">{totalStudentsCount}</div>
               </div>
-              <div className="p-3 bg-white rounded border border-[#E2E8F0]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Placed</div>
+              <div className="p-3 bg-white rounded-xl border border-[#E2E8F0]">
+                <div className="text-[10px] text-slate-500 font-semibold ">Placed</div>
                 <div className="text-lg font-black text-emerald-700 mt-1">{matchedStudentsCount}</div>
               </div>
-              <div className="p-3 bg-white rounded border border-[#E2E8F0]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Needs Review</div>
+              <div className="p-3 bg-white rounded-xl border border-[#E2E8F0]">
+                <div className="text-[10px] text-slate-500 font-semibold ">Needs Review</div>
                 <div className="text-lg font-black text-amber-600 mt-1">{unmatchedStudentsCount}</div>
               </div>
-              <div className="p-3 bg-white rounded border border-[#E2E8F0]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Got 1st choice</div>
-                <div className="text-lg font-black text-[#0077B6] mt-1">{metrics ? `${metrics.first_choice_rate}%` : '—'}</div>
+              <div className="p-3 bg-white rounded-xl border border-[#E2E8F0]">
+                <div className="text-[10px] text-slate-500 font-semibold ">Got 1st choice</div>
+                <div className="text-lg font-black text-brand mt-1">{metrics ? `${metrics.first_choice_rate}%` : '—'}</div>
               </div>
-              <div className="p-3 bg-white rounded border border-[#E2E8F0]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Got a top-3 choice</div>
-                <div className="text-lg font-black text-[#0077B6] mt-1">{metrics ? `${metrics.top_three_rate}%` : '—'}</div>
+              <div className="p-3 bg-white rounded-xl border border-[#E2E8F0]">
+                <div className="text-[10px] text-slate-500 font-semibold ">Got a top-3 choice</div>
+                <div className="text-lg font-black text-brand mt-1">{metrics ? `${metrics.top_three_rate}%` : '—'}</div>
               </div>
-              <div className="p-3 bg-white rounded border border-[#E2E8F0]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Rule violations</div>
+              <div className="p-3 bg-white rounded-xl border border-[#E2E8F0]">
+                <div className="text-[10px] text-slate-500 font-semibold ">Rule violations</div>
                 <div className={`text-lg font-black mt-1 ${metrics && metrics.violations_count > 0 ? 'text-rose-600' : 'text-emerald-700'}`}>
                   {metrics ? metrics.violations_count : '—'}
                 </div>
@@ -1387,7 +1387,7 @@ export const StudentPlacementWorkflow: React.FC<{
             </div>
 
             {/* Filter Toolbar */}
-            <div className="p-3 bg-white rounded-[6px] border border-[#E2E8F0] shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="p-3 bg-white rounded-xl border border-[#E2E8F0] shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
                 <div className="relative flex-1 min-w-[180px]">
                   <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -1396,14 +1396,14 @@ export const StudentPlacementWorkflow: React.FC<{
                     placeholder="Search student or school..."
                     value={searchTerm}
                     onChange={e => setSearchTerm(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[6px] text-xs focus:outline-none focus:ring-1 focus:ring-[#0077B6]"
+                    className="w-full pl-8 pr-3 py-1.5 bg-[#F8FAFC] border border-[#CBD5E1] rounded-full text-xs focus:outline-none focus:ring-1 focus:ring-accent"
                   />
                 </div>
 
                 <select
                   value={statusFilter}
                   onChange={e => setStatusFilter(e.target.value as any)}
-                  className="px-2.5 py-1.5 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[6px] text-xs font-medium cursor-pointer"
+                  className="px-4 py-1.5 bg-[#F8FAFC] border border-[#CBD5E1] rounded-full text-xs font-medium cursor-pointer"
                 >
                   <option value="ALL">Status: All</option>
                   <option value="DRAFT">Status: Draft</option>
@@ -1415,7 +1415,7 @@ export const StudentPlacementWorkflow: React.FC<{
                 <select
                   value={basisFilter}
                   onChange={e => setBasisFilter(e.target.value as any)}
-                  className="px-2.5 py-1.5 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[6px] text-xs font-medium cursor-pointer"
+                  className="px-4 py-1.5 bg-[#F8FAFC] border border-[#CBD5E1] rounded-full text-xs font-medium cursor-pointer"
                 >
                   <option value="ALL">Placed by: All</option>
                   <option value="CHOICE_1">1st choice</option>
@@ -1426,7 +1426,7 @@ export const StudentPlacementWorkflow: React.FC<{
                 <select
                   value={schoolFilter}
                   onChange={e => setSchoolFilter(e.target.value)}
-                  className="px-2.5 py-1.5 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[6px] text-xs font-medium cursor-pointer max-w-[150px] truncate"
+                  className="px-4 py-1.5 bg-[#F8FAFC] border border-[#CBD5E1] rounded-full text-xs font-medium cursor-pointer max-w-[150px] truncate"
                 >
                   <option value="ALL">School: All</option>
                   {offersList.map(o => (
@@ -1437,12 +1437,12 @@ export const StudentPlacementWorkflow: React.FC<{
 
               {canReview && selectedStudentIds.size > 0 && (
                 <div className="flex items-center gap-2">
-                  <span className="font-mono font-bold text-xs bg-blue-100 text-[#0077B6] px-2 py-0.5 rounded">
+                  <span className="font-mono font-bold text-xs bg-blue-100 text-brand px-2 py-0.5 rounded-full">
                     {selectedStudentIds.size} selected
                   </span>
                   <button
                     onClick={handleApproveSelected}
-                    className="px-3 py-1 bg-[#0077B6] hover:bg-[#00669D] text-white rounded text-xs font-bold cursor-pointer"
+                    className="px-3 py-1 bg-brand hover:bg-brand-2 text-white rounded-full text-xs font-bold cursor-pointer"
                   >
                     Approve Selected
                   </button>
@@ -1451,17 +1451,17 @@ export const StudentPlacementWorkflow: React.FC<{
             </div>
 
             {/* Students Recommendations Table */}
-            <div className="bg-white rounded-[6px] border border-[#E2E8F0] shadow-xs overflow-hidden">
+            <div className="bg-white rounded-xl border border-[#E2E8F0] shadow-xs overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[1000px] text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#64748B] font-semibold text-[11px] uppercase tracking-wider select-none">
+                    <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#64748B] font-semibold text-[11px] select-none">
                       <th className="py-3 px-4 w-10 text-center">
                         {canReview && <input
                           type="checkbox"
                           checked={filteredProposals.length > 0 && selectedStudentIds.size === filteredProposals.length}
                           onChange={handleToggleSelectAll}
-                          className="rounded border-slate-300 text-[#0077B6] focus:ring-0 cursor-pointer"
+                          className="rounded border-slate-300 text-brand focus:ring-0 cursor-pointer"
                         />}
                       </th>
                       <th className="py-3 px-4">Student ID</th>
@@ -1500,24 +1500,24 @@ export const StudentPlacementWorkflow: React.FC<{
                                   type="checkbox"
                                   checked={isSelected}
                                   onChange={() => handleToggleSelectOne(student.student_id)}
-                                  className="rounded border-slate-300 text-[#0077B6] focus:ring-0 cursor-pointer"
+                                  className="rounded border-slate-300 text-brand focus:ring-0 cursor-pointer"
                                 />
                               )}
                             </td>
 
-                            <td className="py-3 px-4 font-mono font-bold text-[#0077B6] whitespace-nowrap">
+                            <td className="py-3 px-4 font-mono font-bold text-brand whitespace-nowrap">
                               {student.student_id}
                             </td>
 
                             <td className="py-3 px-4">
-                              <div className="font-bold text-[#0077B6]">{student.display_name}</div>
+                              <div className="font-bold text-brand">{student.display_name}</div>
                               <div className="text-[10px] text-slate-400 font-mono">Score: {student.overall_score}%</div>
                             </td>
 
                             <td className="py-3 px-4">
                               {offer && !unplaced ? (
-                                <div className="font-bold text-[#0077B6] flex items-center gap-1.5">
-                                  <Building className="w-3.5 h-3.5 text-[#0077B6] shrink-0" />
+                                <div className="font-bold text-brand flex items-center gap-1.5">
+                                  <Building className="w-3.5 h-3.5 text-brand shrink-0" />
                                   <span>{offer.school_name}</span>
                                 </div>
                               ) : (
@@ -1526,11 +1526,11 @@ export const StudentPlacementWorkflow: React.FC<{
                             </td>
 
                             <td className="py-3 px-4 whitespace-nowrap">
-                              <span className={`inline-block font-semibold px-2 py-0.5 rounded text-[11px] ${
+                              <span className={`inline-block font-semibold px-2 py-0.5 rounded-full text-[11px] ${
                                 unplaced
                                   ? 'bg-amber-100 text-amber-800'
                                   : proposal.is_fallback
-                                  ? 'bg-teal-50 text-[#20B2AA] border border-teal-200'
+                                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                   : proposal.preference_rank === 1
                                   ? 'bg-emerald-100 text-emerald-800'
                                   : 'bg-blue-100 text-blue-800'
@@ -1550,23 +1550,23 @@ export const StudentPlacementWorkflow: React.FC<{
 
                             <td className="py-3 px-4">
                               {proposal.status === 'APPROVED' ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
                                   <Check className="w-3 h-3" /> Approved
                                 </span>
                               ) : proposal.status === 'CHANGED' ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-800">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
                                   <Sliders className="w-3 h-3" /> Changed
                                 </span>
                               ) : proposal.status === 'REJECTED' ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">
                                   Rejected
                                 </span>
                               ) : proposal.status === 'DRAFT' && proposal.offer_id ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">
                                   Draft
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
                                   Needs Review
                                 </span>
                               )}
@@ -1577,7 +1577,7 @@ export const StudentPlacementWorkflow: React.FC<{
                                 {canReview && !unplaced && proposal.status !== 'APPROVED' && (
                                   <button
                                     onClick={() => handleApproveProposal(student.student_id)}
-                                    className="px-2.5 py-1 bg-[#0077B6] hover:bg-[#00669D] text-white rounded font-semibold text-[11px] cursor-pointer"
+                                    className="px-2.5 py-1 bg-brand hover:bg-brand-2 text-white rounded-full font-semibold text-[11px] cursor-pointer"
                                   >
                                     Approve
                                   </button>
@@ -1585,10 +1585,10 @@ export const StudentPlacementWorkflow: React.FC<{
                                 {canReview && proposal.status !== 'APPROVED' && (
                                   <button
                                     onClick={() => (unplaced ? handleOpenAssign(item) : handleOpenManualOverride(item))}
-                                    className={`px-2.5 py-1 rounded font-semibold text-[11px] cursor-pointer border ${
+                                    className={`px-2.5 py-1 rounded-full font-semibold text-[11px] cursor-pointer border ${
                                       unplaced
                                         ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-500'
-                                        : 'bg-white hover:bg-slate-100 text-[#0077B6] border-[#CBD5E1]'
+                                        : 'bg-white hover:bg-slate-100 text-brand border-[#CBD5E1]'
                                     }`}
                                   >
                                     {unplaced ? 'Assign school' : 'Change'}
@@ -1596,7 +1596,7 @@ export const StudentPlacementWorkflow: React.FC<{
                                 )}
                                 <button
                                   onClick={() => openDetails(item)}
-                                  className="p-1 hover:bg-slate-100 text-slate-500 rounded cursor-pointer"
+                                  className="p-1 hover:bg-slate-100 text-slate-500 rounded-full cursor-pointer"
                                   title="View Details"
                                 >
                                   <Eye className="w-4 h-4" />
@@ -1613,10 +1613,10 @@ export const StudentPlacementWorkflow: React.FC<{
             </div>
 
             {/* Bottom Actions */}
-            <div className="p-4 bg-white rounded-[6px] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 bg-white rounded-xl border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <button
                 onClick={() => goToStep(3)}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-[#0077B6] flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-accent-text flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back to AI Matching</span>
@@ -1624,7 +1624,7 @@ export const StudentPlacementWorkflow: React.FC<{
 
               <button
                 onClick={() => goToStep(5)}
-                className="px-6 py-2.5 bg-[#0077B6] hover:bg-blue-700 text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                className="px-6 py-2.5 bg-brand hover:bg-blue-700 text-white rounded-full text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Continue to Approval</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1637,12 +1637,12 @@ export const StudentPlacementWorkflow: React.FC<{
         {/* STEP 5 — APPROVE PLACEMENTS */}
         {/* ========================================================= */}
         {currentStep === 5 && (
-          <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-4 sm:p-6 lg:p-10 shadow-xs space-y-6 animate-fadeIn">
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-6 lg:p-10 shadow-xs space-y-6 animate-fadeIn">
             <div>
-              <span className="text-[11px] font-mono font-bold text-[#0077B6] uppercase tracking-wider">
+              <span className="text-[11px] font-mono font-bold text-brand ">
                 STEP 5 OF 6
               </span>
-              <h2 className="text-2xl font-extrabold text-[#0077B6] tracking-tight mt-1">
+              <h2 className="text-2xl font-extrabold text-brand tracking-tight mt-1">
                 Approve Placements
               </h2>
               <p className="text-xs sm:text-sm text-[#64748B] mt-1 leading-relaxed">
@@ -1652,31 +1652,31 @@ export const StudentPlacementWorkflow: React.FC<{
 
             {/* Final Summary Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
-              <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Total Students</div>
-                <div className="text-2xl font-black text-[#0077B6] mt-1">{totalStudentsCount}</div>
+              <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl">
+                <div className="text-[10px] text-slate-500 font-semibold ">Total Students</div>
+                <div className="text-2xl font-black text-brand mt-1">{totalStudentsCount}</div>
               </div>
-              <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Already approved</div>
-                <div className="text-2xl font-black text-[#0077B6] mt-1">{approvedStudentsCount}</div>
+              <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl">
+                <div className="text-[10px] text-slate-500 font-semibold ">Already approved</div>
+                <div className="text-2xl font-black text-brand mt-1">{approvedStudentsCount}</div>
               </div>
-              <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Manually Changed</div>
-                <div className="text-2xl font-black text-purple-700 mt-1">{overrideStudentsCount}</div>
+              <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl">
+                <div className="text-[10px] text-slate-500 font-semibold ">Manually Changed</div>
+                <div className="text-2xl font-black text-amber-700 mt-1">{overrideStudentsCount}</div>
               </div>
-              <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Needs Review</div>
+              <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl">
+                <div className="text-[10px] text-slate-500 font-semibold ">Needs Review</div>
                 <div className="text-2xl font-black text-amber-600 mt-1">{unmatchedStudentsCount}</div>
               </div>
-              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-[6px]">
-                <div className="text-[10px] text-emerald-800 font-semibold uppercase">To approve now</div>
+              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl">
+                <div className="text-[10px] text-emerald-800 font-semibold ">To approve now</div>
                 <div className="text-2xl font-black text-emerald-700 mt-1">{readyForApprovalCount}</div>
               </div>
             </div>
 
             {/* Warning if unassigned exceptions exist */}
             {unmatchedStudentsCount > 0 && (
-              <div className="p-4 bg-amber-50 border border-amber-200 rounded-[6px] text-xs text-amber-900 space-y-1">
+              <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1">
                 <div className="font-bold flex items-center gap-1.5">
                   <AlertTriangle className="w-4 h-4 text-amber-600" />
                   <span>⚠ {unmatchedStudentsCount} students are not placed.</span>
@@ -1689,13 +1689,13 @@ export const StudentPlacementWorkflow: React.FC<{
             )}
 
             {/* Administrator Declaration Checkbox */}
-            <div className="p-4 bg-slate-50 border border-slate-200 rounded-[6px]">
-              <label className="flex items-start gap-3 cursor-pointer text-xs text-[#0077B6]">
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+              <label className="flex items-start gap-3 cursor-pointer text-xs text-brand">
                 <input
                   type="checkbox"
                   checked={finalApprovalAgreement}
                   onChange={e => setFinalApprovalAgreement(e.target.checked)}
-                  className="rounded border-slate-300 text-[#0077B6] focus:ring-0 mt-0.5 cursor-pointer"
+                  className="rounded border-slate-300 text-brand focus:ring-0 mt-0.5 cursor-pointer"
                 />
                 <div>
                   <span className="font-bold">Administrator Declaration:</span>
@@ -1710,7 +1710,7 @@ export const StudentPlacementWorkflow: React.FC<{
             <div className="pt-4 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <button
                 onClick={() => goToStep(4)}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-[#0077B6] flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-accent-text flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back to Review</span>
@@ -1719,7 +1719,7 @@ export const StudentPlacementWorkflow: React.FC<{
               <button
                 disabled={!finalApprovalAgreement || !canReview || readyForApprovalCount === 0}
                 onClick={() => setApproveConfirmModalOpen(true)}
-                className="px-6 py-2.5 bg-[#0077B6] hover:bg-[#00669D] text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-6 py-2.5 bg-brand hover:bg-brand-2 text-white rounded-full text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <CheckSquare className="w-4 h-4" />
                 <span>Approve Final Placements</span>
@@ -1732,13 +1732,13 @@ export const StudentPlacementWorkflow: React.FC<{
         {/* STEP 6 — COMPLETE (FINAL RESULTS) */}
         {/* ========================================================= */}
         {currentStep === 6 && (
-          <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-4 sm:p-6 lg:p-10 shadow-xs space-y-6 animate-fadeIn">
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-6 lg:p-10 shadow-xs space-y-6 animate-fadeIn">
             {/* Success Banner */}
-            <div className="p-6 rounded-[8px] bg-emerald-50 border border-emerald-200 text-center space-y-2">
-              <div className="w-12 h-12 rounded-full bg-emerald-100 text-[#20B2AA] flex items-center justify-center mx-auto shadow-xs">
+            <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-2">
+              <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto shadow-xs">
                 <CheckCircle2 className="w-7 h-7" />
               </div>
-              <h2 className="text-2xl font-extrabold text-[#0077B6]">
+              <h2 className="text-2xl font-extrabold text-brand">
                 ✓ Placement Completed
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
@@ -1748,28 +1748,28 @@ export const StudentPlacementWorkflow: React.FC<{
 
             {/* Final Statistics */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
-              <div className="p-3 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Approved</div>
+              <div className="p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+                <div className="text-[10px] text-slate-500 font-semibold ">Approved</div>
                 <div className="text-xl font-black text-emerald-700 mt-1">{approvedStudentsCount}</div>
               </div>
-              <div className="p-3 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">1st Preference</div>
-                <div className="text-xl font-black text-[#0077B6] mt-1">{pref1Count}</div>
+              <div className="p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+                <div className="text-[10px] text-slate-500 font-semibold ">1st Preference</div>
+                <div className="text-xl font-black text-brand mt-1">{pref1Count}</div>
               </div>
-              <div className="p-3 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">2nd Preference</div>
-                <div className="text-xl font-black text-[#0077B6] mt-1">{pref2Count}</div>
+              <div className="p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+                <div className="text-[10px] text-slate-500 font-semibold ">2nd Preference</div>
+                <div className="text-xl font-black text-brand mt-1">{pref2Count}</div>
               </div>
-              <div className="p-3 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">3rd choice / AI</div>
+              <div className="p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+                <div className="text-[10px] text-slate-500 font-semibold ">3rd choice / AI</div>
                 <div className="text-xl font-black text-slate-700 mt-1">{prefOtherCount}</div>
               </div>
-              <div className="p-3 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Officer changes</div>
-                <div className="text-xl font-black text-purple-700 mt-1">{overrideStudentsCount}</div>
+              <div className="p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+                <div className="text-[10px] text-slate-500 font-semibold ">Officer changes</div>
+                <div className="text-xl font-black text-amber-700 mt-1">{overrideStudentsCount}</div>
               </div>
-              <div className="p-3 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Unmatched / Review</div>
+              <div className="p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+                <div className="text-[10px] text-slate-500 font-semibold ">Unmatched / Review</div>
                 <div className="text-xl font-black text-amber-600 mt-1">{unmatchedStudentsCount}</div>
               </div>
             </div>
@@ -1778,7 +1778,7 @@ export const StudentPlacementWorkflow: React.FC<{
             <div className="pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
               <button
                 onClick={() => goToStep(4)}
-                className="px-4 py-2 bg-[#EFF6FF] hover:bg-blue-100 text-[#00669D] rounded-[6px] text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 bg-[#EFF6FF] hover:bg-blue-100 text-accent-text rounded-full text-xs font-semibold cursor-pointer"
               >
                 View Placements Table
               </button>
@@ -1786,7 +1786,7 @@ export const StudentPlacementWorkflow: React.FC<{
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   onClick={handleExportCSV}
-                  className="px-4 py-2 bg-[#0077B6] hover:bg-blue-700 text-white rounded-[6px] text-xs font-bold shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 bg-brand hover:bg-blue-700 text-white rounded-full text-xs font-bold shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Approved placements (CSV)</span>
@@ -1794,7 +1794,7 @@ export const StudentPlacementWorkflow: React.FC<{
 
                 <button
                   onClick={handleExportExceptions}
-                  className="px-4 py-2 bg-[#EFF6FF] hover:bg-blue-100 text-[#00669D] border border-[#DBEAFE] rounded-[6px] text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 bg-[#EFF6FF] hover:bg-blue-100 text-accent-text border border-[#DBEAFE] rounded-full text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Not placed + suggested actions (CSV)</span>
@@ -1802,7 +1802,7 @@ export const StudentPlacementWorkflow: React.FC<{
 
                 <button
                   onClick={handleExportPDF}
-                  className="px-4 py-2 bg-white hover:bg-slate-50 text-[#0077B6] border border-[#CBD5E1] rounded-[6px] text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 bg-white hover:bg-slate-50 text-brand border border-[#CBD5E1] rounded-full text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <FileText className="w-3.5 h-3.5 text-rose-600" />
                   <span>Print Report</span>
@@ -1811,7 +1811,7 @@ export const StudentPlacementWorkflow: React.FC<{
                 {onReturnDashboard && (
                   <button
                     onClick={onReturnDashboard}
-                    className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-[#0077B6] cursor-pointer"
+                    className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-accent-text cursor-pointer"
                   >
                     Return to Dashboard
                   </button>
@@ -1828,7 +1828,7 @@ export const StudentPlacementWorkflow: React.FC<{
       {detailStudent && (
         <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/40 backdrop-blur-xs">
           <div className="w-full max-w-xl h-full bg-white shadow-2xl flex flex-col overflow-y-auto animate-slideInRight">
-            <div className="p-4 sm:p-6 bg-[#0077B6] text-white flex items-start sm:items-center justify-between gap-3 shadow-xs">
+            <div className="p-4 sm:p-6 bg-brand text-white flex items-start sm:items-center justify-between gap-3 shadow-xs">
               <div>
                 <div className="text-xs text-blue-200 font-semibold">Student Placement Dossier</div>
                 <h3 className="text-lg font-bold">{detailStudent.student.display_name}</h3>
@@ -1844,33 +1844,33 @@ export const StudentPlacementWorkflow: React.FC<{
 
             <div className="p-4 sm:p-6 space-y-6 flex-1 text-xs">
               {/* Student Information & Academic Results */}
-              <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] space-y-2">
-                <div className="font-bold text-[#0077B6] uppercase tracking-wider text-[11px]">
+              <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl space-y-2">
+                <div className="font-bold text-brand text-[11px]">
                   Academic Results
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
                   <div>
                     <div className="text-slate-400 text-[10px]">Aggregate</div>
-                    <div className="text-base font-black text-[#0077B6]">{detailStudent.student.overall_score}%</div>
+                    <div className="text-base font-black text-brand">{detailStudent.student.overall_score}%</div>
                   </div>
                   <div>
                     <div className="text-slate-400 text-[10px]">Math</div>
-                    <div className="text-sm font-bold text-[#0077B6]">{detailStudent.student.math_score}%</div>
+                    <div className="text-sm font-bold text-brand">{detailStudent.student.math_score}%</div>
                   </div>
                   <div>
                     <div className="text-slate-400 text-[10px]">Science</div>
-                    <div className="text-sm font-bold text-[#0077B6]">{detailStudent.student.science_score}%</div>
+                    <div className="text-sm font-bold text-brand">{detailStudent.student.science_score}%</div>
                   </div>
                   <div>
                     <div className="text-slate-400 text-[10px]">Language</div>
-                    <div className="text-sm font-bold text-[#0077B6]">{detailStudent.student.language_score}%</div>
+                    <div className="text-sm font-bold text-brand">{detailStudent.student.language_score}%</div>
                   </div>
                 </div>
               </div>
 
               {/* School Preferences */}
               <div className="space-y-2">
-                <div className="font-bold text-[#0077B6] uppercase tracking-wider text-[11px]">
+                <div className="font-bold text-brand text-[11px]">
                   School Preferences
                 </div>
                 <div className="space-y-1.5">
@@ -1878,20 +1878,20 @@ export const StudentPlacementWorkflow: React.FC<{
                     (detailData?.choices || detailStudent.choices).map((c: any) => (
                       <div
                         key={c.rank}
-                        className={`p-2.5 rounded-[4px] border flex items-center justify-between ${
+                        className={`p-2.5 rounded-xl border flex items-center justify-between ${
                           detailStudent.proposal.offer_id === c.offer_id
-                            ? 'bg-blue-50 border-[#0077B6]'
+                            ? 'bg-blue-50 border-accent'
                             : 'bg-white border-slate-200'
                         }`}
                       >
                         <div className="flex items-center gap-2">
-                          <span className="w-5 h-5 rounded-full bg-slate-100 text-[#0077B6] flex items-center justify-center font-bold text-[10px]">
+                          <span className="w-5 h-5 rounded-full bg-slate-100 text-brand flex items-center justify-center font-bold text-[10px]">
                             {c.rank}
                           </span>
-                          <span className="font-bold text-[#0077B6]">{c.school_name}</span>
+                          <span className="font-bold text-brand">{c.school_name}</span>
                         </div>
                         {detailStudent.proposal.offer_id === c.offer_id && (
-                          <span className="text-[10px] font-bold text-[#0077B6] bg-blue-100 px-2 py-0.5 rounded">
+                          <span className="text-[10px] font-bold text-brand bg-blue-100 px-2 py-0.5 rounded-full">
                             Assigned
                           </span>
                         )}
@@ -1904,31 +1904,31 @@ export const StudentPlacementWorkflow: React.FC<{
               </div>
 
               {/* Placement decision and its reason (from the server's recorded decision facts) */}
-              <div className={`p-4 rounded-[6px] space-y-3 border ${isUnplaced(detailStudent) ? 'bg-amber-50/60 border-amber-200' : 'bg-blue-50/50 border-blue-200'}`}>
+              <div className={`p-4 rounded-xl space-y-3 border ${isUnplaced(detailStudent) ? 'bg-amber-50/60 border-amber-200' : 'bg-blue-50/50 border-blue-200'}`}>
                 <div className="flex items-center justify-between gap-2">
-                  <div className="font-bold text-[#0077B6] uppercase tracking-wider text-[11px]">Proposed placement</div>
+                  <div className="font-bold text-brand text-[11px]">Proposed placement</div>
                   <span
-                    className={`font-mono font-bold text-[11px] px-2 py-0.5 rounded ${
+                    className={`font-mono font-bold text-[11px] px-2 py-0.5 rounded-full ${
                       isUnplaced(detailStudent)
                         ? 'bg-amber-100 text-amber-800'
                         : detailStudent.proposal.is_fallback
-                        ? 'bg-teal-50 text-[#20B2AA] border border-teal-200'
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                         : 'bg-emerald-100 text-emerald-800'
                     }`}
                   >
                     {isUnplaced(detailStudent) ? 'Not placed' : basisLabel(detailStudent.proposal)}
                   </span>
                 </div>
-                <div className="text-sm font-bold text-[#0077B6] flex items-center gap-1.5">
-                  <Building className="w-4 h-4 text-[#0077B6]" />
+                <div className="text-sm font-bold text-brand flex items-center gap-1.5">
+                  <Building className="w-4 h-4 text-brand" />
                   <span>{!isUnplaced(detailStudent) && detailStudent.offer ? detailStudent.offer.school_name : 'No school yet'}</span>
                 </div>
 
-                <div className="p-3 bg-white rounded border border-slate-200 text-[#0077B6] leading-relaxed">
-                  <div className="font-bold text-[11px] uppercase text-[#0077B6] mb-1">Reason</div>
+                <div className="p-3 bg-white rounded-xl border border-slate-200 text-brand leading-relaxed">
+                  <div className="font-bold text-[11px] text-brand mb-1">Reason</div>
                   {detailStudent.proposal.reason_text || '—'}
                   {detailStudent.proposal.suggested_action && (
-                    <div className="mt-2 p-2 bg-amber-50 border border-amber-200 rounded text-amber-900">
+                    <div className="mt-2 p-2 bg-amber-50 border border-amber-200 rounded-xl text-amber-900">
                       <strong>Suggested next step:</strong> {detailStudent.proposal.suggested_action}
                     </div>
                   )}
@@ -1941,8 +1941,8 @@ export const StudentPlacementWorkflow: React.FC<{
                   </div>
                 )}
 
-                <div className="space-y-1 pt-2 border-t border-blue-200 text-[11px] text-[#0077B6]">
-                  <div className="font-bold uppercase text-[#0077B6]">Step-by-step decision</div>
+                <div className="space-y-1 pt-2 border-t border-blue-200 text-[11px] text-brand">
+                  <div className="font-bold text-brand">Step-by-step decision</div>
                   {!detailData ? (
                     <div className="text-slate-400">Loading…</div>
                   ) : (
@@ -1956,8 +1956,8 @@ export const StudentPlacementWorkflow: React.FC<{
               </div>
 
               {isUnplaced(detailStudent) && (
-                <div className="p-4 bg-amber-50/60 border border-amber-200 rounded-[6px] space-y-2">
-                  <div className="font-bold text-[#0077B6] uppercase tracking-wider text-[11px]">
+                <div className="p-4 bg-amber-50/60 border border-amber-200 rounded-xl space-y-2">
+                  <div className="font-bold text-brand text-[11px]">
                     Suggested: assign a school that still has free seats
                   </div>
                   <p className="text-[11px] text-amber-900">
@@ -1971,10 +1971,10 @@ export const StudentPlacementWorkflow: React.FC<{
                   ) : (
                     <div className="space-y-1.5">
                       {detailOpenOffers.slice(0, 5).map((o, i) => (
-                        <div key={o.offer_id} className="p-2.5 bg-white border border-[#E2E8F0] rounded-[6px] flex items-center justify-between gap-2">
+                        <div key={o.offer_id} className="p-2.5 bg-white border border-[#E2E8F0] rounded-xl flex items-center justify-between gap-2">
                           <div className="min-w-0">
-                            <div className="font-bold text-[#0077B6] truncate">
-                              {i === 0 && <span className="text-[10px] font-bold text-[#20B2AA] mr-1">{o.shortfall > 0 ? "CLOSEST TO REQUIREMENTS" : "BEST FIT"}</span>}
+                            <div className="font-bold text-brand truncate">
+                              {i === 0 && <span className="text-[10px] font-bold text-emerald-700 mr-1">{o.shortfall > 0 ? "Closest to requirements" : "Best fit"}</span>}
                               {o.school_name}
                             </div>
                             <div className="text-[10px] text-slate-500">
@@ -1986,7 +1986,7 @@ export const StudentPlacementWorkflow: React.FC<{
                           {canReview && (
                             <button
                               onClick={() => handleOpenAssign(detailStudent, o.offer_id)}
-                              className="px-2 py-1 text-[11px] bg-amber-500 hover:bg-amber-600 text-white rounded font-semibold cursor-pointer shrink-0"
+                              className="px-2 py-1 text-[11px] bg-amber-500 hover:bg-amber-600 text-white rounded-full font-semibold cursor-pointer shrink-0"
                             >
                               Assign
                             </button>
@@ -1996,7 +1996,7 @@ export const StudentPlacementWorkflow: React.FC<{
                       {detailOpenOffers.length > 5 && (
                         <button
                           onClick={() => handleOpenAssign(detailStudent)}
-                          className="text-[11px] font-semibold text-[#0077B6] hover:underline cursor-pointer"
+                          className="text-[11px] font-semibold text-brand hover:underline cursor-pointer"
                         >
                           See all {detailOpenOffers.length} schools with free seats →
                         </button>
@@ -2008,13 +2008,13 @@ export const StudentPlacementWorkflow: React.FC<{
 
               {/* Feasible alternatives, scored by the model */}
               <div className="space-y-2">
-                <div className="font-bold text-[#0077B6] uppercase tracking-wider text-[11px]">
+                <div className="font-bold text-brand text-[11px]">
                   Other schools this student could take now
                 </div>
                 {detailAlternatives === null ? (
                   <div className="text-slate-400">Loading…</div>
                 ) : detailAlternatives.filter(a => a.has_capacity && a.offer.offer_id !== detailStudent.proposal.offer_id).length === 0 ? (
-                  <div className="p-3 bg-slate-50 border border-slate-200 rounded text-slate-500">
+                  <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-500">
                     None. No other school the student is allowed and eligible for has a free seat
                     {detailStudent.student.allow_fallback ? '' : ' (the student did not allow unlisted schools)'}.
                   </div>
@@ -2024,19 +2024,19 @@ export const StudentPlacementWorkflow: React.FC<{
                       .filter(a => a.has_capacity && a.offer.offer_id !== detailStudent.proposal.offer_id)
                       .slice(0, 5)
                       .map(alt => (
-                        <div key={alt.offer.offer_id} className="p-3 bg-white border border-[#E2E8F0] rounded-[6px] flex items-center justify-between gap-2">
+                        <div key={alt.offer.offer_id} className="p-3 bg-white border border-[#E2E8F0] rounded-xl flex items-center justify-between gap-2">
                           <div>
-                            <div className="font-bold text-[#0077B6]">{alt.offer.school_name}</div>
+                            <div className="font-bold text-brand">{alt.offer.school_name}</div>
                             <div className="text-[11px] text-slate-500">{alt.eligibility_reason}</div>
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
-                            <span className="font-mono text-xs font-bold text-[#20B2AA]">
+                            <span className="font-mono text-xs font-bold text-emerald-700">
                               {alt.has_score ? `${alt.fit_score.toFixed(0)}/100` : alt.listed_rank ? `choice ${alt.listed_rank}` : ''}
                             </span>
                             {canReview && detailStudent.proposal.status !== 'APPROVED' && (
                               <button
                                 onClick={() => handleOpenManualOverride(detailStudent, alt.offer.offer_id)}
-                                className="px-2 py-1 text-[11px] bg-[#EFF6FF] hover:bg-blue-100 text-[#00669D] rounded font-semibold cursor-pointer"
+                                className="px-2 py-1 text-[11px] bg-[#EFF6FF] hover:bg-blue-100 text-accent-text rounded-full font-semibold cursor-pointer"
                               >
                                 Select
                               </button>
@@ -2053,7 +2053,7 @@ export const StudentPlacementWorkflow: React.FC<{
             <div className="p-4 bg-slate-50 border-t border-[#E2E8F0] flex items-center justify-between">
               <button
                 onClick={() => setDetailStudent(null)}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-[#0077B6] cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-accent-text cursor-pointer"
               >
                 Close
               </button>
@@ -2061,7 +2061,7 @@ export const StudentPlacementWorkflow: React.FC<{
                 {canReview && detailStudent.proposal.status !== 'APPROVED' && (
                   <button
                     onClick={() => (isUnplaced(detailStudent) ? handleOpenAssign(detailStudent) : handleOpenManualOverride(detailStudent))}
-                    className="px-3.5 py-2 bg-white hover:bg-slate-100 text-[#0077B6] border border-[#CBD5E1] rounded-[6px] text-xs font-semibold cursor-pointer"
+                    className="px-3.5 py-2 bg-white hover:bg-slate-100 text-brand border border-[#CBD5E1] rounded-full text-xs font-semibold cursor-pointer"
                   >
                     {isUnplaced(detailStudent) ? 'Assign School' : 'Change School'}
                   </button>
@@ -2069,7 +2069,7 @@ export const StudentPlacementWorkflow: React.FC<{
                 {canReview && !isUnplaced(detailStudent) && detailStudent.proposal.status !== 'APPROVED' && (
                   <button
                     onClick={() => handleApproveProposal(detailStudent.student.student_id)}
-                    className="px-4 py-2 bg-[#0077B6] hover:bg-[#00669D] text-white rounded-[6px] text-xs font-bold cursor-pointer"
+                    className="px-4 py-2 bg-brand hover:bg-brand-2 text-white rounded-full text-xs font-bold cursor-pointer"
                   >
                     ✓ Approve Match
                   </button>
@@ -2085,30 +2085,30 @@ export const StudentPlacementWorkflow: React.FC<{
       {/* ========================================================= */}
       {manualOverrideModalOpen && manualTargetStudent && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-[8px] max-w-xl w-full border border-[#CBD5E1] shadow-2xl p-4 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-xl w-full border border-[#CBD5E1] shadow-2xl p-4 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
               <div>
-                <span className="text-[10px] font-mono uppercase text-purple-700 font-bold">Officer change (needs approval afterwards)</span>
-                <h3 className="text-base font-bold text-[#0077B6]">Change School for {manualTargetStudent.student.display_name}</h3>
+                <span className="text-[10px] font-mono text-amber-700 font-bold">Officer change (needs approval afterwards)</span>
+                <h3 className="text-base font-bold text-brand">Change School for {manualTargetStudent.student.display_name}</h3>
               </div>
-              <button onClick={() => setManualOverrideModalOpen(false)} className="p-1 hover:bg-slate-100 rounded text-slate-400">
+              <button onClick={() => setManualOverrideModalOpen(false)} className="p-1 hover:bg-slate-100 rounded-full text-slate-400">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {manualError && (
-              <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-700 rounded text-xs">
+              <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs">
                 {manualError}
               </div>
             )}
 
             <div className="space-y-2 text-xs">
-              <label className="font-bold text-[#0077B6]">Select a school (only schools this student is eligible and allowed for, with free seats)</label>
+              <label className="font-bold text-brand">Select a school (only schools this student is eligible and allowed for, with free seats)</label>
               <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
                 {manualOptions === null ? (
                   <div className="p-3 text-slate-400">Loading feasible schools…</div>
                 ) : manualOptions.length === 0 ? (
-                  <div className="p-3 bg-slate-50 border border-slate-200 rounded text-slate-600">
+                  <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-600">
                     No feasible school: every school this student qualifies for and is allowed to take is full
                     {manualTargetStudent.student.allow_fallback ? '' : ', and the student did not allow unlisted schools'}.
                   </div>
@@ -2117,12 +2117,12 @@ export const StudentPlacementWorkflow: React.FC<{
                     <div
                       key={opt.offer.offer_id}
                       onClick={() => setManualSelectedOfferId(opt.offer.offer_id)}
-                      className={`p-2.5 rounded border cursor-pointer flex items-center justify-between gap-2 ${
-                        manualSelectedOfferId === opt.offer.offer_id ? 'bg-blue-50 border-[#0077B6]' : 'bg-[#F8FAFC] border-slate-200'
+                      className={`p-2.5 rounded-xl border cursor-pointer flex items-center justify-between gap-2 ${
+                        manualSelectedOfferId === opt.offer.offer_id ? 'bg-blue-50 border-accent' : 'bg-[#F8FAFC] border-slate-200'
                       }`}
                     >
                       <div>
-                        <div className="font-bold text-[#0077B6]">{opt.offer.school_name}</div>
+                        <div className="font-bold text-brand">{opt.offer.school_name}</div>
                         <div className="text-[10px] text-slate-500">
                           {opt.eligibility_reason} · cutoff {opt.offer.min_overall}
                           {opt.has_score ? ` · AI score ${opt.fit_score.toFixed(0)}/100` : ''}
@@ -2132,7 +2132,7 @@ export const StudentPlacementWorkflow: React.FC<{
                         type="radio"
                         checked={manualSelectedOfferId === opt.offer.offer_id}
                         onChange={() => setManualSelectedOfferId(opt.offer.offer_id)}
-                        className="text-[#0077B6]"
+                        className="text-brand"
                       />
                     </div>
                   ))
@@ -2141,11 +2141,11 @@ export const StudentPlacementWorkflow: React.FC<{
             </div>
 
             <div className="space-y-1.5 text-xs">
-              <label className="font-bold text-[#0077B6]">Reason for the change (required, recorded in the audit log)</label>
+              <label className="font-bold text-brand">Reason for the change (required, recorded in the audit log)</label>
               <select
                 value={manualReason}
                 onChange={e => setManualReason(e.target.value)}
-                className="w-full p-2 bg-[#F8FAFC] border border-[#CBD5E1] rounded text-xs font-medium"
+                className="w-full p-2 bg-[#F8FAFC] border border-[#CBD5E1] rounded-full text-xs font-medium"
               >
                 <option value="Family request after consultation">Family request after consultation</option>
                 <option value="Distance / transport hardship">Distance / transport hardship</option>
@@ -2158,21 +2158,21 @@ export const StudentPlacementWorkflow: React.FC<{
                 value={manualReasonNote}
                 onChange={e => setManualReasonNote(e.target.value)}
                 placeholder="Optional details (e.g. who requested it)"
-                className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
+                className="w-full p-2 bg-white border border-[#CBD5E1] rounded-full text-xs"
               />
             </div>
 
             <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-end gap-2 text-xs">
               <button
                 onClick={() => setManualOverrideModalOpen(false)}
-                className="px-4 py-2 font-semibold text-slate-600 hover:text-[#0077B6] cursor-pointer"
+                className="px-4 py-2 font-semibold text-slate-600 hover:text-accent-text cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 onClick={handleConfirmManualOverride}
                 disabled={manualLoading || !manualSelectedOfferId}
-                className="px-5 py-2 bg-[#0077B6] hover:bg-blue-700 text-white rounded font-bold transition-colors cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 bg-brand hover:bg-blue-700 text-white rounded-full font-bold transition-colors cursor-pointer disabled:opacity-50"
               >
                 {manualLoading ? 'Checking on the server…' : 'Confirm Change'}
               </button>
@@ -2186,38 +2186,38 @@ export const StudentPlacementWorkflow: React.FC<{
       {/* ========================================================= */}
       {assignTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-[8px] max-w-2xl w-full border border-[#CBD5E1] shadow-2xl p-4 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-2xl w-full border border-[#CBD5E1] shadow-2xl p-4 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
             <div className="flex items-start justify-between border-b border-[#E2E8F0] pb-3 gap-3">
               <div>
-                <span className="text-[10px] font-mono uppercase text-amber-700 font-bold">Officer assignment (needs approval afterwards)</span>
-                <h3 className="text-base font-bold text-[#0077B6]">Assign a school to {assignTarget.student.display_name}</h3>
+                <span className="text-[10px] font-mono text-amber-700 font-bold">Officer assignment (needs approval afterwards)</span>
+                <h3 className="text-base font-bold text-brand">Assign a school to {assignTarget.student.display_name}</h3>
                 <p className="text-[11px] text-slate-500 mt-0.5">
                   Overall {assignTarget.student.overall_score} · {assignTarget.student.province} ·{' '}
                   {assignTarget.student.allow_fallback ? 'accepts alternative schools' : 'only listed specific schools'}
                 </p>
               </div>
-              <button onClick={() => setAssignTarget(null)} className="p-1 hover:bg-slate-100 rounded text-slate-400">
+              <button onClick={() => setAssignTarget(null)} className="p-1 hover:bg-slate-100 rounded-full text-slate-400">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {assignTarget.proposal.reason_text && (
-              <div className="p-2.5 bg-slate-50 border border-slate-200 rounded text-[11px] text-slate-700">
+              <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] text-slate-700">
                 <strong>Why not placed:</strong> {assignTarget.proposal.reason_text}
               </div>
             )}
 
-            {assignError && <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-700 rounded text-xs">{assignError}</div>}
+            {assignError && <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs">{assignError}</div>}
 
             <div className="space-y-2 text-xs">
-              <label className="font-bold text-[#0077B6]">
+              <label className="font-bold text-brand">
                 Schools that still have free seats ({assignOptions?.length ?? '…'}), best option first
               </label>
               <div className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
                 {assignOptions === null ? (
                   <div className="p-3 text-slate-400">Loading schools with free seats…</div>
                 ) : assignOptions.length === 0 ? (
-                  <div className="p-3 bg-slate-50 border border-slate-200 rounded text-slate-600">
+                  <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-600">
                     Every school is full. Add seats first (Schools → Edit Quota), then assign.
                   </div>
                 ) : (
@@ -2228,13 +2228,13 @@ export const StudentPlacementWorkflow: React.FC<{
                         setAssignSelected(o.offer_id);
                         setAssignConfirmBelow(false);
                       }}
-                      className={`p-2.5 rounded border cursor-pointer flex items-center justify-between gap-2 ${
-                        assignSelected === o.offer_id ? 'bg-blue-50 border-[#0077B6]' : 'bg-[#F8FAFC] border-slate-200 hover:bg-slate-50'
+                      className={`p-2.5 rounded-xl border cursor-pointer flex items-center justify-between gap-2 ${
+                        assignSelected === o.offer_id ? 'bg-blue-50 border-accent' : 'bg-[#F8FAFC] border-slate-200 hover:bg-slate-50'
                       }`}
                     >
                       <div className="min-w-0">
-                        <div className="font-bold text-[#0077B6]">
-                          {i === 0 && <span className="text-[10px] font-bold text-[#20B2AA] mr-1">{o.shortfall > 0 ? "CLOSEST TO REQUIREMENTS" : "RECOMMENDED"}</span>}
+                        <div className="font-bold text-brand">
+                          {i === 0 && <span className="text-[10px] font-bold text-emerald-700 mr-1">{o.shortfall > 0 ? "Closest to requirements" : "Recommended"}</span>}
                           {o.school_name}
                         </div>
                         <div className="text-[10px] text-slate-500">
@@ -2243,7 +2243,7 @@ export const StudentPlacementWorkflow: React.FC<{
                         </div>
                         <ExceptionBadges option={o} />
                       </div>
-                      <input type="radio" readOnly checked={assignSelected === o.offer_id} className="text-[#0077B6] shrink-0" />
+                      <input type="radio" readOnly checked={assignSelected === o.offer_id} className="text-brand shrink-0" />
                     </div>
                   ))
                 )}
@@ -2254,7 +2254,7 @@ export const StudentPlacementWorkflow: React.FC<{
               const sel = assignOptions?.find(o => o.offer_id === assignSelected);
               if (!sel || !sel.exceptions_needed.includes('BELOW_ENTRY_REQUIREMENTS')) return null;
               return (
-                <label className="flex items-start gap-2 p-3 bg-rose-50 border border-rose-200 rounded text-xs text-rose-900 cursor-pointer">
+                <label className="flex items-start gap-2 p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-900 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={assignConfirmBelow}
@@ -2270,11 +2270,11 @@ export const StudentPlacementWorkflow: React.FC<{
             })()}
 
             <div className="space-y-1.5 text-xs">
-              <label className="font-bold text-[#0077B6]">Reason (required, recorded in the audit log)</label>
+              <label className="font-bold text-brand">Reason (required, recorded in the audit log)</label>
               <select
                 value={assignReason}
                 onChange={e => setAssignReason(e.target.value)}
-                className="w-full p-2 bg-[#F8FAFC] border border-[#CBD5E1] rounded text-xs font-medium"
+                className="w-full p-2 bg-[#F8FAFC] border border-[#CBD5E1] rounded-full text-xs font-medium"
               >
                 <option value="Officer placement of an unplaced student">Officer placement of an unplaced student</option>
                 <option value="Family agreed to this school">Family agreed to this school</option>
@@ -2287,12 +2287,12 @@ export const StudentPlacementWorkflow: React.FC<{
                 value={assignNote}
                 onChange={e => setAssignNote(e.target.value)}
                 placeholder="Optional details (e.g. who agreed, reference number)"
-                className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
+                className="w-full p-2 bg-white border border-[#CBD5E1] rounded-full text-xs"
               />
             </div>
 
             <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-end gap-2 text-xs">
-              <button onClick={() => setAssignTarget(null)} className="px-4 py-2 font-semibold text-slate-600 hover:text-[#0077B6] cursor-pointer">
+              <button onClick={() => setAssignTarget(null)} className="px-4 py-2 font-semibold text-slate-600 hover:text-accent-text cursor-pointer">
                 Cancel
               </button>
               <button
@@ -2303,7 +2303,7 @@ export const StudentPlacementWorkflow: React.FC<{
                   (!!assignOptions?.find(o => o.offer_id === assignSelected)?.exceptions_needed.includes('BELOW_ENTRY_REQUIREMENTS') &&
                     !assignConfirmBelow)
                 }
-                className="px-5 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded font-bold transition-colors cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-full font-bold transition-colors cursor-pointer disabled:opacity-50"
               >
                 {assignLoading ? 'Checking on the server…' : 'Assign School'}
               </button>
@@ -2317,13 +2317,13 @@ export const StudentPlacementWorkflow: React.FC<{
       {/* ========================================================= */}
       {approveConfirmModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-[8px] max-w-md w-full border border-[#CBD5E1] shadow-2xl p-4 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
-            <div className="w-10 h-10 rounded-full bg-emerald-100 text-[#20B2AA] flex items-center justify-center">
+          <div className="bg-white rounded-2xl max-w-md w-full border border-[#CBD5E1] shadow-2xl p-4 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
+            <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
               <CheckSquare className="w-5 h-5" />
             </div>
 
             <div>
-              <h3 className="text-base font-bold text-[#0077B6]">
+              <h3 className="text-base font-bold text-brand">
                 Approve Final Placements?
               </h3>
               <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
@@ -2331,10 +2331,10 @@ export const StudentPlacementWorkflow: React.FC<{
               </p>
             </div>
 
-            <div className="p-3 bg-[#F8FAFC] border border-slate-200 rounded text-xs space-y-1">
+            <div className="p-3 bg-[#F8FAFC] border border-slate-200 rounded-xl text-xs space-y-1">
               <div className="flex justify-between">
                 <span className="text-slate-500">Placements to approve now:</span>
-                <span className="font-bold font-mono text-[#0077B6]">{readyForApprovalCount}</span>
+                <span className="font-bold font-mono text-brand">{readyForApprovalCount}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Already approved:</span>
@@ -2342,21 +2342,21 @@ export const StudentPlacementWorkflow: React.FC<{
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Officer changes included:</span>
-                <span className="font-bold font-mono text-purple-700">{overrideStudentsCount}</span>
+                <span className="font-bold font-mono text-amber-700">{overrideStudentsCount}</span>
               </div>
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-2 text-xs">
               <button
                 onClick={() => setApproveConfirmModalOpen(false)}
-                className="px-4 py-2 font-semibold text-slate-600 hover:text-[#0077B6] cursor-pointer"
+                className="px-4 py-2 font-semibold text-slate-600 hover:text-accent-text cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 onClick={handleFinalizeAllPlacements}
                 disabled={finalizingLoading}
-                className="px-5 py-2 bg-[#0077B6] hover:bg-[#00669D] text-white rounded font-bold transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 bg-brand hover:bg-brand-2 text-white rounded-full font-bold transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {finalizingLoading ? (
                   <RefreshCw className="w-3.5 h-3.5 animate-spin" />

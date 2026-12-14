@@ -90,19 +90,19 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
     <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-6">
       {/* Header */}
       <div className="border-b border-[#E2E8F0] pb-5">
-        <div className="text-xs font-semibold text-[#64748B] mb-1">
+        <h1 className="text-2xl font-bold text-ink tracking-tight">
+          My <span className="text-accent-text">Account</span>
+        </h1>
+        <div className="text-xs font-semibold text-[#64748B] mt-1">
           Account Administration & Security
         </div>
-        <h1 className="text-2xl font-bold text-[#0077B6] tracking-tight">
-          My Account
-        </h1>
         <p className="text-xs text-[#64748B] mt-0.5">
           View your administrative identity, current role permissions, and session credentials.
         </p>
       </div>
 
       {feedback && (
-        <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-[6px] text-xs text-[#20B2AA] font-medium flex items-center justify-between">
+        <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-700 font-medium flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{feedback}</span>
@@ -116,14 +116,14 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
       {/* Main Profile Grid */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
         {/* Left Column: Profile Card */}
-        <div className="md:col-span-7 bg-white rounded-[8px] border border-[#E2E8F0] p-6 space-y-6">
+        <div className="md:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[#E2E8F0] pb-5">
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-12 h-12 rounded-full bg-[#0077B6] text-white flex items-center justify-center font-bold text-base shadow-xs shrink-0">
+              <div className="w-12 h-12 rounded-full bg-brand text-white flex items-center justify-center font-bold text-base shadow-xs shrink-0">
                 {user.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
               </div>
               <div className="min-w-0">
-                <h2 className="text-lg font-bold text-[#0077B6] break-words">{user.name}</h2>
+                <h2 className="text-lg font-bold text-brand break-words">{user.name}</h2>
                 <div className="font-mono text-xs text-[#64748B] break-all">{user.email}</div>
                 <div className="mt-1">
                   <RoleBadge role={user.role} />
@@ -137,7 +137,7 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
                 setEmailInput(user.email);
                 setEditProfileOpen(true);
               }}
-              className="self-start shrink-0 px-3 py-1.5 text-xs font-semibold text-[#0077B6] hover:bg-slate-100 rounded-[6px] border border-[#E2E8F0] transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="self-start shrink-0 px-3 py-1.5 text-xs font-semibold text-brand hover:bg-slate-100 rounded-full border border-[#E2E8F0] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Edit2 className="w-3.5 h-3.5 text-[#64748B]" />
               <span>Edit Profile</span>
@@ -148,12 +148,12 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
           <div className="space-y-3 text-xs">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 py-2 border-b border-slate-100">
               <span className="text-[#64748B]">Full Name</span>
-              <span className="font-semibold text-[#0077B6]">{user.name}</span>
+              <span className="font-semibold text-brand">{user.name}</span>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 py-2 border-b border-slate-100">
               <span className="text-[#64748B]">Email Address</span>
-              <span className="font-mono text-[#0077B6]">{user.email}</span>
+              <span className="font-mono text-brand">{user.email}</span>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 py-2 border-b border-slate-100">
@@ -163,15 +163,15 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
 
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 py-2 border-b border-slate-100">
               <span className="text-[#64748B]">Account Status</span>
-              <span className="inline-flex items-center gap-1 text-[#20B2AA] font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#20B2AA]" />
+              <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
                 <span>{user.status || 'Active'}</span>
               </span>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 py-2 border-b border-slate-100">
               <span className="text-[#64748B]">Department / Agency</span>
-              <span className="text-[#0077B6]">{user.department}</span>
+              <span className="text-brand">{user.department}</span>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 py-2">
@@ -187,7 +187,7 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
 
             <button
               onClick={() => setPasswordModalOpen(true)}
-              className="self-start sm:self-auto px-3.5 py-1.5 text-xs font-semibold text-[#0077B6] hover:bg-blue-50 rounded-[6px] transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="self-start sm:self-auto px-3.5 py-1.5 text-xs font-semibold text-brand hover:bg-blue-50 rounded-full transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <KeyRound className="w-3.5 h-3.5" />
               <span>Change Password</span>
@@ -196,9 +196,9 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
         </div>
 
         {/* Right Column: Privilege & Scope Overview */}
-        <div className="md:col-span-5 bg-white rounded-[8px] border border-[#E2E8F0] p-6 space-y-4">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0077B6] border-b border-[#E2E8F0] pb-3">
-            <Shield className="w-4 h-4 text-[#0077B6]" />
+        <div className="md:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
+          <div className="flex items-center gap-2 text-xs font-bold text-brand border-b border-[#E2E8F0] pb-3">
+            <Shield className="w-4 h-4 text-brand" />
             <span>Role Privilege Level</span>
           </div>
 
@@ -207,16 +207,16 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
           </p>
 
           <div className="space-y-2 text-xs">
-            <div className="p-3 bg-slate-50 border border-[#E2E8F0] rounded-[6px] space-y-1">
-              <div className="font-semibold text-[#0077B6]">Review & Recommendations</div>
+            <div className="p-3 bg-slate-50 border border-[#E2E8F0] rounded-xl space-y-1">
+              <div className="font-semibold text-brand">Review & Recommendations</div>
               <p className="text-[11px] text-[#64748B]">
                 Access to student scores, school capacities, and explainable AI placement proposals.
               </p>
             </div>
 
             {user.role === 'Super Administrator' && (
-              <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-[6px] space-y-1">
-                <div className="font-semibold text-[#0077B6]">User & System Management</div>
+              <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-xl space-y-1">
+                <div className="font-semibold text-brand">User & System Management</div>
                 <p className="text-[11px] text-slate-600">
                   Full authority to add users, change role assignments, and configure backend API connections.
                 </p>
@@ -224,8 +224,8 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
             )}
 
             {user.role === 'School Administrator' && (
-              <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-[6px] space-y-1">
-                <div className="font-semibold text-[#D97706]">School Quota Oversight</div>
+              <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-xl space-y-1">
+                <div className="font-semibold text-amber-700">School Quota Oversight</div>
                 <p className="text-[11px] text-slate-600">
                   Focused access to physical seat quotas, incoming applicants, and confirmed school rosters.
                 </p>
@@ -238,9 +238,9 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
       {/* Edit Profile Modal */}
       {editProfileOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[8px] border border-[#E2E8F0] shadow-xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-4 text-xs">
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-4 text-xs">
             <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
-              <h3 className="font-bold text-sm text-[#0077B6]">Edit Profile Details</h3>
+              <h3 className="font-bold text-sm text-brand">Edit Profile Details</h3>
               <button onClick={() => setEditProfileOpen(false)} className="text-slate-400 hover:text-slate-700">
                 <X className="w-4 h-4" />
               </button>
@@ -248,7 +248,7 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
 
             <form onSubmit={handleSaveProfile} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-semibold text-[#0077B6] mb-1">
+                <label className="block text-xs font-semibold text-brand mb-1">
                   Full Name
                 </label>
                 <input
@@ -256,12 +256,12 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
                   required
                   value={nameInput}
                   onChange={e => setNameInput(e.target.value)}
-                  className="w-full p-2 bg-white border border-[#E2E8F0] rounded-[6px] text-xs focus:ring-1 focus:ring-[#0077B6]"
+                  className="w-full p-2 bg-white border border-[#E2E8F0] rounded-full text-xs focus:ring-1 focus:ring-accent"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0077B6] mb-1">
+                <label className="block text-xs font-semibold text-brand mb-1">
                   Email Address
                 </label>
                 <input
@@ -269,7 +269,7 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
                   required
                   value={emailInput}
                   onChange={e => setEmailInput(e.target.value)}
-                  className="w-full p-2 bg-white border border-[#E2E8F0] rounded-[6px] text-xs focus:ring-1 focus:ring-[#0077B6]"
+                  className="w-full p-2 bg-white border border-[#E2E8F0] rounded-full text-xs focus:ring-1 focus:ring-accent"
                 />
               </div>
 
@@ -277,13 +277,13 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => setEditProfileOpen(false)}
-                  className="px-3.5 py-1.5 text-xs text-[#64748B] hover:text-[#0077B6]"
+                  className="px-3.5 py-1.5 text-xs text-[#64748B] hover:text-accent-text"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-[#0077B6] hover:bg-blue-700 text-white font-semibold text-xs rounded-[6px]"
+                  className="px-4 py-1.5 bg-brand hover:bg-blue-700 text-white font-semibold text-xs rounded-full"
                 >
                   Save Changes
                 </button>
@@ -296,23 +296,23 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
       {/* Change Password Modal */}
       {passwordModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[8px] border border-[#E2E8F0] shadow-xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-4 text-xs">
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-4 text-xs">
             <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
-              <h3 className="font-bold text-sm text-[#0077B6]">Change Account Password</h3>
+              <h3 className="font-bold text-sm text-brand">Change Account Password</h3>
               <button onClick={() => setPasswordModalOpen(false)} className="text-slate-400 hover:text-slate-700">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {passwordError && (
-              <div className="p-2.5 bg-rose-50 border border-rose-200 text-[#DC2626] rounded-[6px] text-xs">
+              <div className="p-2.5 bg-rose-50 border border-rose-200 text-[#DC2626] rounded-xl text-xs">
                 {passwordError}
               </div>
             )}
 
             <form onSubmit={handleChangePassword} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-semibold text-[#0077B6] mb-1">
+                <label className="block text-xs font-semibold text-brand mb-1">
                   Current Password
                 </label>
                 <input
@@ -321,12 +321,12 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
                   value={currentPassword}
                   onChange={e => setCurrentPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full p-2 bg-white border border-[#E2E8F0] rounded-[6px] text-xs focus:ring-1 focus:ring-[#0077B6]"
+                  className="w-full p-2 bg-white border border-[#E2E8F0] rounded-full text-xs focus:ring-1 focus:ring-accent"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0077B6] mb-1">
+                <label className="block text-xs font-semibold text-brand mb-1">
                   New Password
                 </label>
                 <input
@@ -335,12 +335,12 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
                   value={newPassword}
                   onChange={e => setNewPassword(e.target.value)}
                   placeholder="At least 8 characters"
-                  className="w-full p-2 bg-white border border-[#E2E8F0] rounded-[6px] text-xs focus:ring-1 focus:ring-[#0077B6]"
+                  className="w-full p-2 bg-white border border-[#E2E8F0] rounded-full text-xs focus:ring-1 focus:ring-accent"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#0077B6] mb-1">
+                <label className="block text-xs font-semibold text-brand mb-1">
                   Confirm New Password
                 </label>
                 <input
@@ -349,7 +349,7 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
                   value={confirmPassword}
                   onChange={e => setConfirmPassword(e.target.value)}
                   placeholder="Repeat new password"
-                  className="w-full p-2 bg-white border border-[#E2E8F0] rounded-[6px] text-xs focus:ring-1 focus:ring-[#0077B6]"
+                  className="w-full p-2 bg-white border border-[#E2E8F0] rounded-full text-xs focus:ring-1 focus:ring-accent"
                 />
               </div>
 
@@ -357,13 +357,13 @@ export const MyAccountScreen: React.FC<MyAccountScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => setPasswordModalOpen(false)}
-                  className="px-3.5 py-1.5 text-xs text-[#64748B] hover:text-[#0077B6]"
+                  className="px-3.5 py-1.5 text-xs text-[#64748B] hover:text-accent-text"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-[#0077B6] hover:bg-[#00669D] text-white font-semibold text-xs rounded-[6px]"
+                  className="px-4 py-1.5 bg-brand hover:bg-brand-2 text-white font-semibold text-xs rounded-full"
                 >
                   Update Password
                 </button>

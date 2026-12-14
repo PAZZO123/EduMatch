@@ -74,12 +74,12 @@ export const StudentsScreen: React.FC<StudentsScreenProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-5">
         <div>
-          <div className="text-xs font-semibold text-[#64748B] mb-1">
+          <h1 className="text-2xl font-bold text-ink tracking-tight">
+            Students & Placements <span className="text-accent-text">Table</span>
+          </h1>
+          <div className="text-xs font-semibold text-[#64748B] mt-1">
             Registered Cohort · 2026 O-Level
           </div>
-          <h1 className="text-2xl font-bold text-[#0077B6] tracking-tight">
-            Students & Placements Table
-          </h1>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full sm:w-auto">
@@ -90,19 +90,19 @@ export const StudentsScreen: React.FC<StudentsScreenProps> = ({
               placeholder="Search candidate ID or name..."
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 bg-white border border-[#E2E8F0] rounded-[6px] text-xs focus:outline-none focus:ring-1 focus:ring-[#0077B6]"
+              className="w-full pl-8 pr-3 py-1.5 bg-white border border-[#E2E8F0] rounded-full text-xs focus:outline-none focus:ring-1 focus:ring-accent"
             />
           </div>
 
-          <div className="flex items-center gap-1 border border-[#E2E8F0] rounded-[6px] p-0.5 bg-white text-xs overflow-x-auto max-w-full">
+          <div className="flex items-center gap-1 border border-[#E2E8F0] rounded-xl p-0.5 bg-white text-xs overflow-x-auto max-w-full">
             {['ALL', 'REVIEW', 'APPROVED', 'CONFLICT'].map(st => (
               <button
                 key={st}
                 onClick={() => setFilterStatus(st)}
-                className={`px-2.5 py-1 rounded-[4px] text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   filterStatus === st
-                    ? 'bg-[#0077B6] text-white'
-                    : 'text-[#475569] hover:text-[#0077B6]'
+                    ? 'bg-brand text-white'
+                    : 'text-[#475569] hover:text-accent-text'
                 }`}
               >
                 {st === 'ALL' ? 'All' : st === 'REVIEW' ? 'Needs Review' : st === 'APPROVED' ? 'Approved' : 'Conflicts'}
@@ -113,10 +113,10 @@ export const StudentsScreen: React.FC<StudentsScreenProps> = ({
       </div>
 
       {/* 12. Clean Students Table */}
-      <div className="bg-white rounded-[8px] border border-[#E2E8F0] overflow-hidden shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[880px] text-left text-xs">
-            <thead className="bg-slate-50/80 border-b border-[#E2E8F0] text-[#64748B] font-semibold text-[11px] uppercase tracking-wider">
+            <thead className="bg-slate-50/80 border-b border-[#E2E8F0] text-[#64748B] font-semibold text-[11px] ">
               <tr>
                 <th className="py-3 px-4">Student ID</th>
                 <th className="py-3 px-4">Candidate Name</th>
@@ -156,18 +156,18 @@ export const StudentsScreen: React.FC<StudentsScreenProps> = ({
                     onClick={() => onSelectStudent(s.student_id)}
                     className="hover:bg-slate-50 transition-colors cursor-pointer"
                   >
-                    <td className="py-3 px-4 font-mono font-bold text-[#0077B6]">
+                    <td className="py-3 px-4 font-mono font-bold text-brand">
                       #{s.student_id.replace(/^S/, '104')}
                     </td>
 
-                    <td className="py-3 px-4 font-semibold text-[#0F172A]">
+                    <td className="py-3 px-4 font-semibold text-ink">
                       {s.display_name}
                       <span className="text-[11px] text-[#64748B] block font-normal">
                         {s.province}
                       </span>
                     </td>
 
-                    <td className="py-3 px-4 font-mono font-bold text-[#0077B6] tabular-nums">
+                    <td className="py-3 px-4 font-mono font-bold text-brand tabular-nums">
                       {s.overall_score}%
                     </td>
 
@@ -178,11 +178,11 @@ export const StudentsScreen: React.FC<StudentsScreenProps> = ({
                     <td className="py-3 px-4">
                       {o ? (
                         <div>
-                          <span className="font-semibold text-[#0F172A] block">
+                          <span className="font-semibold text-ink block">
                             {o.school_name}
                           </span>
                           {p.is_fallback && (
-                            <span className="text-[10px] text-[#20B2AA] font-semibold">
+                            <span className="text-[10px] text-emerald-700 font-semibold">
                               AI Fallback
                             </span>
                           )}
@@ -192,7 +192,7 @@ export const StudentsScreen: React.FC<StudentsScreenProps> = ({
                       )}
                     </td>
 
-                    <td className="py-3 px-4 font-mono font-bold text-[#0077B6] tabular-nums">
+                    <td className="py-3 px-4 font-mono font-bold text-brand tabular-nums">
                       {matchQuality}
                     </td>
 
@@ -200,9 +200,9 @@ export const StudentsScreen: React.FC<StudentsScreenProps> = ({
                       <span
                         className={`inline-flex px-2 py-0.5 text-[11px] font-semibold rounded-full ${
                           statusLabel === 'Approved'
-                            ? 'bg-emerald-50 text-[#20B2AA] border border-emerald-200'
+                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                             : statusLabel === 'Review'
-                            ? 'bg-amber-50 text-[#D97706] border border-amber-200'
+                            ? 'bg-amber-50 text-amber-700 border border-amber-200'
                             : 'bg-rose-50 text-[#DC2626] border border-rose-200'
                         }`}
                       >
@@ -216,7 +216,7 @@ export const StudentsScreen: React.FC<StudentsScreenProps> = ({
                           e.stopPropagation();
                           onSelectStudent(s.student_id);
                         }}
-                        className="text-xs font-semibold text-[#0077B6] hover:text-blue-800 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                        className="text-xs font-semibold text-brand hover:text-blue-800 transition-colors inline-flex items-center gap-1 cursor-pointer"
                       >
                         <span>Review</span>
                         <ChevronRight className="w-3.5 h-3.5" />

@@ -108,7 +108,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <aside
       id="admin-sidebar"
       aria-label="Administration navigation"
-      className={`fixed inset-y-0 left-0 z-50 w-[min(17rem,86vw)] shrink-0 bg-[#0077B6] text-blue-100 flex flex-col border-r border-[#0077B6] h-dvh select-none shadow-2xl transition-transform duration-300 ease-out lg:static lg:z-auto lg:w-60 lg:translate-x-0 lg:shadow-md ${
+      className={`fixed inset-y-0 left-0 z-50 w-[min(17rem,86vw)] shrink-0 bg-brand text-on-dark flex flex-col border-r border-brand h-dvh select-none shadow-2xl transition-transform duration-300 ease-out lg:static lg:z-auto lg:w-60 lg:translate-x-0 lg:shadow-md ${
         mobileOpen ? 'translate-x-0 visible' : '-translate-x-full invisible pointer-events-none lg:visible lg:pointer-events-auto'
       }`}
     >
@@ -118,14 +118,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <img src={logoMark} alt="" className="h-12 w-12 lg:h-14 lg:w-14 object-contain shrink-0" />
 
           <div className="min-w-0 flex-1">
-            <div className="text-white font-bold text-[15px] tracking-tight leading-tight flex items-center gap-1.5">
+            <div className="text-white font-bold text-lg tracking-tight leading-tight flex items-center gap-1">
               <span>EduMatch</span>
-              <span className="text-[#bcd6f7] font-bold text-xs px-1.5 py-0.2 rounded bg-white/10">
-                AI
-              </span>
+              <span className="text-on-dark">AI</span>
             </div>
-            <div className="text-[11px] text-blue-200/80 font-normal leading-tight mt-0.5">
-              AI-assisted. Human-approved.
+            <div className="text-[11px] text-on-dark/80 font-normal leading-tight mt-0.5">
+              AI assisted. Human approved.
             </div>
           </div>
 
@@ -133,7 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             onClick={onCloseMobile}
             aria-label="Close navigation menu"
-            className="lg:hidden shrink-0 p-2 -mr-1 rounded-[6px] text-blue-100 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="lg:hidden shrink-0 p-2 -mr-1 rounded-full text-on-dark hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -143,7 +141,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <nav className="mt-7 space-y-5">
           {filteredSections.map((section, idx) => (
             <div key={idx} className="space-y-1">
-              <div className="px-2.5 text-[10px] font-bold uppercase tracking-wider text-blue-200/70">
+              <div className="px-3 text-[11px] font-semibold text-on-dark/70">
                 {section.heading}
               </div>
               <div className="space-y-0.5">
@@ -163,19 +161,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         onCloseMobile();
                       }}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`relative w-full flex items-center justify-between px-3 py-2 rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
+                      className={`relative w-full flex items-center justify-between px-3 py-2 rounded-full text-[13px] font-semibold transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-white/15 text-white border-l-[3px] border-[#20B2AA] rounded-l-none font-bold'
-                          : 'text-blue-100/85 hover:text-white hover:bg-white/10'
+                          ? 'bg-white text-brand font-bold'
+                          : 'text-on-dark hover:text-white hover:bg-white/10'
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
-                        <Icon className={`w-4 h-4 ${isActive ? 'text-[#20B2AA]' : 'text-blue-200'}`} />
+                        <Icon className={`w-4 h-4 ${isActive ? 'text-brand' : 'text-on-dark'}`} />
                         <span className="truncate">{item.label}</span>
                       </div>
 
                       {item.badge !== undefined && (
-                        <span className="px-1.5 py-0.2 text-[10px] font-mono font-bold rounded-full bg-[#D97706] text-white">
+                        <span className="px-1.5 py-0.2 text-[10px] font-mono font-bold rounded-full bg-amber-600 text-white">
                           {item.badge}
                         </span>
                       )}
@@ -189,29 +187,29 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bottom Officer Profile & Public Page Link */}
-      <div className="shrink-0 p-4 border-t border-white/10 space-y-3 bg-[#00669D]/40">
+      <div className="shrink-0 p-4 border-t border-white/10 space-y-3">
         <button
           onClick={onOpenLanding}
-          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-[6px] text-xs font-medium text-blue-100 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-full text-xs font-medium text-on-dark hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2">
-            <Compass className="w-3.5 h-3.5 text-blue-200" />
+            <Compass className="w-3.5 h-3.5 text-on-dark" />
             <span>Public Site</span>
           </div>
-          <ExternalLink className="w-3 h-3 text-blue-300/70" />
+          <ExternalLink className="w-3 h-3 text-on-dark/70" />
         </button>
 
         {/* Dynamic Role-Aware Profile Card */}
-        <div className="p-2.5 rounded-[6px] bg-white/10 border border-white/15 space-y-2 shadow-xs">
+        <div className="p-2.5 rounded-xl bg-white/10 border border-white/15 space-y-2 shadow-xs">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-white text-[#0077B6] flex items-center justify-center text-xs font-bold shrink-0 shadow-xs">
+            <div className="w-8 h-8 rounded-full bg-white text-brand flex items-center justify-center text-xs font-bold shrink-0 shadow-xs">
               {initials}
             </div>
             <div className="flex-1 min-w-0">
               <div className="text-white text-xs font-bold truncate leading-tight">
                 {currentUser?.name || 'Administrator'}
               </div>
-              <div className="text-[10px] text-blue-200/80 font-mono truncate leading-tight mt-0.5">
+              <div className="text-[10px] text-on-dark/80 truncate leading-tight mt-0.5">
                 {currentUser?.email || 'admin@edumatch.rw'}
               </div>
             </div>
@@ -223,7 +221,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           <button
             onClick={onLogout}
-            className="w-full mt-1 py-1 px-2 text-[11px] font-semibold text-rose-200 hover:text-white hover:bg-rose-500/20 rounded-[4px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer border border-rose-300/30"
+            className="w-full mt-1 py-1 px-2 text-[11px] font-semibold text-rose-200 hover:text-white hover:bg-rose-500/20 rounded-full transition-colors flex items-center justify-center gap-1.5 cursor-pointer border border-rose-300/30"
           >
             <LogOut className="w-3 h-3" />
             <span>Logout</span>

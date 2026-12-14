@@ -7,23 +7,14 @@
   --font-sans: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Open Sans", sans-serif;
 
-  --color-primary-blue: #0077B6;
-  --color-blue-hover: #00669D;
-  --color-light-blue: #20B2AA;
-  --color-very-light-blue: #EFF6FF;
-  --color-soft-blue: #DBEAFE;
-
-  --color-main-text: #0077B6;
-  --color-secondary-text: #475569;
-
-  --color-ai-teal: #20B2AA;
-  --color-ai-light: #D4F2EF;
-
-  --color-status-success: #20B2AA;
-  --color-status-warning: #D97706;
-  --color-status-danger: #DC2626;
-  --color-canvas-bg: #F8FAFC;
-  --color-card-border: #E2E8F0;
+  /* The public site's palette (see components/landing/landing.css), shared with the workspace */
+  --color-brand: #040d78;
+  --color-brand-2: #133b7d;
+  --color-accent: #3273c2;
+  --color-accent-text: #2a63ab; /* accent that keeps small text readable on white */
+  --color-tint: #eff6ff;
+  --color-on-dark: #bcd6f7;
+  --color-ink: #0f172a;
 }
 
 /* Custom scrollbars and tabular numbers support */
@@ -32,69 +23,72 @@
 }
 
 body {
-  background-color: #F8FAFC;
-  color: #0077B6;
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
 }
-body { font-family: var(--font-sans); font-size: 17px; line-height: 1.6; }
 button, input, select, textarea { font-family: inherit; }
 
-/* Shared brand shades cover utility classes throughout the application. */
+/* Utility classes used across the application follow the same blues. Green, amber and rose keep their meaning
+   (approved, needs review, problem). */
 @theme {
-  --color-blue-50: #F0F8FC;
-  --color-blue-100: #DCEFF9;
-  --color-blue-950: #003B59;
-  --color-blue-200: #B5DFF2;
-  --color-blue-300: #82C7E7;
-  --color-blue-400: #41A6D3;
-  --color-blue-500: #168BC2;
-  --color-blue-600: #0077B6;
-  --color-blue-900: #004B72;
-  --color-blue-700: #00669D;
-  --color-blue-800: #005885;
-  --color-indigo-50: #F0F8FC;
-  --color-indigo-100: #DCEFF9;
-  --color-indigo-950: #003B59;
-  --color-indigo-200: #B5DFF2;
-  --color-indigo-300: #82C7E7;
-  --color-indigo-400: #41A6D3;
-  --color-indigo-500: #168BC2;
-  --color-indigo-600: #0077B6;
-  --color-indigo-900: #004B72;
-  --color-indigo-700: #00669D;
-  --color-indigo-800: #005885;
-  --color-green-50: #F0FAF9;
-  --color-green-100: #D4F2EF;
-  --color-green-950: #073A36;
-  --color-green-200: #B1E5E0;
-  --color-green-300: #7DD6CF;
-  --color-green-400: #42C4BC;
-  --color-green-500: #20B2AA;
-  --color-green-600: #168D87;
-  --color-green-900: #104D49;
-  --color-green-700: #11746F;
-  --color-green-800: #105E5A;
-  --color-emerald-50: #F0FAF9;
-  --color-emerald-100: #D4F2EF;
-  --color-emerald-950: #073A36;
-  --color-emerald-200: #B1E5E0;
-  --color-emerald-300: #7DD6CF;
-  --color-emerald-400: #42C4BC;
-  --color-emerald-500: #20B2AA;
-  --color-emerald-600: #168D87;
-  --color-emerald-900: #104D49;
-  --color-emerald-700: #11746F;
-  --color-emerald-800: #105E5A;
-  --color-teal-50: #F0FAF9;
-  --color-teal-100: #D4F2EF;
-  --color-teal-950: #073A36;
-  --color-teal-200: #B1E5E0;
-  --color-teal-300: #7DD6CF;
-  --color-teal-400: #42C4BC;
-  --color-teal-500: #20B2AA;
-  --color-teal-600: #168D87;
-  --color-teal-900: #104D49;
-  --color-teal-700: #11746F;
-  --color-teal-800: #105E5A;
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #e1ecfb;
+  --color-blue-200: #bcd6f7;
+  --color-blue-300: #8fb8ee;
+  --color-blue-400: #5b9be8;
+  --color-blue-500: #3273c2;
+  --color-blue-600: #2a63ab;
+  --color-blue-700: #133b7d;
+  --color-blue-800: #0d2670;
+  --color-blue-900: #040d78;
+  --color-blue-950: #030950;
+  --color-indigo-50: #eff6ff;
+  --color-indigo-100: #e1ecfb;
+  --color-indigo-200: #bcd6f7;
+  --color-indigo-300: #8fb8ee;
+  --color-indigo-400: #5b9be8;
+  --color-indigo-500: #3273c2;
+  --color-indigo-600: #2a63ab;
+  --color-indigo-700: #133b7d;
+  --color-indigo-800: #0d2670;
+  --color-indigo-900: #040d78;
+  --color-indigo-950: #030950;
+  --color-teal-50: #eff6ff;
+  --color-teal-100: #e1ecfb;
+  --color-teal-200: #bcd6f7;
+  --color-teal-300: #8fb8ee;
+  --color-teal-400: #5b9be8;
+  --color-teal-500: #3273c2;
+  --color-teal-600: #2a63ab;
+  --color-teal-700: #133b7d;
+  --color-teal-800: #0d2670;
+  --color-teal-900: #040d78;
+  --color-teal-950: #030950;
+  --color-emerald-50: #f0fdf4;
+  --color-emerald-100: #dcfce7;
+  --color-emerald-200: #bbf7d0;
+  --color-emerald-300: #86efac;
+  --color-emerald-400: #4ade80;
+  --color-emerald-500: #22c55e;
+  --color-emerald-600: #16a34a;
+  --color-emerald-700: #15803d;
+  --color-emerald-800: #166534;
+  --color-emerald-900: #14532d;
+  --color-emerald-950: #052e16;
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-300: #86efac;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-green-800: #166534;
+  --color-green-900: #14532d;
+  --color-green-950: #052e16;
 }
 
 /* Sidebar drawer scrollbar: subtle on the blue panel */

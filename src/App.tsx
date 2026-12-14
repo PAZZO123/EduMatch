@@ -194,7 +194,7 @@ export default function App() {
   const pendingCount = metrics ? metrics.assigned_count - metrics.approved_count : 0;
 
   return (
-    <div className="flex h-dvh bg-[#F8FAFC] text-[#0F172A] overflow-hidden font-sans antialiased">
+    <div className="flex h-dvh bg-[#F8FAFC] text-ink overflow-hidden font-sans antialiased">
       {/* Mobile drawer backdrop */}
       {mobileNavOpen && (
         <button
@@ -240,7 +240,7 @@ export default function App() {
         {/* 8. Protected View Router with Permission Enforcement */}
         <main className="flex-1 overflow-y-auto overflow-x-hidden bg-[#F8FAFC]">
           {runError && (
-            <div role="alert" className="mx-4 sm:mx-6 lg:mx-8 mt-4 sm:mt-6 p-3 rounded-[6px] border border-rose-200 bg-rose-50 text-xs text-[#DC2626] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+            <div role="alert" className="mx-4 sm:mx-6 lg:mx-8 mt-4 sm:mt-6 p-3 rounded-xl border border-rose-200 bg-rose-50 text-xs text-[#DC2626] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
               <span>
                 <strong>Run not started:</strong> {runError}
               </span>
