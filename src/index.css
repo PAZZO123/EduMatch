@@ -4,8 +4,8 @@
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
-  --font-sans: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Open Sans", sans-serif;
+  --font-sans: "Poppins", sans-serif;
+  --font-mono: "Poppins", sans-serif;
 
   /* The public site's palette (see components/landing/landing.css), shared with the workspace */
   --color-brand: #040d78;

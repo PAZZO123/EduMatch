@@ -19,7 +19,7 @@
   min-height: 100svh;
   background: #fff;
   color: var(--body);
-  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 .auth-page *,
 .auth-page *::before,
@@ -478,7 +478,7 @@
   border-radius: 999px;
   background: #fff;
   color: var(--text);
-  font: 400 0.9375rem "Open Sans", sans-serif;
+  font: 400 0.9375rem "Poppins", sans-serif;
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 .auth-field select {

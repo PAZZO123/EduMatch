@@ -2,7 +2,7 @@
    EduMatch AI public site
 
    A calm, minimal identity built on one idea: a student, a route, and a seat. Seats are small rounded squares,
-   routes are dashed lines, and stairs climb to the right. Open Sans throughout; weight and tight tracking give
+   routes are dashed lines, and stairs climb to the right. Poppins throughout; weight and tight tracking give
    the headings their voice. No shadows, no gradients beyond the single hero overlay, and no tiny labels.
 
    Everything is scoped under .edumatch-landing and prefixed lp- so nothing leaks into the app screens.
@@ -27,7 +27,7 @@
   --lp-seat: var(--lp-accent); /* the solid accent shape inside every custom icon */
   --lp-icon-on-seat: #fff;
 
-  --lp-display: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --lp-display: "Poppins", sans-serif;
   --lp-seat-radius: 6px;
   --lp-panel-radius: 20px;
   --lp-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -36,7 +36,7 @@
 
   background: #fff;
   color: var(--lp-text);
-  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 1rem;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -164,7 +164,7 @@
   padding: 0 30px;
   border: 1.5px solid transparent;
   border-radius: 999px;
-  font: 600 0.9688rem/1 "Open Sans", sans-serif;
+  font: 600 0.9688rem/1 "Poppins", sans-serif;
   letter-spacing: 0.005em;
   text-decoration: none;
   white-space: nowrap;
@@ -692,7 +692,7 @@
 }
 .gl-num {
   fill: var(--lp-secondary);
-  font: 700 15px "Open Sans", sans-serif;
+  font: 700 15px "Poppins", sans-serif;
 }
 .gl-num--on {
   fill: #fff;
@@ -1254,7 +1254,7 @@
 }
 .sa-text {
   fill: var(--lp-primary);
-  font: 700 16px "Open Sans", sans-serif;
+  font: 700 16px "Poppins", sans-serif;
 }
 
 /* ---------- Team (/dev): an editorial list that steps down like the hero stairs ---------- */
@@ -1459,7 +1459,7 @@
   border: 0;
   background: transparent;
   color: var(--lp-body);
-  font: 400 0.9375rem/1.5 "Open Sans", sans-serif;
+  font: 400 0.9375rem/1.5 "Poppins", sans-serif;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
