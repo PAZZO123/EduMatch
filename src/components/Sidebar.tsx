@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { authService, UserAccount } from '../services/auth';
 import { RoleBadge } from './RoleBadge';
-import logoMark from '../assets/logo-light.svg';
+import logoMark from '../assets/logo.svg';
 
 interface SidebarProps {
   currentView: string;
@@ -108,22 +108,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <aside
       id="admin-sidebar"
       aria-label="Administration navigation"
-      className={`fixed inset-y-0 left-0 z-50 w-[min(17rem,86vw)] shrink-0 bg-brand text-on-dark flex flex-col border-r border-brand h-dvh select-none shadow-2xl transition-transform duration-300 ease-out lg:static lg:z-auto lg:w-60 lg:translate-x-0 lg:shadow-md ${
+      className={`fixed inset-y-0 left-0 z-50 w-[min(17rem,86vw)] shrink-0 bg-[#87CEEB] text-[#0f172a] flex flex-col h-dvh select-none shadow-2xl transition-transform duration-300 ease-out lg:static lg:z-auto lg:w-60 lg:translate-x-0 ${
         mobileOpen ? 'translate-x-0 visible' : '-translate-x-full invisible pointer-events-none lg:visible lg:pointer-events-auto'
       }`}
     >
-      {/* Top Branding Section */}
-      <div className="admin-nav-scroll flex-1 min-h-0 overflow-y-auto p-4 sm:p-5">
-        <div className="flex items-center gap-3">
-          <img src={logoMark} alt="" className="h-12 w-12 lg:h-14 lg:w-14 object-contain shrink-0" />
+      {/* Top Branding Section - fixed above the scrolling navigation */}
+      <div className="shrink-0">
+        <div className="flex items-center gap-3 bg-white px-3 py-2.5">
+          <div className="shrink-0">
+            <img src={logoMark} alt="" className="h-11 w-11 lg:h-12 lg:w-12 object-contain" />
+          </div>
 
           <div className="min-w-0 flex-1">
-            <div className="text-white font-bold text-lg tracking-tight leading-tight flex items-center gap-1">
+            <div className="text-brand font-bold text-lg tracking-tight leading-tight flex items-center gap-1">
               <span>EduMatch</span>
-              <span className="text-on-dark">AI</span>
-            </div>
-            <div className="text-[11px] text-on-dark/80 font-normal leading-tight mt-0.5">
-              AI assisted. Human approved.
+              <span className="text-accent-text">AI</span>
             </div>
           </div>
 
@@ -131,17 +130,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             onClick={onCloseMobile}
             aria-label="Close navigation menu"
-            className="lg:hidden shrink-0 p-2 -mr-1 rounded-full text-on-dark hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="lg:hidden shrink-0 p-2 -mr-1 rounded-full text-[#64748B] hover:text-brand hover:bg-slate-100 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
+      </div>
 
+      {/* Only this area scrolls; the branding row above stays put */}
+      <div className="admin-nav-scroll flex-1 min-h-0 overflow-y-auto px-4 pb-4 sm:px-5">
         {/* Role-Filtered Navigation Groups */}
-        <nav className="mt-7 space-y-5">
+        <nav className="mt-5 space-y-5">
           {filteredSections.map((section, idx) => (
             <div key={idx} className="space-y-1">
-              <div className="px-3 text-[11px] font-semibold text-on-dark/70">
+              <div className="px-3 text-[11px] font-semibold text-[#0f172a]/70">
                 {section.heading}
               </div>
               <div className="space-y-0.5">
@@ -164,11 +166,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       className={`relative w-full flex items-center justify-between px-3 py-2 rounded-full text-[13px] font-semibold transition-all cursor-pointer ${
                         isActive
                           ? 'bg-white text-brand font-bold'
-                          : 'text-on-dark hover:text-white hover:bg-white/10'
+                          : 'text-[#0f172a] hover:text-brand hover:bg-white/40'
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
-                        <Icon className={`w-4 h-4 ${isActive ? 'text-brand' : 'text-on-dark'}`} />
+                        <Icon className={`w-4 h-4 ${isActive ? 'text-brand' : 'text-[#0f172a]'}`} />
                         <span className="truncate">{item.label}</span>
                       </div>
 
@@ -187,29 +189,29 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bottom Officer Profile & Public Page Link */}
-      <div className="shrink-0 p-4 border-t border-white/10 space-y-3">
+      <div className="shrink-0 p-4 border-t border-black/10 space-y-3">
         <button
           onClick={onOpenLanding}
-          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-full text-xs font-medium text-on-dark hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-full text-xs font-medium text-[#0f172a] hover:text-brand hover:bg-white/40 transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2">
-            <Compass className="w-3.5 h-3.5 text-on-dark" />
+            <Compass className="w-3.5 h-3.5 text-[#0f172a]" />
             <span>Public Site</span>
           </div>
-          <ExternalLink className="w-3 h-3 text-on-dark/70" />
+          <ExternalLink className="w-3 h-3 text-[#0f172a]/70" />
         </button>
 
         {/* Dynamic Role-Aware Profile Card */}
-        <div className="p-2.5 rounded-xl bg-white/10 border border-white/15 space-y-2 shadow-xs">
+        <div className="p-2.5 rounded-xl bg-white/45 border border-white/60 space-y-2 shadow-xs">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-full bg-white text-brand flex items-center justify-center text-xs font-bold shrink-0 shadow-xs">
               {initials}
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-white text-xs font-bold truncate leading-tight">
+              <div className="text-[#0f172a] text-xs font-bold truncate leading-tight">
                 {currentUser?.name || 'Administrator'}
               </div>
-              <div className="text-[10px] text-on-dark/80 truncate leading-tight mt-0.5">
+              <div className="text-[10px] text-[#0f172a]/70 truncate leading-tight mt-0.5">
                 {currentUser?.email || 'admin@edumatch.rw'}
               </div>
             </div>
@@ -221,7 +223,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           <button
             onClick={onLogout}
-            className="w-full mt-1 py-1 px-2 text-[11px] font-semibold text-rose-200 hover:text-white hover:bg-rose-500/20 rounded-full transition-colors flex items-center justify-center gap-1.5 cursor-pointer border border-rose-300/30"
+            className="w-full mt-1 py-1 px-2 text-[11px] font-semibold text-rose-700 hover:text-rose-900 hover:bg-white/50 rounded-full transition-colors flex items-center justify-center gap-1.5 cursor-pointer border border-rose-400/40"
           >
             <LogOut className="w-3 h-3" />
             <span>Logout</span>

@@ -9,7 +9,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Loader2, ShieldAlert } from 'lucide-react';
 import { authService } from '../services/auth';
 import logoMark from '../assets/logo.svg';
-import { PlacementOrbit, ShieldMark } from './AuthArt';
+import { PlacementOrbit } from './AuthArt';
 
 import './auth.css';
 
@@ -29,6 +29,14 @@ const HEADINGS: Record<Mode, [string, string]> = {
   pending: ['Almost', 'there.'],
 };
 
+/** Demo sign-ins. Keep these in sync with the passwords in backend/.env. */
+const DEMO_ACCOUNTS = [
+  { label: 'Super Admin', email: 'superadmin@edumatch.rw', password: 'l7auU3U3y55eDIF2' },
+  { label: 'Placement Admin', email: 'placement@edumatch.rw', password: 'Placement@2026' },
+  { label: 'School Admin', email: 'school@edumatch.rw', password: 'q11XpKtpfvWs2RN5' },
+  { label: 'Placement Officer', email: 'officer@edumatch.rw', password: 'REnElTpJ9AKSyhtm' },
+] as const;
+
 /** The side panel with the animated placement scene. Hidden on narrow screens. */
 const AuthStory: React.FC = () => {
   const [paused, setPaused] = useState(false);
@@ -45,10 +53,6 @@ const AuthStory: React.FC = () => {
       <button type="button" className="auth-motion-toggle" onClick={() => setPaused(!paused)} aria-pressed={paused}>
         {paused ? 'Play animation' : 'Pause animation'}
       </button>
-      <div className="auth-story-note">
-        <ShieldMark />
-        <span>AI assisted. Human approved.</span>
-      </div>
     </aside>
   );
 };
@@ -93,6 +97,8 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
   const [confirmPassword, setConfirmPassword] = useState('');
   const [fullName, setFullName] = useState('');
   const [role, setRole] = useState<'Placement Officer' | 'School Administrator'>('Placement Officer');
+
+  const [selectedDemo, setSelectedDemo] = useState<string | null>(null);
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -347,6 +353,39 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
             <button type="button" className="auth-submit" onClick={() => showView('login')}>
               Back to sign in
             </button>
+          )}
+
+          {mode === 'login' && (
+            <section className="auth-demo" aria-labelledby="auth-demo-title">
+              <div className="auth-demo-head">
+                <h2 id="auth-demo-title">Which account should I use?</h2>
+                <p>Pick a role below and we’ll fill in the sign-in details for you.</p>
+              </div>
+              <div className="auth-demo-list">
+                {DEMO_ACCOUNTS.map((account) => (
+                  <button
+                    key={account.email}
+                    type="button"
+                    className={`auth-demo-item${selectedDemo === account.email ? ' is-selected' : ''}`}
+                    disabled={isLoading}
+                    aria-pressed={selectedDemo === account.email}
+                    onClick={() => {
+                      setEmail(account.email);
+                      setPassword(account.password);
+                      setSelectedDemo(account.email);
+                      setErrorMessage(null);
+                    }}
+                  >
+                    <span className="auth-demo-copy">
+                      <strong>{account.label}</strong>
+                      <span>{account.email}</span>
+                    </span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+              <p className="auth-demo-note">Demo only — the password is filled in automatically.</p>
+            </section>
           )}
 
           {(mode === 'login' || mode === 'signup' || (mode === 'forgot' && !forgotSuccess)) && (

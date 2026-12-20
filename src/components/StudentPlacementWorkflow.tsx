@@ -777,10 +777,6 @@ export const StudentPlacementWorkflow: React.FC<{
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#64748B] font-medium mb-0.5">
               <span className="font-semibold text-brand">National Placement Workflow</span>
               <span aria-hidden="true" className="hidden sm:inline">•</span>
-              <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold bg-emerald-600/10 px-2 py-0.5 rounded-full border border-emerald-600/20">
-                <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                AI recommends. Humans decide.
-              </span>
             </div>
           </div>
 

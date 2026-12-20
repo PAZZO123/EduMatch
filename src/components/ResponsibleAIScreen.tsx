@@ -68,25 +68,6 @@ export const ResponsibleAIScreen: React.FC = () => {
         </p>
       </div>
 
-      {/* Slogan Banner */}
-      <div className="p-6 bg-gradient-to-r from-brand to-brand-2 text-white rounded-2xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <div className="text-xs font-mono text-blue-200 mb-1">
-            Governing Directive
-          </div>
-          <div className="text-xl sm:text-2xl font-extrabold tracking-tight">
-            AI recommends. NESA decides.
-          </div>
-          <p className="text-xs text-blue-100 mt-1 max-w-xl">
-            No algorithm can publish or enforce secondary school placements autonomously. All proposals require explicit officer sign-off with recorded rationale.
-          </p>
-        </div>
-
-        <div className="px-3.5 py-1.5 rounded-full bg-white/15 border border-white/30 text-white text-xs font-semibold shrink-0">
-          Human-in-the-Loop 100%
-        </div>
-      </div>
-
       {/* 14. Four Pillars of Responsible AI */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-5 bg-white rounded-2xl border border-[#E2E8F0] space-y-2">

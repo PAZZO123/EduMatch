@@ -58,7 +58,6 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onExplorePlatform, onSig
 
       <div className="lp-footer-bottom">
         <span>© {new Date().getFullYear()} EduMatch AI. All rights reserved.</span>
-        <span>O’Level school placement. AI assisted. Human approved.</span>
       </div>
     </div>
   </footer>

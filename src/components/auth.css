@@ -13,6 +13,8 @@
   --body: #475569;
   --border: #e2e8f0;
   --on-dark: #bcd6f7;
+  --story-bg: #87CEEB;
+  --story-ink: #0f172a;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -56,20 +58,20 @@
   justify-content: center;
   min-height: 100svh;
   padding: 32px clamp(28px, 4vw, 56px);
-  background: var(--primary);
-  color: var(--on-dark);
+  background: var(--story-bg);
+  color: var(--story-ink);
   text-align: center;
 }
 .auth-story h2 {
   margin: 0 0 16px;
-  color: #fff;
+  color: var(--story-ink);
   font-size: clamp(2rem, 3.2vw, 2.875rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.035em;
 }
 .auth-story h2 em {
-  color: var(--on-dark);
+  color: var(--story-ink);
 }
 .auth-story > p {
   max-width: 360px;
@@ -79,14 +81,14 @@
 }
 /* ---------- Animated scene: custom line icons sitting straight on the navy ---------- */
 .aa {
-  --bright: #7fb4f5;
+  --bright: var(--story-ink);
   width: 100%;
   max-width: 480px;
   height: clamp(280px, 50svh, 520px);
   margin: 20px auto 16px;
   overflow: visible;
   fill: none;
-  stroke: #fff;
+  stroke: var(--story-ink);
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -100,7 +102,8 @@
   stroke: none;
 }
 .aa-soft {
-  fill: var(--on-dark);
+  fill: var(--story-ink);
+  opacity: 0.35;
   stroke: none;
 }
 .aa-bright,
@@ -113,7 +116,7 @@
 .aa-dashed,
 .aa-hub,
 .aa-ripple {
-  stroke: var(--on-dark);
+  stroke: var(--story-ink);
   stroke-width: 1.2;
 }
 .aa-track {
@@ -142,7 +145,7 @@
   animation: aa-travel 6s linear infinite;
 }
 .aa-pulse--spoke {
-  stroke: #fff;
+  stroke: var(--story-ink);
 }
 .aa-turn {
   transform-origin: 240px 220px;
@@ -174,7 +177,7 @@
   animation: aa-twinkle 3.6s ease-in-out infinite;
 }
 .aa-label {
-  fill: #fff;
+  fill: var(--story-ink);
   stroke: none;
   font-size: 13px;
   font-weight: 700;
@@ -217,7 +220,7 @@
 }
 .aa-shield {
   fill: none;
-  stroke: var(--on-dark);
+  stroke: var(--story-ink);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -359,25 +362,17 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--on-dark);
+  color: var(--story-ink);
   font-size: 0.75rem;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .auth-motion-toggle:hover {
-  color: #fff;
-}
-.auth-story-note {
-  display: flex;
-  color: #fff;
-  align-items: center;
-  gap: 9px;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  color: var(--primary);
 }
 
 .auth-story :focus-visible {
-  outline-color: #fff;
+  outline-color: var(--story-ink);
 }
 
 /* ---------- Form side ---------- */
@@ -600,6 +595,74 @@
   margin: 0 0 24px;
   line-height: 1.7;
   overflow-wrap: anywhere;
+}
+.auth-demo {
+  margin-top: 28px;
+  padding: 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  background: var(--light);
+}
+.auth-demo-head h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.auth-demo-head p {
+  margin: 4px 0 14px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.auth-demo-list {
+  display: grid;
+  gap: 8px;
+}
+.auth-demo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #fff;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--primary);
+  text-align: left;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.auth-demo-item:hover:not(:disabled),
+.auth-demo-item.is-selected {
+  border-color: var(--accent);
+  background: #fff;
+}
+.auth-demo-item svg {
+  flex-shrink: 0;
+  color: var(--accent-text);
+}
+.auth-demo-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.auth-demo-copy strong {
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.auth-demo-copy > span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.auth-demo-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
 }
 .auth-switch {
   margin: 24px 0 0;
