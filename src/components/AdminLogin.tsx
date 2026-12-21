@@ -29,12 +29,12 @@ const HEADINGS: Record<Mode, [string, string]> = {
   pending: ['Almost', 'there.'],
 };
 
-/** Demo sign-ins. Keep these in sync with the passwords in backend/.env. */
+/** Demo sign-in shortcuts. Passwords stay in backend/.env, never in the frontend. */
 const DEMO_ACCOUNTS = [
-  { label: 'Super Admin', email: 'superadmin@edumatch.rw', password: 'l7auU3U3y55eDIF2' },
-  { label: 'Placement Admin', email: 'placement@edumatch.rw', password: 'Placement@2026' },
-  { label: 'School Admin', email: 'school@edumatch.rw', password: 'q11XpKtpfvWs2RN5' },
-  { label: 'Placement Officer', email: 'officer@edumatch.rw', password: 'REnElTpJ9AKSyhtm' },
+  { label: 'Super Admin', email: 'superadmin@edumatch.rw' },
+  { label: 'Placement Admin', email: 'placement@edumatch.rw' },
+  { label: 'School Admin', email: 'school@edumatch.rw' },
+  { label: 'Placement Officer', email: 'officer@edumatch.rw' },
 ] as const;
 
 /** The side panel with the animated placement scene. Hidden on narrow screens. */
@@ -371,7 +371,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
                     aria-pressed={selectedDemo === account.email}
                     onClick={() => {
                       setEmail(account.email);
-                      setPassword(account.password);
+                      setPassword('');
                       setSelectedDemo(account.email);
                       setErrorMessage(null);
                     }}
@@ -384,7 +384,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
                   </button>
                 ))}
               </div>
-              <p className="auth-demo-note">Demo only — the password is filled in automatically.</p>
+              <p className="auth-demo-note">Demo only — enter the password from your local backend/.env file. It is never stored in the website code.</p>
             </section>
           )}
 
