@@ -4,7 +4,6 @@ import {
   Filter,
   CheckCircle,
   Clock,
-  Sparkles,
   ArrowRight,
   AlertCircle,
   HelpCircle,
@@ -237,7 +236,7 @@ export const PlacementWorkspace: React.FC<PlacementWorkspaceProps> = ({
               {metrics.violations_count} Errors
             </span>
             <span className="text-[10px] text-emerald-700 block mt-0.5 font-sans">
-              100% compliant
+              0 violations in this run
             </span>
           </div>
 

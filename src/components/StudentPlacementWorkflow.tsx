@@ -18,7 +18,6 @@ import {
   Check,
   Eye,
   Download,
-  Sparkles,
   Building,
   MapPin,
   UserCheck,
@@ -742,7 +741,7 @@ export const StudentPlacementWorkflow: React.FC<{
 
   return (
     <div
-      className="w-full bg-[#F8FAFC] pb-24 font-sans antialiased text-ink"
+      className="w-full bg-transparent pb-24 font-sans antialiased text-ink"
       style={{ minHeight: '100vh', height: 'auto', overflowY: 'auto' }}
     >
       {/* Toast Feedback Notification */}
@@ -1206,7 +1205,7 @@ export const StudentPlacementWorkflow: React.FC<{
                 STEP 3 OF 6
               </span>
               <h2 className="text-2xl font-extrabold text-brand tracking-tight mt-1">
-                Ready for AI Matching
+                Ready to run placement
               </h2>
               <p className="text-xs sm:text-sm text-[#64748B] mt-1 leading-relaxed">
                 The engine places students on the server. Every result is a draft until an officer approves it.
@@ -1215,9 +1214,8 @@ export const StudentPlacementWorkflow: React.FC<{
 
             {!isProcessing && !aiMatchingComplete && (
               <div className="p-6 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] text-brand space-y-4">
-                <div className="flex items-center gap-2 text-accent-text text-xs font-bold">
-                  <Sparkles className="w-4 h-4 text-accent-text" />
-                  <span>Serial priority allocation + local AI model</span>
+                <div className="text-accent-text text-xs font-bold">
+                  Serial priority allocation + local model
                 </div>
                 <ol className="text-xs text-[#475569] leading-relaxed space-y-1 list-decimal pl-4 max-w-2xl">
                   <li>Students are taken in order of overall score (highest first; ties by student ID).</li>
@@ -1234,8 +1232,7 @@ export const StudentPlacementWorkflow: React.FC<{
                     onClick={handleStartAIProcessing}
                     className="px-6 py-3 bg-brand hover:bg-brand-2 text-white rounded-full text-xs font-bold shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
                   >
-                    <Sparkles className="w-4 h-4" />
-                    <span>Run AI Placement</span>
+                    <span>Run placement</span>
                   </button>
                 ) : (
                   <div className="text-xs text-amber-800">Only officers and administrators can run placement.</div>
@@ -1244,11 +1241,7 @@ export const StudentPlacementWorkflow: React.FC<{
             )}
 
             {isProcessing && (
-              <div className="p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-brand to-brand-2 text-white text-center space-y-5 shadow-lg">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold text-on-dark">
-                  <Sparkles className="w-3.5 h-3.5 animate-pulse text-on-dark" />
-                  <span>EduMatch AI Matching Engine</span>
-                </div>
+              <div className="p-5 sm:p-8 rounded-2xl bg-brand text-white text-center space-y-5 shadow-lg">
                 <h3 className="text-xl font-bold tracking-tight">Placing students...</h3>
                 <p className="text-xs font-mono text-blue-100 h-4">{processingStages[processingStageIndex]}</p>
                 <div className="grid grid-cols-2 gap-3 my-6 text-center text-xs max-w-sm mx-auto">

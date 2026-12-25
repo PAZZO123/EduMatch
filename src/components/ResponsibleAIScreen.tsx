@@ -58,13 +58,14 @@ export const ResponsibleAIScreen: React.FC = () => {
       {/* Header */}
       <div className="border-b border-[#E2E8F0] pb-5">
         <h1 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
-          Responsible AI <span className="text-accent-text">Framework</span>
+          Model &amp; Rules <span className="text-accent-text">Review</span>
         </h1>
         <div className="text-xs font-semibold text-accent-text mt-1">
-          Institutional Governance & Ethics
+          What the model does, and what stays with officers
         </div>
         <p className="text-sm text-[#64748B] mt-1 max-w-2xl">
-          Designed specifically for Rwanda public-sector education infrastructure. Grounded in deterministic constraints, mathematical transparency, and inviolable human authority.
+          The model only ranks alternative schools when a student’s ranked choices cannot be met. Officers review every
+          proposal; the server checks capacity, eligibility and one seat per student before saving.
         </p>
       </div>
 

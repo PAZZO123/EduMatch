@@ -19,19 +19,19 @@ interface LandingPageProps {
 
 const PAGE_META: Record<LandingPageId, { title: string; description: string }> = {
   home: {
-    title: "EduMatch AI school placement with AI support",
+    title: "EduMatch AI school placement",
     description:
-      "EduMatch AI helps placement teams match O’Level students with suitable schools using results, preferences, school capacity and clear rules. AI assisted and human approved.",
+      "EduMatch AI matches O’Level students with schools using results, ranked choices, capacity and entry rules. Officers review every placement before approval.",
   },
   "how-it-works": {
     title: "How EduMatch AI works",
     description:
-      "From file to final decision in four steps: check the data, apply the placement rules, let AI suggest alternatives, and have a person approve.",
+      "From file to final decision in four steps: check the data, apply the placement rules, rank alternatives when needed, and have an officer approve.",
   },
   "our-approach": {
     title: "Our approach to school placement",
     description:
-      "Rules decide, AI supports and people approve. How EduMatch AI keeps school placement consistent and accountable.",
+      "How placement rules, a narrow alternative-school model and officer review work together on one cohort of students.",
   },
   dev: {
     title: "The team behind EduMatch AI",

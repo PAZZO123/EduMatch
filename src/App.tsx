@@ -6,6 +6,7 @@
 // Authentication and all data come from the FastAPI backend (see src/services/api.ts, docs/API.md).
 
 import React, { useState, useEffect } from 'react';
+import { AnimatedBackdrop } from './components/AnimatedBackdrop';
 import { Sidebar } from './components/Sidebar';
 import { TopHeader } from './components/TopHeader';
 import { DashboardScreen } from './components/DashboardScreen';
@@ -194,7 +195,10 @@ export default function App() {
   const pendingCount = metrics ? metrics.assigned_count - metrics.approved_count : 0;
 
   return (
-    <div className="flex h-dvh bg-[#F8FAFC] text-ink overflow-hidden font-sans antialiased">
+    <div className="flex h-dvh bg-transparent text-ink overflow-hidden font-sans antialiased">
+      {/* Animated glassmorphism backdrop shared by every dashboard */}
+      <AnimatedBackdrop />
+
       {/* Mobile drawer backdrop */}
       {mobileNavOpen && (
         <button
@@ -222,7 +226,7 @@ export default function App() {
       />
 
       {/* Main Content Workspace */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="relative z-10 flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* 2 & 10. Role-Aware Admin Header */}
         <TopHeader
           currentView={currentView}
@@ -238,7 +242,7 @@ export default function App() {
         />
 
         {/* 8. Protected View Router with Permission Enforcement */}
-        <main className="flex-1 overflow-y-auto overflow-x-hidden bg-[#F8FAFC]">
+        <main id="admin-main" className="flex-1 overflow-y-auto overflow-x-hidden bg-transparent">
           {runError && (
             <div role="alert" className="mx-4 sm:mx-6 lg:mx-8 mt-4 sm:mt-6 p-3 rounded-xl border border-rose-200 bg-rose-50 text-xs text-[#DC2626] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
               <span>

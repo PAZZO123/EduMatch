@@ -360,7 +360,7 @@
   margin-bottom: 24px;
   padding: 7px 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 4px;
   background: transparent;
   color: var(--story-ink);
   font-size: 0.75rem;
@@ -470,7 +470,7 @@
   height: 52px;
   padding: 0 22px;
   border: 1.5px solid var(--border);
-  border-radius: 999px;
+  border-radius: 4px;
   background: #fff;
   color: var(--text);
   font: 400 0.9375rem "Poppins", sans-serif;
@@ -525,7 +525,7 @@
   width: 44px;
   height: 44px;
   border: 0;
-  border-radius: 50%;
+  border-radius: 4px;
   background: transparent;
   color: var(--muted);
 }
@@ -547,7 +547,7 @@
   min-height: 54px;
   padding: 8px 24px;
   border: 1.5px solid var(--primary);
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--primary);
   color: #fff;
   font-size: 0.9375rem;
@@ -567,7 +567,7 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: 4px;
   background: #fff;
   color: var(--primary);
 }
@@ -581,7 +581,7 @@
   margin-bottom: 20px;
   padding: 12px 18px;
   border: 1px solid #f5c2bd;
-  border-radius: 16px;
+  border-radius: 4px;
   background: #fef3f2;
   color: #b42318;
   font-size: 0.875rem;
@@ -600,7 +600,7 @@
   margin-top: 28px;
   padding: 18px;
   border: 1.5px solid var(--border);
-  border-radius: 20px;
+  border-radius: 6px;
   background: var(--light);
 }
 .auth-demo-head h2 {
@@ -627,7 +627,7 @@
   width: 100%;
   padding: 10px 14px;
   border: 1.5px solid #fff;
-  border-radius: 14px;
+  border-radius: 4px;
   background: #fff;
   color: var(--primary);
   text-align: left;

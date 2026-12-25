@@ -15,6 +15,16 @@
   --color-tint: #eff6ff;
   --color-on-dark: #bcd6f7;
   --color-ink: #0f172a;
+
+  /* Tight radius scale: crisp corners instead of oversized rounded panels */
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 5px;
+  --radius-2xl: 6px;
+  --radius-3xl: 7px;
+  --radius-4xl: 8px;
 }
 
 /* Custom scrollbars and tabular numbers support */
@@ -91,9 +101,28 @@ button, input, select, textarea { font-family: inherit; }
   --color-green-950: #052e16;
 }
 
-/* Sidebar drawer scrollbar: subtle on the blue panel */
-.admin-nav-scroll { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.35) transparent; }
+/* Sidebar drawer scrollbar: subtle on the white panel */
+.admin-nav-scroll { scrollbar-width: thin; scrollbar-color: rgba(15, 23, 42, 0.2) transparent; }
 .admin-nav-scroll::-webkit-scrollbar { width: 6px; }
 .admin-nav-scroll::-webkit-scrollbar-track { background: transparent; }
-.admin-nav-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 999px; }
+.admin-nav-scroll::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.2); border-radius: 3px; }
+
+/* Flatten pill buttons, badges and inputs while keeping small status dots and blurred aurora orbs round. */
+button.rounded-full,
+a.rounded-full,
+input.rounded-full,
+select.rounded-full,
+textarea.rounded-full,
+[role="tab"].rounded-full,
+[role="tablist"].rounded-full,
+span.rounded-full:not([aria-hidden="true"]),
+div.rounded-full:not([aria-hidden="true"]):not([class*="blur-3xl"]) {
+  border-radius: var(--radius-md);
+}
+
+/* Admin panels float over the animated aurora instead of acting as opaque backgrounds. */
+#admin-main .bg-white:not(button):not(input):not(select):not(textarea):not(option):not(tr):not(td):not(th) {
+  background-color: rgb(255 255 255 / 0.78);
+  backdrop-filter: blur(10px);
+}
 

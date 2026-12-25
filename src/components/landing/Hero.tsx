@@ -56,10 +56,9 @@ export const Hero: React.FC<HeroProps> = ({ onExplorePlatform }) => {
 
       <div className="lp-container lp-hero-inner">
         <h1 id="hero-title" className="lp-rise">
-          Better student
+          Student placement
           <br />
-          placement.
-          <em>Brighter futures.</em>
+          <em>with reasons attached.</em>
         </h1>
         <p className="lp-hero-lead lp-rise" style={rise(1)}>
           EduMatch AI helps placement teams match O’Level students with suitable schools, using results, choices,

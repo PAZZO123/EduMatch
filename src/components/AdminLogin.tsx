@@ -48,7 +48,7 @@ const AuthStory: React.FC = () => {
         <br />
         <em>begin here.</em>
       </h2>
-      <p>Bring student potential and school opportunity together, with a little help from AI.</p>
+      <p>One cohort of students, their ranked choices, and the schools with seats for them.</p>
       <PlacementOrbit paused={paused} />
       <button type="button" className="auth-motion-toggle" onClick={() => setPaused(!paused)} aria-pressed={paused}>
         {paused ? 'Play animation' : 'Pause animation'}

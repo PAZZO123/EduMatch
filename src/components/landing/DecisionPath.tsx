@@ -6,8 +6,8 @@ import { Reveal } from "./Reveal";
 const GLYPH_FOR: Record<string, GlyphName> = { rules: "checks", insight: "alternatives", approve: "approval" };
 
 /**
- * Who decides what, drawn as the process itself: three stations joined by one dashed route. Rules decide first,
- * AI supports only when a listed choice cannot be met, and a person approves at the end.
+ * Who does what, drawn as the process itself: three stations joined by one dashed route. Choices and rules come first,
+ * the model ranks alternatives only when a listed choice cannot be met, and an officer approves at the end.
  */
 export const DecisionPath: React.FC = () => (
   <ol className="lp-flow3">

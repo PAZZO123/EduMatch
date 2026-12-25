@@ -25,17 +25,17 @@ export interface IconItem {
 export const DECISION_PATH: IconItem[] = [
   {
     icon: "rules",
-    title: "Rules decide",
+    title: "Choices and rules",
     text: "Each student's ranked choices, school capacity and entry requirements are applied the same way every time.",
   },
   {
     icon: "insight",
-    title: "AI supports",
-    text: "If no listed choice works and the student agreed to alternatives, AI ranks other schools that still have seats.",
+    title: "Alternatives when needed",
+    text: "If no listed choice works and the student agreed to alternatives, the model ranks other schools that still have seats.",
   },
   {
     icon: "approve",
-    title: "People approve",
+    title: "Officer approval",
     text: "Every proposal is a draft until an officer approves it, changes it with a reason, or rejects it.",
   },
 ];
@@ -147,7 +147,7 @@ export const PRINCIPLES: { icon: IconName; title: string; text: string }[] = [
   {
     icon: "approve",
     title: "People stay in charge",
-    text: "AI supports the decision. Authorized officers review every proposal and remain responsible for the final approval.",
+    text: "The model only proposes alternative schools. Authorized officers review every draft and make the final decision.",
   },
   {
     icon: "rules",

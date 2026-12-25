@@ -73,7 +73,9 @@ export const HowItWorksPage: React.FC = () => (
           <h2 id="stages-title" className="lp-display">
             Four steps. <em>Clearer decisions.</em>
           </h2>
-          <p className="lp-lead">AI supports the process. Your placement team keeps control of the outcome.</p>
+          <p className="lp-lead">
+            The model is used only for alternative schools. Your placement team checks and approves the results.
+          </p>
         </Reveal>
 
         <ol className="lp-stages">
@@ -99,9 +101,12 @@ export const HowItWorksPage: React.FC = () => (
       <div className="lp-container">
         <Reveal className="lp-head-wide">
           <h2 id="ai-title" className="lp-display">
-            Rules decide. <em>AI supports.</em>
+            Rules do the placing. <em>The model fills the gaps.</em>
           </h2>
-          <p className="lp-lead">The AI has one narrow job. Everything else follows rules your team can read and check.</p>
+          <p className="lp-lead">
+            The model is only used when none of a student’s ranked choices can be met. Everything else follows rules your
+            team can read and check.
+          </p>
         </Reveal>
         <div className="lp-versus">
           <Reveal className="lp-versus-side">

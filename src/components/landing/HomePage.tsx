@@ -35,10 +35,10 @@ export const HomePage: React.FC<{ onExplorePlatform: () => void }> = ({ onExplor
       <div className="lp-container">
         <Reveal className="lp-head-wide">
           <h2 id="challenge-title" className="lp-display">
-            Many moving parts. <em>One fair decision.</em>
+            Four inputs, <em>one checked outcome.</em>
           </h2>
           <p className="lp-lead">
-            Every placement weighs four things, and the outcome has to be explained afterwards.
+            Results, ranked choices, school seats and entry rules — applied the same way to every student.
           </p>
         </Reveal>
         <ul className="lp-weighed">

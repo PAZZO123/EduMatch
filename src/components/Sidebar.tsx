@@ -10,7 +10,7 @@ import {
   Compass,
   ExternalLink,
   LogOut,
-  Sparkles,
+  Scale,
   Shield,
   Database,
   FileDown,
@@ -77,9 +77,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
       ]
     },
     {
-      heading: 'Intelligence',
+      heading: 'Review',
       items: [
-        { id: 'responsible_ai', label: 'AI Recommendations', icon: Sparkles },
+        { id: 'responsible_ai', label: 'Model & Rules', icon: Scale },
         { id: 'analytics', label: 'Analytics', icon: BarChart3 }
       ]
     },
@@ -108,7 +108,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <aside
       id="admin-sidebar"
       aria-label="Administration navigation"
-      className={`fixed inset-y-0 left-0 z-50 w-[min(17rem,86vw)] shrink-0 bg-[#87CEEB] text-[#0f172a] flex flex-col h-dvh select-none shadow-2xl transition-transform duration-300 ease-out lg:static lg:z-auto lg:w-60 lg:translate-x-0 ${
+      className={`fixed inset-y-0 left-0 z-50 w-[min(17rem,86vw)] shrink-0 bg-white text-[#0f172a] flex flex-col h-dvh select-none shadow-2xl lg:shadow-none transition-transform duration-300 ease-out lg:static lg:z-20 lg:w-60 lg:translate-x-0 ${
         mobileOpen ? 'translate-x-0 visible' : '-translate-x-full invisible pointer-events-none lg:visible lg:pointer-events-auto'
       }`}
     >
@@ -143,7 +143,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <nav className="mt-5 space-y-5">
           {filteredSections.map((section, idx) => (
             <div key={idx} className="space-y-1">
-              <div className="px-3 text-[11px] font-semibold text-[#0f172a]/70">
+              <div className="px-3 text-[11px] font-semibold text-[#64748B]">
                 {section.heading}
               </div>
               <div className="space-y-0.5">
@@ -165,8 +165,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       aria-current={isActive ? 'page' : undefined}
                       className={`relative w-full flex items-center justify-between px-3 py-2 rounded-full text-[13px] font-semibold transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-white text-brand font-bold'
-                          : 'text-[#0f172a] hover:text-brand hover:bg-white/40'
+                          ? 'bg-[#EFF6FF] text-brand font-bold'
+                          : 'text-[#0f172a] hover:text-brand hover:bg-[#F1F5F9]'
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
@@ -189,10 +189,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bottom Officer Profile & Public Page Link */}
-      <div className="shrink-0 p-4 border-t border-black/10 space-y-3">
+      <div className="shrink-0 p-4 border-t border-[#E2E8F0] space-y-3">
         <button
           onClick={onOpenLanding}
-          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-full text-xs font-medium text-[#0f172a] hover:text-brand hover:bg-white/40 transition-colors cursor-pointer"
+          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-full text-xs font-medium text-[#0f172a] hover:text-brand hover:bg-[#F1F5F9] transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2">
             <Compass className="w-3.5 h-3.5 text-[#0f172a]" />
@@ -202,7 +202,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </button>
 
         {/* Dynamic Role-Aware Profile Card */}
-        <div className="p-2.5 rounded-xl bg-white/45 border border-white/60 space-y-2 shadow-xs">
+        <div className="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2 shadow-xs">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-full bg-white text-brand flex items-center justify-center text-xs font-bold shrink-0 shadow-xs">
               {initials}

@@ -201,7 +201,7 @@ export const PlacementOrbit: React.FC<{ paused: boolean }> = ({ paused }) => (
   </svg>
 );
 
-/** The small shield beside "AI assisted. Human approved." */
+/** The small shield on the sign-in illustration panel. */
 export const ShieldMark: React.FC = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="aa-shield">
     <path d="M12 2.5l8 3v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6z" />

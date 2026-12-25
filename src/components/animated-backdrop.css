@@ -1,0 +1,33 @@
+/* Animated glassmorphism aurora backdrop (flat blurred orbs, no gradients) */
+@keyframes edumatch-aurora-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+  33% { transform: translate3d(90px, 60px, 0) scale(1.12); opacity: 1; }
+  66% { transform: translate3d(-40px, 110px, 0) scale(0.94); opacity: 0.78; }
+}
+@keyframes edumatch-aurora-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.9; }
+  40% { transform: translate3d(-110px, -50px, 0) scale(1.15); opacity: 0.75; }
+  75% { transform: translate3d(50px, 70px, 0) scale(0.92); opacity: 1; }
+}
+@keyframes edumatch-aurora-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.8; }
+  50% { transform: translate3d(80px, -90px, 0) scale(1.18); opacity: 1; }
+}
+@keyframes edumatch-aurora-pulse {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.65; }
+  50% { transform: translate3d(-60px, 40px, 0) scale(1.1); opacity: 0.95; }
+}
+
+.edumatch-orb-1 { animation: edumatch-aurora-1 18s ease-in-out infinite; will-change: transform, opacity; }
+.edumatch-orb-2 { animation: edumatch-aurora-2 22s ease-in-out infinite; will-change: transform, opacity; }
+.edumatch-orb-3 { animation: edumatch-aurora-3 26s ease-in-out infinite; will-change: transform, opacity; }
+.edumatch-orb-4 { animation: edumatch-aurora-pulse 15s ease-in-out infinite; will-change: transform, opacity; }
+
+@media (prefers-reduced-motion: reduce) {
+  .edumatch-orb-1,
+  .edumatch-orb-2,
+  .edumatch-orb-3,
+  .edumatch-orb-4 {
+    animation: none;
+  }
+}

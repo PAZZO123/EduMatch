@@ -1,7 +1,11 @@
-﻿import React from 'react';
+﻿import React, { useState } from 'react';
 import {
   ArrowRight,
+  CheckCircle2,
+  Clock3,
   ShieldCheck,
+  TrendingUp,
+  Users2,
 } from 'lucide-react';
 import { DashboardMetrics, Offer } from '../types';
 import { authService } from '../services/auth';
@@ -14,96 +18,57 @@ interface DashboardScreenProps {
   onRunEngine: () => void;
 }
 
-const GLASS = 'bg-white/45 backdrop-blur-xl border border-white/60 shadow-[0_8px_32px_rgba(4,13,120,0.08),0_1px_0_rgba(255,255,255,0.8)_inset]';
-const GLASS_SOFT = 'bg-white/35 backdrop-blur-lg border border-white/55 shadow-[0_4px_24px_rgba(4,13,120,0.06),0_1px_0_rgba(255,255,255,0.7)_inset]';
+const GLASS = 'bg-white/75 backdrop-blur-md border border-white/90 shadow-[0_8px_32px_rgba(4,13,120,0.08)]';
+const GLASS_WELL = 'bg-[#F1F4F3]/65 border border-[#BDC9C6]/60 rounded-lg';
+const PRIMARY = '#040d78';
+const ACCENT = '#3273c2';
+const TEAL = '#005C55';
+const SUCCESS = '#116932';
+const WARNING = '#9A4507';
+const MUTED = '#3E4947';
 
-function DonutChart({
-  segments,
-  size = 180,
-  stroke = 22,
-  centerLabel,
-  centerSub,
-}: {
-  segments: { value: number; color: string; label: string }[];
-  size?: number;
-  stroke?: number;
-  centerLabel: string;
-  centerSub: string;
-}) {
-  const radius = (size - stroke) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const total = segments.reduce((s, seg) => s + seg.value, 0) || 1;
-  let offset = 0;
-  return (
-    <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="rotate-[-90deg]">
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="rgba(4,13,120,0.08)" strokeWidth={stroke} />
-        {segments.map((seg, i) => {
-          const dash = (seg.value / total) * circumference;
-          const gap = circumference - dash;
-          const circle = (
-            <circle
-              key={i}
-              cx={size / 2}
-              cy={size / 2}
-              r={radius}
-              fill="none"
-              stroke={seg.color}
-              strokeWidth={stroke}
-              strokeDasharray={`${dash} ${gap}`}
-              strokeDashoffset={-offset}
-              strokeLinecap="butt"
-            />
-          );
-          offset += dash;
-          return circle;
-        })}
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-        <div className="text-xl font-bold text-brand tabular-nums leading-none">{centerLabel}</div>
-        <div className="text-[11px] text-[#64748B] mt-1 leading-tight">{centerSub}</div>
-      </div>
-    </div>
-  );
+function shortLabel(name: string, max = 13) {
+  if (name.length <= max) return name;
+  return `${name.slice(0, max - 1).trimEnd()}…`;
+}
+
+function tailLabel(name: string, max = 16) {
+  if (name.length <= max) return name;
+  return `…${name.slice(-(max - 1)).trimStart()}`;
+}
+
+function axisLabel(name: string) {
+  const last = name.trim().split(/\s+/).pop() || name;
+  return /^\d{2,4}$/.test(last) ? last : tailLabel(name, 10);
+}
+
+function pct(value: number, total: number) {
+  return total > 0 ? Math.round((value / total) * 1000) / 10 : 0;
 }
 
 function HorizontalBarChart({
   items,
-  max,
+  max = 100,
 }: {
   items: { label: string; value: number; display: string; color: string; hint?: string }[];
-  max: number;
+  max?: number;
 }) {
   const safeMax = max > 0 ? max : 1;
   return (
     <div className="space-y-4">
       {items.map((item) => (
         <div key={item.label} className="space-y-1.5">
-          <div className="flex items-center justify-between gap-3 text-xs">
-            <span className="font-semibold text-brand">{item.label}</span>
-            <span className="font-mono text-[#475569] tabular-nums">{item.display}</span>
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-[13px] font-semibold text-[#181C1C]">{item.label}</span>
+            <span className="font-mono text-[12px] text-[#3E4947] tabular-nums shrink-0">{item.display}</span>
           </div>
-          <div className="h-3 rounded-full bg-white/50 border border-white/70 overflow-hidden backdrop-blur-sm">
+          <div className="w-full h-3 rounded-full bg-[#E5E9E7] overflow-hidden">
             <div
               className="h-full rounded-full transition-all duration-700"
               style={{ width: `${Math.min(100, (item.value / safeMax) * 100)}%`, background: item.color }}
             />
           </div>
-          {item.hint ? <div className="text-[11px] text-[#64748B]">{item.hint}</div> : null}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function MiniLegend({ items }: { items: { color: string; label: string; value: string }[] }) {
-  return (
-    <div className="w-full space-y-2.5">
-      {items.map((it) => (
-        <div key={it.label} className="flex items-center gap-2 text-[11px]">
-          <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: it.color }} />
-          <span className="text-[#64748B] truncate">{it.label}</span>
-          <span className="ml-auto font-bold text-brand tabular-nums shrink-0">{it.value}</span>
+          {item.hint ? <div className="text-[11px] text-[#3E4947]">{item.hint}</div> : null}
         </div>
       ))}
     </div>
@@ -116,6 +81,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   onNavigateToPlacement,
   onNavigateToSchools,
 }) => {
+  const [chartMode, setChartMode] = useState<'filled' | 'approved'>('filled');
+
   const totalCapacity = offers.reduce((a, b) => a + b.capacity, 0);
   const totalReserved = offers.reduce((a, b) => a + (b.reserved_count || 0), 0);
   const totalApproved = offers.reduce((a, b) => a + (b.approved_count || 0), 0);
@@ -125,336 +92,501 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
   const fallbackRate =
-    metrics && metrics.total_applicants > 0 ? Math.round(((metrics.fallback_count || 0) / metrics.total_applicants) * 1000) / 10 : null;
+    metrics && metrics.total_applicants > 0 ? pct(metrics.fallback_count || 0, metrics.total_applicants) : null;
+  const pendingApproval = metrics ? Math.max(0, metrics.assigned_count - metrics.approved_count) : 0;
+
   const busiest = [...offers].sort(
-    (a, b) => (b.reserved_count || 0) / Math.max(b.capacity, 1) - (a.reserved_count || 0) / Math.max(a.capacity, 1)
+    (a, b) => pct(b.reserved_count || 0, b.capacity) - pct(a.reserved_count || 0, a.capacity)
   );
+  const byDemand = [...offers].sort((a, b) => (b.reserved_count || 0) - (a.reserved_count || 0));
+  const chartSchools = busiest.slice(0, 6);
+  const valueFor = (offer: Offer) =>
+    pct(chartMode === 'filled' ? offer.reserved_count || 0 : offer.approved_count || 0, offer.capacity);
+  const peakValue = chartSchools.length ? Math.max(...chartSchools.map(valueFor)) : 0;
 
-  const seatSegments = [
-    { value: totalApproved, color: '#16a34a', label: 'Approved' },
-    { value: totalDraft, color: '#3273c2', label: 'Draft reserved' },
-    { value: totalRemaining, color: 'rgba(4,13,120,0.12)', label: 'Remaining' },
+  // Oblique 3D bar geometry: flat front, top and side faces (no gradients)
+  const baseY = 184;
+  const maxH = 150;
+  const startX = 52;
+  const gap = 86;
+  const barWidth = 44;
+  const depthX = 12;
+  const depthY = -9;
+  const target = 85;
+  const targetY = baseY - (target / 100) * maxH;
+  const BAR_FRONT = TEAL;
+  const BAR_TOP = '#80D5CB';
+  const BAR_SIDE = '#003B37';
+
+  const seatBars = [
+    { label: 'Approved', value: totalApproved, color: SUCCESS },
+    { label: 'Waiting for approval', value: totalDraft, color: ACCENT },
+    { label: 'Still open', value: totalRemaining, color: '#6E7977' },
   ];
-
-  const outcomeSegments = metrics
-    ? [
-        { value: metrics.approved_count, color: '#16a34a', label: 'Approved' },
-        { value: Math.max(0, metrics.assigned_count - metrics.approved_count), color: '#d97706', label: 'Pending approval' },
-        { value: metrics.unassigned_count, color: '#dc2626', label: 'Unassigned' },
-      ]
-    : [
-        { value: 1, color: 'rgba(4,13,120,0.12)', label: 'No data' },
-      ];
 
   const preferenceItems = [
     {
       label: 'Got their first choice',
       value: metrics ? metrics.first_choice_rate : 0,
       display: metrics ? `${metrics.first_choice_rate}%` : '—',
-      color: '#3273c2',
+      color: TEAL,
       hint: 'Placed in the school they listed first',
     },
     {
       label: 'Got a top-three choice',
       value: metrics ? metrics.top_three_rate : 0,
       display: metrics ? `${metrics.top_three_rate}%` : '—',
-      color: '#5b9be8',
+      color: ACCENT,
       hint: 'Placed in one of their three listed schools',
     },
     {
       label: 'Matched by AI fallback',
       value: fallbackRate ?? 0,
       display: fallbackRate != null ? `${fallbackRate}%` : '—',
-      color: '#8fb8ee',
-      hint: metrics ? `${metrics.fallback_count ?? 0} students got an eligible suggested school` : 'Eligible suggested schools, when no choice fits',
+      color: '#80D5CB',
+      hint: metrics
+        ? `${metrics.fallback_count ?? 0} students got an eligible suggested school`
+        : 'Eligible suggested schools, when no choice fits',
     },
   ];
 
   const kpis = [
     {
-      label: 'Students in this cohort',
-      value: metrics ? metrics.total_applicants.toLocaleString() : '—',
-      note: metrics ? `${metrics.unassigned_count} still waiting for a seat` : 'Waiting for a first run',
-      accent: '#040d78',
+      label: 'Placement rate',
+      value: metrics ? `${metrics.placement_rate}%` : '—',
+      sub: metrics ? `${metrics.assigned_count.toLocaleString()} / ${metrics.total_applicants.toLocaleString()} students placed` : 'Waiting for a first run',
+      note: metrics
+        ? metrics.violations_count > 0
+          ? `${metrics.violations_count} rule violation${metrics.violations_count === 1 ? '' : 's'} to check`
+          : 'All rules respected'
+        : 'Run placement to see results',
+      noteColor: metrics && metrics.violations_count > 0 ? '#BA1A1A' : SUCCESS,
+      icon: TrendingUp,
+      iconColor: TEAL,
+    },
+    {
+      label: 'Seats filled',
+      value: totalCapacity > 0 ? `${pct(totalReserved, totalCapacity)}%` : '—',
+      sub: `${totalReserved.toLocaleString()} / ${totalCapacity.toLocaleString()} seats reserved`,
+      note: `${totalRemaining.toLocaleString()} seats still open`,
+      noteColor: MUTED,
+      icon: Users2,
+      iconColor: PRIMARY,
+    },
+    {
+      label: 'Waiting for approval',
+      value: metrics ? pendingApproval.toLocaleString() : '—',
+      sub: metrics ? `${metrics.approved_count.toLocaleString()} approved so far` : 'Waiting for a first run',
+      note: metrics ? `${metrics.unassigned_count.toLocaleString()} students unassigned` : 'No proposals yet',
+      noteColor: WARNING,
+      icon: Clock3,
+      iconColor: WARNING,
     },
     {
       label: 'Partner schools',
       value: offers.length > 0 ? offers.length.toLocaleString() : '—',
-      note: `${totalCapacity.toLocaleString()} seats across them`,
-      accent: '#2a63ab',
-    },
-    {
-      label: 'Waiting for approval',
-      value: metrics ? (metrics.assigned_count - metrics.approved_count).toLocaleString() : '—',
-      note: metrics ? `${metrics.approved_count} approved so far` : 'Waiting for a first run',
-      accent: '#d97706',
-    },
-    {
-      label: 'Students placed (draft)',
-      value: metrics ? `${metrics.placement_rate}%` : '—',
-      note: metrics ? (metrics.violations_count > 0 ? `${metrics.violations_count} rule violation${metrics.violations_count === 1 ? '' : 's'} to check` : 'No rule violations to check') : 'Waiting for a first run',
-      accent: metrics && metrics.violations_count > 0 ? '#dc2626' : '#16a34a',
+      sub: `${totalCapacity.toLocaleString()} seats across ${offers.length} schools`,
+      note: metrics ? `Run took ${Math.round(metrics.runtime_ms)} ms` : 'Load a cohort to begin',
+      noteColor: MUTED,
+      icon: CheckCircle2,
+      iconColor: TEAL,
     },
   ];
 
   return (
-    <div className="relative min-h-full overflow-hidden bg-[#f8fafc]">
-      {/* Glassmorphism backdrop (dashboard only, no gradients) */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[#f8fafc]" />
-
-      <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6 lg:space-y-8">
-        {/* Header */}
-        <div className={`${GLASS} rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4`}>
-          <div>
-            <p className="text-xs font-medium text-[#2a63ab]">A quick look at today’s placements</p>
-            <h1 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight mt-2">
-              {greeting}, <span className="text-accent-text">{user?.name || 'officer'}</span>
-            </h1>
-            <div className="text-xs font-semibold text-[#64748B] mt-1">
-              National Examination & School Inspection Authority (NESA)
+    <div className="relative min-h-full">
+      <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
+        {/* Header & controls */}
+        <header className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-2xl sm:text-[28px] font-bold text-[#181C1C] tracking-tight leading-tight">
+                {greeting}, {user?.name || 'officer'}
+              </h1>
+              {metrics ? (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#116932]/15 text-[#116932] text-[12px] font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#116932]" aria-hidden="true" />
+                  Cohort ready
+                </span>
+              ) : null}
             </div>
-            <p className="text-sm text-[#64748B] mt-2 max-w-3xl">
+            <p className="text-[13px] text-[#3E4947] max-w-3xl">
               {metrics
-                ? `This run used ${metrics.mode === 'AI' ? `AI support (${metrics.model_version})` : 'the standard placement rules'} and finished in ${Math.round(metrics.runtime_ms)} ms. Numbers are from synthetic data and a demo policy.`
-                : 'Nothing to show just yet. Load a cohort in Data & Cohort and run placement, and this space will fill in.'}
+                ? `School placements, seat use and approval progress from the latest run (${metrics.mode === 'AI' ? 'AI assisted' : 'standard rules'}). Numbers come from the demo cohort.`
+                : 'Load a cohort in Data & Cohort and run placement, and this space will fill in.'}
             </p>
           </div>
 
-          <button
-            onClick={() => onNavigateToPlacement()}
-            className="w-full sm:w-auto px-5 py-2.5 bg-brand/90 hover:bg-brand text-white text-xs font-semibold rounded-full shadow-[0_8px_20px_rgba(4,13,120,0.25)] backdrop-blur-sm transition-all flex items-center justify-center gap-2 cursor-pointer self-start sm:self-auto"
-          >
-            <span>Go to placements</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-
-        {/* KPI glass tiles */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          {kpis.map((kpi) => (
-            <div key={kpi.label} className={`${GLASS_SOFT} rounded-2xl p-5 relative overflow-hidden`}>
-              <div className="text-xs font-medium text-[#64748B]">{kpi.label}</div>
-              <div className="mt-2 text-3xl font-bold font-sans tabular-nums tracking-tight" style={{ color: kpi.accent }}>
-                {kpi.value}
-              </div>
-              <div className="mt-3 flex items-center gap-2">
-                <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: kpi.accent }} />
-                <span className="text-[12px] text-[#64748B]">{kpi.note}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Charts row */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-          {/* Seat allocation chart */}
-          <div className={`xl:col-span-5 ${GLASS} rounded-3xl p-6`}>
-            <div className="flex items-start justify-between gap-4 mb-5">
-              <div>
-                <h2 className="text-base font-bold text-brand">Where the seats went</h2>
-                <p className="text-xs text-[#64748B] mt-1">A simple view of how places are being used</p>
-              </div>
-              <div className="px-3 py-1 rounded-full bg-white/50 border border-white/70 text-[11px] font-semibold text-brand backdrop-blur-sm shrink-0 whitespace-nowrap">
-                {totalCapacity.toLocaleString()} seats
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center gap-5">
-              <DonutChart
-                segments={seatSegments}
-                size={150}
-                stroke={18}
-                centerLabel={totalCapacity > 0 ? `${Math.round((totalReserved / totalCapacity) * 100)}%` : '0%'}
-                centerSub="of seats used"
-              />
-              <div className="flex-1 min-w-0 w-full space-y-4">
-                <MiniLegend
-                  items={[
-                    { color: '#16a34a', label: 'Approved', value: totalApproved.toLocaleString() },
-                    { color: '#3273c2', label: 'Waiting for approval', value: totalDraft.toLocaleString() },
-                    { color: 'rgba(4,13,120,0.25)', label: 'Still open', value: totalRemaining.toLocaleString() },
-                  ]}
-                />
-                <div className="pt-3 border-t border-white/60">
-                  <div className="flex justify-between text-[11px] text-[#64748B] mb-1.5">
-                    <span>Seats used</span>
-                    <span className="font-mono tabular-nums">{totalReserved.toLocaleString()} / {totalCapacity.toLocaleString()}</span>
-                  </div>
-                  <div className="h-2.5 rounded-full bg-white/50 border border-white/70 overflow-hidden">
-                    <div
-                      className="h-full rounded-full"
-                      style={{
-                        width: `${totalCapacity > 0 ? (totalReserved / totalCapacity) * 100 : 0}%`,
-                        background: '#3273c2',
-                      }}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              onClick={onNavigateToSchools}
+              className="px-4 py-2 rounded-md bg-white/75 backdrop-blur-md border border-[#BDC9C6]/70 text-[13px] font-semibold text-[#181C1C] hover:bg-white transition-colors cursor-pointer"
+            >
+              View all schools ({offers.length})
+            </button>
+            <button
+              onClick={() => onNavigateToPlacement()}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-brand text-white text-[13px] font-semibold hover:bg-brand-2 transition-colors shadow-sm cursor-pointer"
+            >
+              <span>Go to placements</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
+        </header>
 
-          {/* Outcome chart */}
-          <div className={`xl:col-span-7 ${GLASS} rounded-3xl p-6`}>
-            <div className="flex items-start justify-between gap-4 mb-5">
-              <div>
-                <h2 className="text-base font-bold text-brand">How every student fared</h2>
-                <p className="text-xs text-[#64748B] mt-1">Each student in this run, in one view</p>
-              </div>
-              {metrics ? (
-                <div className="px-3 py-1 rounded-full bg-white/50 border border-white/70 text-[11px] font-semibold text-brand backdrop-blur-sm shrink-0 whitespace-nowrap">
-                  {metrics.total_applicants.toLocaleString()} students
+        {/* KPI row: deliberately uneven sizes, primary metric leads */}
+        <section aria-label="Key placement metrics" className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+          {kpis.map((kpi, index) => {
+            const Icon = kpi.icon;
+            const spans = [
+              'sm:col-span-7 lg:col-span-5',
+              'sm:col-span-5 lg:col-span-3',
+              'sm:col-span-6 lg:col-span-2',
+              'sm:col-span-6 lg:col-span-2',
+            ];
+            return (
+              <article
+                key={kpi.label}
+                className={`${GLASS} rounded-xl ${spans[index]} ${index === 0 ? 'p-6 gap-5' : 'p-4 gap-3'} flex flex-col`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-[13px] font-semibold text-[#3E4947]">{kpi.label}</h2>
+                  <Icon className={`${index === 0 ? 'w-6 h-6' : 'w-4 h-4'} shrink-0`} style={{ color: kpi.iconColor }} />
                 </div>
-              ) : null}
-            </div>
-
-            <div className="flex flex-col md:flex-row items-center gap-6">
-              <DonutChart
-                segments={outcomeSegments}
-                centerLabel={metrics ? `${metrics.placement_rate}%` : '—'}
-                centerSub="placed so far"
-              />
-              <div className="flex-1 w-full">
-                <HorizontalBarChart
-                  max={metrics ? metrics.total_applicants : 1}
-                  items={[
-                    {
-                      label: 'Approved',
-                      value: metrics ? metrics.approved_count : 0,
-                      display: metrics ? `${metrics.approved_count.toLocaleString()} students` : '—',
-                      color: '#16a34a',
-                      hint: 'Confirmed and ready to go',
-                    },
-                    {
-                      label: 'Pending approval',
-                      value: metrics ? Math.max(0, metrics.assigned_count - metrics.approved_count) : 0,
-                      display: metrics ? `${Math.max(0, metrics.assigned_count - metrics.approved_count).toLocaleString()} students` : '—',
-                      color: '#d97706',
-                      hint: 'Waiting for an officer to confirm',
-                    },
-                    {
-                      label: 'Unassigned',
-                      value: metrics ? metrics.unassigned_count : 0,
-                      display: metrics ? `${metrics.unassigned_count.toLocaleString()} students` : '—',
-                      color: '#dc2626',
-                      hint: 'No suitable seat under the current rules',
-                    },
-                  ]}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Preference alignment + Fullest schools */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-          <div className={`xl:col-span-7 ${GLASS} rounded-3xl p-6`}>
-            <div className="flex items-start justify-between gap-4 mb-6">
-              <div>
-                <h2 className="text-base font-bold text-brand">Did students get their choices?</h2>
-                <p className="text-xs text-[#64748B] mt-1">How close each placement is to what a student asked for</p>
-              </div>
-              <div className="px-3 py-1 rounded-full bg-white/50 border border-white/70 text-[11px] font-semibold text-brand backdrop-blur-sm shrink-0 whitespace-nowrap">
-                {metrics ? `${metrics.assigned_count.toLocaleString()} placed` : 'No run yet'}
-              </div>
-            </div>
-
-            <HorizontalBarChart max={100} items={preferenceItems} />
-
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 border-t border-white/60">
-              <div className={`${GLASS_SOFT} rounded-2xl p-4`}>
-                <div className="text-[11px] text-[#64748B]">Assigned</div>
-                <div className="text-xl font-bold text-brand tabular-nums mt-1">{metrics ? metrics.assigned_count.toLocaleString() : '—'}</div>
-                <div className="text-[11px] text-[#64748B] mt-1">Have a proposed school</div>
-              </div>
-              <div className={`${GLASS_SOFT} rounded-2xl p-4`}>
-                <div className="text-[11px] text-[#64748B]">Unassigned</div>
-                <div className="text-xl font-bold text-[#b91c1c] tabular-nums mt-1">{metrics ? metrics.unassigned_count.toLocaleString() : '—'}</div>
-                <div className="text-[11px] text-[#64748B] mt-1">Could not be placed in this run</div>
-              </div>
-              <div className={`${GLASS_SOFT} rounded-2xl p-4`}>
-                <div className="text-[11px] text-[#64748B]">Runtime</div>
-                <div className="text-xl font-bold text-brand tabular-nums mt-1">{metrics ? `${Math.round(metrics.runtime_ms)} ms` : '—'}</div>
-                <div className="text-[11px] text-[#64748B] mt-1">Time taken to build the proposals</div>
-              </div>
-            </div>
-          </div>
-
-          <div className={`xl:col-span-5 ${GLASS} rounded-3xl p-6 flex flex-col justify-between gap-6`}>
-            <div>
-              <div className="flex items-center justify-between gap-4 mb-5">
-                <div>
-                  <h2 className="text-base font-bold text-brand">Schools filling up fastest</h2>
-                  <p className="text-xs text-[#64748B] mt-1">Where demand is highest right now</p>
+                <div className="space-y-1">
+                  <p
+                    className={`${index === 0 ? 'text-[42px]' : 'text-[28px]'} font-bold text-[#181C1C] tabular-nums leading-none tracking-tight`}
+                  >
+                    {kpi.value}
+                  </p>
+                  <p className="text-[12px] text-[#3E4947] tabular-nums">{kpi.sub}</p>
                 </div>
+                <div className="flex items-center gap-1.5 text-[12px] font-semibold" style={{ color: kpi.noteColor }}>
+                  <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: kpi.noteColor }} aria-hidden="true" />
+                  <span>{kpi.note}</span>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+
+        {/* Core analytics row: velocity bar chart + seats distribution */}
+        <section aria-label="Placement trends and seat distribution" className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <article className={`lg:col-span-7 ${GLASS} rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-5`}>
+            <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h2 className="text-[18px] font-semibold text-[#181C1C]">Placement progress by school</h2>
+                <p className="text-[13px] text-[#3E4947] mt-0.5">Seat fill against the 85% target across your busiest schools</p>
+              </div>
+              <div role="tablist" aria-label="Chart measure" className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F1F4F3]/80 border border-[#BDC9C6]/60 shrink-0">
                 <button
-                  onClick={onNavigateToSchools}
-                  className="text-xs text-brand hover:underline font-semibold shrink-0"
+                  type="button"
+                  role="tab"
+                  aria-selected={chartMode === 'filled'}
+                  onClick={() => setChartMode('filled')}
+                  className={`px-3 py-1 rounded-full text-[12px] font-semibold transition-colors cursor-pointer ${
+                    chartMode === 'filled' ? 'bg-white text-brand shadow-sm' : 'text-[#3E4947] hover:text-[#181C1C]'
+                  }`}
                 >
-                  See all schools ({offers.length})
+                  Seats filled
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={chartMode === 'approved'}
+                  onClick={() => setChartMode('approved')}
+                  className={`px-3 py-1 rounded-full text-[12px] font-semibold transition-colors cursor-pointer ${
+                    chartMode === 'approved' ? 'bg-white text-brand shadow-sm' : 'text-[#3E4947] hover:text-[#181C1C]'
+                  }`}
+                >
+                  Approved
                 </button>
               </div>
+            </header>
 
-              <div className="space-y-4">
-                {busiest.slice(0, 5).map((offer) => {
-                  const reserved = offer.reserved_count || 0;
-                  const cap = offer.capacity || 1;
-                  const pct = Math.min(100, (reserved / cap) * 100);
-                  const isFull = reserved >= cap;
-                  return (
-                    <div key={offer.offer_id} className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-3 text-xs">
-                        <span className="font-semibold text-brand truncate min-w-0">{offer.school_name}</span>
-                        <span className={`font-mono text-[11px] shrink-0 tabular-nums ${isFull ? 'text-[#DC2626] font-bold' : 'text-[#64748B]'}`}>
-                          {reserved}/{cap}
-                        </span>
-                      </div>
-                      <div className="h-2.5 rounded-full bg-white/50 border border-white/70 overflow-hidden">
-                        <div
-                          className="h-full rounded-full transition-all duration-700"
-                          style={{
-                            width: `${pct}%`,
-                            background: isFull
-                              ? '#dc2626'
-                              : '#3273c2',
-                          }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-                {busiest.length === 0 ? (
-                  <div className="text-sm text-[#64748B] py-8 text-center">No schools yet - they'll appear here once a cohort is loaded.</div>
-                ) : null}
-              </div>
-            </div>
-
-            <div className={`${GLASS_SOFT} rounded-2xl p-4 text-xs space-y-2`}>
-              <div className="font-bold text-brand flex items-center gap-2">
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-white/60 border border-white/70">
-                  <ShieldCheck className="w-4 h-4 text-accent-text" />
-                </span>
-                <span>Fairness checks in place</span>
-              </div>
-              <p className="text-[#64748B] text-[11px] leading-relaxed">
-                Every proposal respects entry requirements, seat limits and one place per student before it reaches you.
-              </p>
-              {metrics ? (
-                <div className="flex items-center gap-2 pt-1">
-                  <span className={`inline-block w-2 h-2 rounded-full ${metrics.violations_count > 0 ? 'bg-[#DC2626]' : 'bg-emerald-600'}`} />
-                  <span className="text-[11px] font-semibold text-brand">
-                    {metrics.violations_count > 0
-                      ? `${metrics.violations_count} rule violation${metrics.violations_count === 1 ? '' : 's'} to check`
-                      : 'No rule violations found'}
+            <div className={`${GLASS_WELL} p-4 flex flex-col gap-3`}>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-4">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5" style={{ background: BAR_FRONT }} aria-hidden="true" />
+                    <span className="text-[12px] font-semibold text-[#181C1C]">
+                      {chartMode === 'filled' ? 'Seats filled %' : 'Approved %'}
+                    </span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-4 h-0.5" style={{ background: '#7F4025' }} aria-hidden="true" />
+                    <span className="text-[12px] text-[#3E4947]">85% target</span>
                   </span>
                 </div>
+                <span className="font-mono text-[12px] font-semibold text-brand tabular-nums">
+                  Peak: {peakValue.toFixed(1)}%
+                </span>
+              </div>
+
+              {chartSchools.length > 0 ? (
+                <svg
+                  viewBox="0 0 600 220"
+                  className="w-full h-56 overflow-visible"
+                  role="img"
+                  aria-label="3D bar chart of school seat fill with 85 percent target line"
+                >
+                  {[25, 50, 75, 100].map((p) => (
+                    <line
+                      key={p}
+                      x1="36"
+                      y1={baseY - (p / 100) * maxH}
+                      x2="588"
+                      y2={baseY - (p / 100) * maxH}
+                      stroke="#BDC9C6"
+                      strokeOpacity="0.45"
+                      strokeDasharray="3 3"
+                    />
+                  ))}
+                  <line x1="36" y1={baseY} x2="588" y2={baseY} stroke="#BDC9C6" strokeOpacity="0.8" />
+                  <line
+                    x1={36 + depthX}
+                    y1={baseY + depthY}
+                    x2="588"
+                    y2={baseY + depthY}
+                    stroke="#BDC9C6"
+                    strokeOpacity="0.45"
+                    strokeDasharray="2 4"
+                  />
+                  {[25, 50, 75, 100].map((p) => (
+                    <text key={p} x="0" y={baseY - (p / 100) * maxH + 4} fill={MUTED} fontSize="11" fontFamily="monospace">
+                      {p}%
+                    </text>
+                  ))}
+                  <line x1="36" y1={targetY} x2="588" y2={targetY} stroke="#7F4025" strokeWidth="1.5" strokeDasharray="5 4" />
+
+                  {chartSchools.map((offer, i) => {
+                    const value = valueFor(offer);
+                    const h = Math.max(3, Math.round((value / 100) * maxH));
+                    const y = baseY - h;
+                    const x = startX + i * gap;
+                    return (
+                      <g key={offer.offer_id}>
+                        <polygon
+                          points={`${x + barWidth},${y} ${x + barWidth + depthX},${y + depthY} ${x + barWidth + depthX},${baseY + depthY} ${x + barWidth},${baseY}`}
+                          fill={BAR_SIDE}
+                        />
+                        <polygon
+                          points={`${x},${y} ${x + depthX},${y + depthY} ${x + barWidth + depthX},${y + depthY} ${x + barWidth},${y}`}
+                          fill={BAR_TOP}
+                        />
+                        <rect x={x} y={y} width={barWidth} height={h} fill={BAR_FRONT} />
+                        <text
+                          x={x + barWidth / 2 + depthX / 2}
+                          y={y + depthY - 6}
+                          textAnchor="middle"
+                          fill="#181C1C"
+                          fontSize="11"
+                          fontWeight="600"
+                          fontFamily="monospace"
+                        >
+                          {value.toFixed(1)}%
+                        </text>
+                        <text
+                          x={x + barWidth / 2}
+                          y={baseY + 20}
+                          textAnchor="middle"
+                          fill={MUTED}
+                          fontSize="11"
+                          fontFamily="monospace"
+                        >
+                          {axisLabel(offer.school_name)}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </svg>
+              ) : (
+                <div className="text-[13px] text-[#3E4947] py-12 text-center">
+                  No schools yet — they will appear here once a cohort is loaded.
+                </div>
+              )}
+            </div>
+          </article>
+
+          <article className={`lg:col-span-5 ${GLASS} rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-5`}>
+            <header>
+              <h2 className="text-[18px] font-semibold text-[#181C1C]">Where the seats went</h2>
+              <p className="text-[13px] text-[#3E4947] mt-0.5">How the {totalCapacity.toLocaleString()} available places are being used</p>
+            </header>
+
+            <div className="space-y-4">
+              {seatBars.map((bar) => {
+                const share = pct(bar.value, totalCapacity);
+                return (
+                  <div key={bar.label} className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-[13px] font-semibold text-[#181C1C]">{bar.label}</span>
+                      <span className="font-mono text-[12px] text-[#3E4947] tabular-nums shrink-0">
+                        {bar.value.toLocaleString()} · {share}%
+                      </span>
+                    </div>
+                    <div className="w-full h-3 rounded-full bg-[#E5E9E7] overflow-hidden">
+                      <div className="h-full rounded-full transition-all duration-700" style={{ width: `${share}%`, background: bar.color }} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <footer className="pt-3 border-t border-[#BDC9C6]/50 flex items-center justify-between text-[12px]">
+              <span className="text-[#3E4947] tabular-nums">Seats used: {pct(totalReserved, totalCapacity)}%</span>
+              <span className="font-semibold text-brand tabular-nums">
+                Approved of reserved: {pct(totalApproved, totalReserved)}%
+              </span>
+            </footer>
+          </article>
+        </section>
+
+        {/* Bottom row: school benchmarks + top partner schools table */}
+        <section aria-label="School benchmarks and demand" className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <article className={`lg:col-span-5 ${GLASS} rounded-xl p-5 sm:p-6 flex flex-col gap-4`}>
+            <header>
+              <h2 className="text-[18px] font-semibold text-[#181C1C]">School benchmarks</h2>
+              <p className="text-[13px] text-[#3E4947] mt-0.5">Fill rate and approvals by school</p>
+            </header>
+
+            <div className="space-y-2.5">
+              {busiest.slice(0, 5).map((offer) => {
+                const fill = pct(offer.reserved_count || 0, offer.capacity);
+                const approved = offer.approved_count || 0;
+                return (
+                  <div key={offer.offer_id} className="p-3 rounded-lg bg-[#F1F4F3]/70 border border-[#BDC9C6]/40 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="text-[14px] font-semibold text-[#181C1C] truncate">{offer.school_name}</div>
+                      <div className="text-[12px] text-[#3E4947] tabular-nums">
+                        {offer.reserved_count || 0} / {offer.capacity} seats · {approved} approved
+                      </div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div
+                        className="text-[13px] font-bold tabular-nums"
+                        style={{ color: fill >= 85 ? TEAL : fill < 70 ? WARNING : PRIMARY }}
+                      >
+                        {fill}%
+                      </div>
+                      <div className="text-[11px] text-[#3E4947] tabular-nums">{offer.province}</div>
+                    </div>
+                  </div>
+                );
+              })}
+              {busiest.length === 0 ? (
+                <div className="text-[13px] text-[#3E4947] py-8 text-center">No schools to benchmark yet.</div>
               ) : null}
             </div>
-          </div>
-        </div>
+          </article>
+
+          <article className={`lg:col-span-7 ${GLASS} rounded-xl p-5 sm:p-6 flex flex-col gap-4`}>
+            <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h2 className="text-[18px] font-semibold text-[#181C1C]">Top partner schools</h2>
+                <p className="text-[13px] text-[#3E4947] mt-0.5">Schools with the most seats reserved and confirmed</p>
+              </div>
+              <span className="text-[12px] text-[#3E4947] tabular-nums">{offers.length} active schools</span>
+            </header>
+
+            <div className="w-full overflow-x-auto rounded-lg border border-[#BDC9C6]/50">
+              <table className="w-full text-left border-collapse">
+                <thead className="bg-[#F1F4F3]/80 border-b border-[#BDC9C6]/50">
+                  <tr>
+                    <th className="px-4 py-2.5 text-[12px] font-semibold text-[#3E4947]">School</th>
+                    <th className="px-4 py-2.5 text-[12px] font-semibold text-[#3E4947]">Seats</th>
+                    <th className="px-4 py-2.5 text-[12px] font-semibold text-brand">Approved</th>
+                    <th className="px-4 py-2.5 text-[12px] font-semibold text-[#3E4947]">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#BDC9C6]/40 bg-white/40">
+                  {byDemand.slice(0, 5).map((offer) => {
+                    const reserved = offer.reserved_count || 0;
+                    const approved = offer.approved_count || 0;
+                    const fill = pct(reserved, offer.capacity);
+                    const status = reserved >= offer.capacity ? 'Full' : fill >= 85 ? 'Almost full' : 'Open';
+                    const badgeStyle =
+                      status === 'Full'
+                        ? 'bg-[#FFDAD6] text-[#93000A]'
+                        : status === 'Almost full'
+                          ? 'bg-[#9A4507]/15 text-[#9A4507]'
+                          : 'bg-[#C5E6E1] text-[#4A6864]';
+                    return (
+                      <tr key={offer.offer_id} className="hover:bg-white/70 transition-colors">
+                        <td className="px-4 py-3">
+                          <div className="text-[14px] font-semibold text-[#181C1C]">{offer.school_name}</div>
+                          <div className="text-[12px] text-[#3E4947]">{offer.stage_programme} · {offer.province}</div>
+                        </td>
+                        <td className="px-4 py-3 text-[13px] text-[#181C1C] tabular-nums">
+                          {reserved}/{offer.capacity}
+                        </td>
+                        <td className="px-4 py-3 font-mono text-[13px] text-[#181C1C] tabular-nums">{approved}</td>
+                        <td className="px-4 py-3">
+                          <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[12px] font-semibold ${badgeStyle}`}>
+                            {status}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                  {byDemand.length === 0 ? (
+                    <tr>
+                      <td colSpan={4} className="px-4 py-8 text-center text-[13px] text-[#3E4947]">
+                        No partner schools yet — load a cohort to see them here.
+                      </td>
+                    </tr>
+                  ) : null}
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        {/* Choice alignment + fairness note */}
+        <section aria-label="Student choice alignment and safeguards" className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <article className={`lg:col-span-7 ${GLASS} rounded-xl p-5 sm:p-6 flex flex-col gap-4`}>
+            <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h2 className="text-[18px] font-semibold text-[#181C1C]">Did students get their choices?</h2>
+                <p className="text-[13px] text-[#3E4947] mt-0.5">How close each placement is to what a student asked for</p>
+              </div>
+              <span className="text-[12px] text-[#3E4947] tabular-nums">
+                {metrics ? `${metrics.assigned_count.toLocaleString()} placed` : 'No run yet'}
+              </span>
+            </header>
+            <HorizontalBarChart max={100} items={preferenceItems} />
+          </article>
+
+          <article className={`lg:col-span-5 ${GLASS} rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-4`}>
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#C5E6E1] text-brand">
+                <ShieldCheck className="w-5 h-5" />
+              </span>
+              <div>
+                <h2 className="text-[16px] font-semibold text-[#181C1C]">Fairness checks in place</h2>
+                <p className="text-[12px] text-[#3E4947]">Every proposal is checked before it reaches you</p>
+              </div>
+            </div>
+            <p className="text-[13px] text-[#3E4947]">
+              Entry requirements, seat limits and one place per student are all respected before an officer approves a seat.
+            </p>
+            <div className="pt-3 border-t border-[#BDC9C6]/50 flex items-center justify-between gap-3 text-[12px]">
+              <span className="inline-flex items-center gap-2 font-semibold text-[#181C1C]">
+                <span
+                  className={`w-2 h-2 rounded-full ${metrics && metrics.violations_count > 0 ? 'bg-[#BA1A1A]' : 'bg-[#116932]'}`}
+                  aria-hidden="true"
+                />
+                {metrics
+                  ? metrics.violations_count > 0
+                    ? `${metrics.violations_count} rule violation${metrics.violations_count === 1 ? '' : 's'} to check`
+                    : 'No rule violations found'
+                  : 'Waiting for a first run'}
+              </span>
+              {metrics ? <span className="font-mono text-[#3E4947] tabular-nums">{Math.round(metrics.runtime_ms)} ms</span> : null}
+            </div>
+          </article>
+        </section>
       </div>
     </div>
   );
 };
-
-
